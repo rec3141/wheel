@@ -133,7 +133,7 @@
       ]
     },
     "ghosts": {
-      "fidelity": {"crush": 0.5, "lowpass_hz": 5000, "width": 0.3, "reverb": 0.06, "room": 0.4},
+      "fidelity": { "crush": 0.4, "lowpass_hz": 6500, "width": 0.45, "reverb": 0.06, "room": 0.4 },
       "home_pitch": 1.1225,
       "steps": "step_ghosts",
       "stems": {
@@ -163,7 +163,7 @@
       ]
     },
     "animals": {
-      "fidelity": {"crush": 0.3, "lowpass_hz": 8000, "width": 0.6, "reverb": 0.06, "room": 0.4},
+      "fidelity": { "crush": 0.4, "lowpass_hz": 6500, "width": 0.45, "reverb": 0.06, "room": 0.4 },
       "home_pitch": 0.75,
       "steps": "step_animals",
       "stems": {
@@ -197,7 +197,7 @@
       ]
     },
     "asuras": {
-      "fidelity": {"crush": 0.06, "lowpass_hz": 15000, "width": 0.9, "reverb": 0.05, "room": 0.5},
+      "fidelity": { "crush": 0.0, "lowpass_hz": 20000, "width": 1.0, "reverb": 0.03, "room": 0.5 },
       "home_pitch": 0.8909,
       "steps": "step_asuras",
       "stems": {
@@ -272,7 +272,7 @@
       ]
     },
     "humans": {
-      "fidelity": {"crush": 0.0, "lowpass_hz": 20000, "width": 1.0, "reverb": 0.0, "room": 0.5},
+      "fidelity": { "crush": 0.0, "lowpass_hz": 20000, "width": 1.0, "reverb": 0.03, "room": 0.5 },
       "home_pitch": 1.3348,
       "steps": "step_humans",
       "stems": {

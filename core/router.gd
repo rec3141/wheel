@@ -28,13 +28,17 @@ static func temperature(k: Karma) -> float:
 	return maxf(0.01, Tuning.f("routing.temperature", 0.6)) / clampf(vector_length(k), floor_v, 1.0)
 
 ## Prior weight per realm: Fibonacci by depth, the lower realms heavier
-## (gods 1, humans 2, asuras 3, animals 5, ghosts 8, hell 13).
+## (data/routing.json depth_order, highest first: gods 1, humans 2, asuras 3,
+## animals 5, ghosts 8, hell 13). An entry may also be a list of realms that
+## share a step.
 static func prior(t: Dictionary) -> Dictionary:
 	var order: Array = t.get("depth_order", [])
 	var bias := Tuning.f("routing.fib_bias", 1.0)
 	var out := {}
 	for i in range(order.size()):
-		out[order[i]] = pow(float(Fib.n(i + 2)), bias)
+		var tier = order[i]
+		for r in (tier if tier is Array else [tier]):
+			out[r] = pow(float(Fib.n(i + 2)), bias)
 	return out
 
 ## Returns {realm -> probability}.

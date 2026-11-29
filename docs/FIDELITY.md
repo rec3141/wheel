@@ -4,15 +4,16 @@ Rebirth upward is a change of *rendering era*, not just of resolution. Each real
 the technology of its rung, so climbing the wheel is felt as thirty years of graphics history,
 and the god realm is genuinely, startlingly beautiful: a thangka made real.
 
-| Rung | Realm | Era | Renderer and geometry |
+Four tiers, stacked as the wheel is painted: devas > humans, asuras > pretas, animals > hells.
+(The tiers set fidelity only; rebirth odds keep their own six-step order.)
+
+| Tier | Realms | Era | Renderer and geometry |
 | --- | --- | --- | --- |
-| 1 | Hell | 1993 | grid raycaster look, 160x90, palette + dither, billboards |
-| 2 | Hungry ghosts | 1996 | grid, 240x135, tracker-era |
-| 3 | Animals | ~2000 | grid, 320x180, per-body senses |
-| 4 | Asuras | ~2008 | grid, 640x360, crisp, sharpened |
-| 5 | Humans | ~2020 | **free 3D**: grid becomes the walkable blueprint; PBR, real lights, GI |
-| 6 | Gods | 2026 | **free 3D**, Forward+: SDFGI, volumetric light and cloud, SSR, refraction, particles, fantastical procedural forms |
-| (Bardo) | between | — | darkness, light only; free of the grid |
+| 1 | Hell | 1993 | grid raycaster look, 160x90, palette + dither, billboards; crushed mono chiptune |
+| 2 | Hungry ghosts, Animals | late 1990s | grid, 320x180; tracker / FM sound |
+| 3 | Humans, Asuras | ~2020 | **free 3D**: grid becomes the walkable blueprint; PBR, real lights, GI; clean sound |
+| 4 | Gods (and the finale) | 2026 | **free 3D**, Forward+: SDFGI, volumetric light and cloud, SSR, refraction, particles, fantastical procedural forms; wide stereo |
+| (Bardo) | between | — | darkness, light only; 480x270 |
 
 The simulation never changes: the grid, stances, karma, exits and tests are the same on every
 rung. Only the *view* climbs. A realm's view tier is data (`profile.tier`).

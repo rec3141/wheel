@@ -3,8 +3,8 @@
   "name": "Hungry Ghosts",
   "profile": {
     "resolution": [
-      240,
-      135
+      320,
+      180
     ],
     "fov_deg": 75,
     "palette": "ghosts",

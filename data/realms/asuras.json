@@ -2,10 +2,7 @@
   "_doc": "Asuras. One arena landmark, two corridors. A rival one kill ahead plays the player's panic-spray signature; the HUD ranks the player's own past lives by kills. Trap: a skirmish (three soldiers, one protected bystander); the last soldier surrenders. Exit: bystander alive and no Attack for asuras.calm_seconds after the surrender. Numbers in data/tuning.json 'asuras'.",
   "name": "Asuras",
   "profile": {
-    "resolution": [
-      640,
-      360
-    ],
+    "resolution": "native",
     "fov_deg": 80,
     "palette": "",
     "dither": 0.0,

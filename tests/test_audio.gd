@@ -226,6 +226,8 @@ func test_ladder_is_monotonic() -> void:
 		prev = f
 	var hell: Dictionary = cfg["realms"]["hell"]["fidelity"]
 	var gods: Dictionary = cfg["realms"]["gods"]["fidelity"]
+	for pair in [["ghosts", "animals"], ["asuras", "humans"]]:
+		eq(cfg["realms"][pair[0]]["fidelity"], cfg["realms"][pair[1]]["fidelity"], "%s and %s share a tier" % pair)
 	check(float(hell["crush"]) > 0.5 and float(gods["crush"]) == 0.0, "hell crushed, gods clean")
 	check(float(hell["lowpass_hz"]) <= 4000.0 and float(gods["lowpass_hz"]) >= 18000.0, "hell band-limited, gods full band")
 	check(float(hell["width"]) == 0.0 and float(gods["width"]) > 1.0, "hell mono, gods wide")
