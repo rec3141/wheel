@@ -19,6 +19,7 @@ const PAD_AXES := {
 }
 
 var _mouse_dx := 0.0
+var _mouse_fire := false
 ## On-screen touch layer, merged into every frame when present.
 var touch: TouchControls
 var _prev_action := false
@@ -45,9 +46,8 @@ static func ensure_actions() -> void:
 			ja.axis = PAD_AXES[a][0]
 			ja.axis_value = PAD_AXES[a][1]
 			InputMap.action_add_event(a, ja)
-	var mb := InputEventMouseButton.new()
-	mb.button_index = MOUSE_BUTTON_LEFT
-	InputMap.action_add_event("action", mb)
+	# The mouse fires through _mouse_fire below, not the InputMap, so touches
+	# (which Godot emulates as mouse clicks for the menus) never fire the gun.
 
 func _ready() -> void:
 	ensure_actions()
@@ -55,10 +55,20 @@ func _ready() -> void:
 func _input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_mouse_dx += e.relative.x
-	elif e is InputEventMouseButton and e.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not (touch and touch.visible):
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and not e.pressed:
+		_mouse_fire = false
 	elif e.is_action_pressed("pause"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+## Real mouse clicks that no menu took: capture the pointer, or fire.
+## Touch-emulated clicks (device DEVICE_ID_EMULATION) are ignored here.
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and e.pressed \
+			and e.device != InputEvent.DEVICE_ID_EMULATION:
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		else:
+			_mouse_fire = true
 
 func sample(dt: float) -> InputFrame:
 	var f := InputFrame.new()
@@ -71,7 +81,9 @@ func sample(dt: float) -> InputFrame:
 	if touch and touch.visible:
 		f.move = (f.move + touch.move).limit_length(1.0)
 		f.look += touch.take_look() * Tuning.f("player.touch_sens", 0.006)
-	f.action = Input.is_action_pressed("action") or (touch != null and touch.action)
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		_mouse_fire = false
+	f.action = Input.is_action_pressed("action") or _mouse_fire or (touch != null and touch.action)
 	f.action_pressed = f.action and not _prev_action
 	_prev_action = f.action
 	f.trigger = maxf(Input.get_action_strength("action"), 1.0 if f.action else 0.0)
