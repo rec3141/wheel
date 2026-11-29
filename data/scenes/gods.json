@@ -1,0 +1,66 @@
+{
+  "_doc": "Scene spec for the god realm on the free-3D tier (render/tiers/world3d; art bible docs/research/heaven.md). Coordinates are metres relative to the composition origin: x = court centre, z = the player's start, y = the court floor. +x is 'north' (the palace axis), +z 'east' (Airavata), -x 'south' (the descent). The grid is the walkable blueprint: the court is exactly the chunk's open cells.",
+  "builder": "res://render/tiers/world3d/build/heaven.gd",
+  "far": 6000.0,
+  "eye_height": 1.2,
+  "actors": {
+    "dancer": "res://render/tiers/world3d/actors/deva.gd",
+    "garland": "res://render/tiers/world3d/actors/garland.gd",
+    "descent": "res://render/tiers/world3d/actors/marker.gd",
+    "*": "res://render/tiers/world3d/actors/generic.gd"
+  },
+  "cameras": {
+    "arrival": { "at": "player", "offset": [0.0, 1.2, 0.0], "look": [140.0, 14.0, 0.0], "fov": 52, "_doc": "Vista A: waking on the lotus, on the axis facing the palace" },
+    "dance":   { "pos": [3.4, 1.55, -4.6], "look": [3.0, 9.0, 120.0], "fov": 50, "_doc": "Vista B: from the court's west rail across the stage to Airavata" },
+    "descent": { "pos": [-1.2, 2.3, -1.0], "look": [-26.0, -14.0, -1.0], "fov": 55, "_doc": "Vista C: looking down the plain stair through the creeper grove" },
+    "overview": { "pos": [-30.0, 26.0, -34.0], "look": [40.0, 0.0, 10.0], "fov": 55 }
+  },
+  "environment": {
+    "tonemap": "filmic", "exposure": 0.95, "white": 7.0,
+    "sky_energy": 1.0, "ambient_energy": 0.9,
+    "glow": { "intensity": 0.55, "strength": 1.0, "bloom": 0.02, "hdr_threshold": 1.25, "hdr_scale": 1.8, "levels": [0.0, 0.5, 0.9, 0.9, 0.6, 0.35, 0.15], "blend": "screen" },
+    "sdfgi": { "energy": 1.35, "bounce": 0.6, "min_cell": 0.25 },
+    "volumetric": { "density": 0.0035, "albedo": "#fff6e8", "emission": "#ffe6b0", "emission_energy": 0.35, "length": 160.0, "gi_inject": 0.6, "anisotropy": 0.25, "ambient_inject": 0.35 },
+    "fog": { "color": "#ffe8c4", "energy": 1.0, "density": 0.0016, "sky_affect": 0.0, "aerial": 0.6 },
+    "ssr": { "fade_in": 0.15, "fade_out": 2.0, "depth_tolerance": 0.4 },
+    "adjust": { "brightness": 1.0, "contrast": 1.04, "saturation": 1.08 },
+    "dof": { "far": 110.0, "far_transition": 220.0, "amount": 0.035 }
+  },
+  "sky": {
+    "lapis_edge": 0.30, "white_edge": 0.11, "net_height": 70.0, "net_spacing": 9.0, "net_radius": 0.8, "net_start": 0.4, "flower_density": 0.2
+  },
+  "court": { "floor_y": 0.0, "slab": 0.9, "rail_h": 0.82, "post_step": 1.0, "petals": 40, "petal_len": 3.4 },
+  "rug": { "radius": 3.9 },
+  "pond": { "x": [-6.5, 62.0], "z": [-30.0, 30.0], "surface": -1.15, "bed": -2.0, "coping": 1.4, "lotuses": 70, "hero_lotuses": 7, "pads": 120 },
+  "banks": { "y": -0.5, "depth": 16.0, "east": 34.0 },
+  "trees": { "rows": [[38.0, 1], [-38.0, -1]], "x0": 14.0, "step": 10.0, "count": 7, "height": 11.0, "crown": 4.2, "leaves": 1400, "blossoms": 46, "fruit": 30, "festoons": 18, "lanterns": 6 },
+  "pavilions": [
+    { "at": [34.0, 0.0, -21.0], "platform": 8.5, "size": 3.2, "tiers": 2 },
+    { "at": [34.0, 0.0, 21.0], "platform": 8.5, "size": 3.2, "tiers": 2 },
+    { "at": [76.0, 0.0, -40.0], "platform": 15.0, "size": 4.0, "tiers": 3 },
+    { "at": [76.0, 0.0, 40.0], "platform": 15.0, "size": 4.0, "tiers": 3 }
+  ],
+  "palace": { "at": [165.0, 0.0, 0.0], "platform": 12.0, "width": 90.0, "depth": 46.0, "tower": 62.0 },
+  "cloud_sea": { "y": -26.0, "size": 5000.0, "subdiv": 220 },
+  "clouds": { "banks": 26, "rafts": 9, "edge_lobes": 220 },
+  "rain": { "amount": 900, "lifetime": 14.0, "area": [70.0, 70.0], "height": 26.0 },
+  "carpet": { "count": 2600, "cycle_seconds": 48.0, "vanish_from": 0.9 },
+  "instruments": 5,
+  "airavata": { "at": [8.0, -26.0, 330.0], "height": 120.0, "heads": 33, "tusks": 7, "dancers": 7 },
+  "descent": { "steps": 34, "rise": 0.42, "run": 0.62, "width": 1.5, "light": "#ffc98a", "light_energy": 2.6, "earth": [-260.0, -26.0, -1.0], "slot_radius": 60.0 },
+  "lights": { "stage": { "color": "#ffd9a0", "energy": 1.6, "range": 9.0 }, "fill_energy": 0.15 },
+  "decay": {
+    "signs": [
+      { "id": "ornaments", "at": 0.1,  "ramp": 0.1, "text": "ornaments sound harsh" },
+      { "id": "body_dims", "at": 0.2,  "ramp": 0.3, "major": true, "text": "the body's light dims" },
+      { "id": "carpet_stays", "at": 0.3, "ramp": 0.15, "major": true, "text": "the flowers stop vanishing" },
+      { "id": "garland", "at": 0.4,  "ramp": 0.3, "major": true, "text": "the garland withers" },
+      { "id": "water_clings", "at": 0.5, "ramp": 0.1, "text": "water clings to the skin" },
+      { "id": "blink", "at": 0.55, "ramp": 0.15, "text": "the eyes blink" },
+      { "id": "shadow", "at": 0.6,  "ramp": 0.15, "major": true, "text": "a shadow appears" },
+      { "id": "soil", "at": 0.7,  "ramp": 0.2, "text": "garments soil" },
+      { "id": "companions", "at": 0.8, "ramp": 0.15, "text": "companions keep away" },
+      { "id": "joyless", "at": 0.88, "ramp": 0.12, "major": true, "text": "no joy in the seat" }
+    ]
+  }
+}

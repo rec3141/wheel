@@ -177,6 +177,7 @@ static func param(pp: Dictionary, key: String, default = 0.0):
 
 func apply_profile(p: Dictionary) -> void:
 	_capture_transition()
+	_pick_view(p)
 	profile = p
 	effects = p.get("post", [])
 	var pp: Dictionary = p.get("post_params", {})
@@ -236,6 +237,22 @@ func apply_profile(p: Dictionary) -> void:
 	for k in to:
 		_uni(k, to[k] if _xfade <= 0.0 else _from[k])
 	_bypass = false
+
+## The view tier (docs/FIDELITY.md): profile "tier" names a view script in
+## TIER_VIEWS; anything else is drawn by the grid view (WorldView).
+const TIER_VIEWS := {"world3d": "res://render/tiers/world3d/world3d_view.gd"}
+
+func _pick_view(p: Dictionary) -> void:
+	var path: String = TIER_VIEWS.get(String(p.get("tier", "")), "")
+	var want: Script = load(path) if path != "" else WorldView
+	if view and view.get_script() == want:
+		return
+	if view:
+		view.teardown()
+		viewport.remove_child(view)
+		view.queue_free()
+	view = want.new()
+	viewport.add_child(view)
 
 func _ensure_feedback() -> void:
 	if _post_vp.size() < 2:

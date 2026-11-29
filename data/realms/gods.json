@@ -2,7 +2,9 @@
   "_doc": "Gods. No enemies. Trap: stillness melts the screen through three stages while a century counter climbs; a ~4 min merit clock fades the light and wilts one garland; at zero: white, black, white, red, then Hell. Exit: the descend point at the room's edge, always open; it writes a ledger entry and opens the human gate. Numbers live in tuning.json 'gods'.",
   "name": "Gods",
   "profile": {
-    "resolution": "native*2",
+    "tier": "world3d",
+    "resolution": "native",
+    "eye_height": 1.2,
     "fov_deg": 75,
     "palette": "",
     "dither": 0.0,
@@ -17,8 +19,8 @@
       "melt"
     ],
     "post_params": {
-      "grade": "#fff4e0",
-      "saturation": 1.15
+      "grade": "#ffffff",
+      "saturation": 1.0
     },
     "movement": {
       "speed_scale": 0.8
