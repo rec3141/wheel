@@ -92,3 +92,10 @@ Realm fields read by render/HUD: gods `realm.melt` (0..1), `realm.melt_stage` (0
 
 Cue names (flow): bardo `bardo_chord`, `bardo_clarity`; humans `phone_buzz` (+ id, pos), `cough`; finale `mara_army`, `earth_rings`; practice `breath_in`, `breath_out`.
 Life end causes (flow): `secret_door` (finale -> hell), `finale` (run over); bardo end_info carries `bardo` (why the roll happened: held the white light, pursued the smoky light, turned from the white light, the interval closed, breath practice).
+
+Audio (audio/audio_director.gd, data/audio.json; it only listens, plus `cue` for its own visual twins):
+- `music` is read as {state, volume?, fade?} (enter a realm state), {cue} (matched by the realm's rules in data/audio.json), or {param, value} (e.g. gods `decay`). Unknown states and cues are ignored.
+- `sfx` {name, pos? (Vector2), id? (entity), gain_db?, bus?}: plays `data/audio.json` `sfx_names[name]`, else the asset of that name; positional when pos or id is given. Unmapped names log one warning.
+- Cues the director emits itself: `ledger` (ledger_write), `whisper` (directional: "whispering, left"), `landmark_<sound>` (first entry into a landmark chunk; text names the loop), `offering` (ghosts reveal), `pulse` (asura reveal), `bowl` (gods reveal), `radio_chant` (humans practice), `bardo_resolve` (routed). Realm cues with no sfx of their own get a sound from `cue_sounds` (ghost_eat, whispers_soften, creature_settles, asura_bystander_dies, cough, phone_buzz, breath_in, breath_out).
+- Internal, not on the Bus: `audio_still` {seconds} / `audio_moving`, fed to the music machine when the player stops or starts.
+- Debug args: `--audio-log` prints each instant cut with timing; `--audio-probe <physics frame>` emits `music {state: cut}` then and mutes all but music (latency measurement, see audio/README.md).

@@ -34,6 +34,7 @@ from pathlib import Path
 
 import numpy as np
 
+sys.dont_write_bytecode = True   # keep tools/audio free of __pycache__
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 ROOT = HERE.parents[1]

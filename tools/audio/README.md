@@ -64,7 +64,7 @@ expects WAV).
 | step | -30 | footsteps |
 | ui | -26 | UI, practice breath |
 
-Last build: 155 assets, 7.3 MB. Every asset within 0.5 dB of its target
+Last build: 157 assets, 7.3 MB. Every asset within 0.5 dB of its target
 except seven peaky transients that hit the 4 dB limiter cap
 (`bat_click` and `bat_echo` -28, `lash` -25, `sfx_hit_wall` -21,
 `moth_crackle`/`asura_clash` about -27, `stinger_gate_slam` -23.5).

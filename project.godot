@@ -42,3 +42,7 @@ texture={
 "detect_3d/compress_to": 0,
 "mipmaps/generate": false
 }
+
+[audio]
+
+driver/output_latency.web=30
