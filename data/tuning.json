@@ -51,7 +51,7 @@
     "ambush_demons": 3, "ambush_depth_cells": 1.5, "ambush_max_seconds": 60.0,
     "fall_riff_delay": 2.5, "fall_tint_seconds": 3.0,
     "lash_interval": 3.0, "lash_cue_cooldown": 10.0, "harness_slow": 0.6,
-    "falter_max_dist": 10.0,
+    "falter_max_dist": 10.0, "wounded_kneel_seconds": 600.0, "potion_glow_merit": 3.0, "potion_glow_full": 6.0,
     "echo_pass_span": 2.5, "echo_pass_speed": 1.4, "echo_cue_cooldown": 12.0
   },
   "gods": {
@@ -135,5 +135,6 @@
     "target_trail_min_cells": 10, "target_trail_step": 0.4,
     "min_slots": 2, "route_fraction": 0.5
   },
-  "retry": { "base_cost": 1.0, "_cost": "base_cost * fib(tries+2): 1,2,3,5,8,13...", "arm_seconds": 0.6 }
+  "retry": { "base_cost": 1.0, "_cost": "base_cost * fib(tries+2): 1,2,3,5,8,13...", "arm_seconds": 0.6 },
+  "text": { "worldwide": false, "_doc": "true = use alt lines for quotes whose translation is public domain only in the US" }
 }

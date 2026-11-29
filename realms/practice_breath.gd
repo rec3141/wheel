@@ -68,6 +68,10 @@ func _update_view() -> void:
 	var amp := Tuning.f("practice.mandala_amp", 0.9)
 	mandala.scale = base + amp * phase
 	ring.scale = base + amp * breath
+	# Billboards grow up from their base: keep both centred on one point.
+	var c := float(data.get("mandala", {}).get("center", 1.2))
+	mandala.height = maxf(0.0, c - 0.8 * mandala.scale)
+	ring.height = maxf(0.0, c - 0.8 * ring.scale)
 	var r: Dictionary = data.get("ring", {})
 	var near := 1.0 - clampf(absf(breath - phase) / maxf(0.01, Tuning.f("practice.match_tolerance", 0.18) * 2.0), 0.0, 1.0)
 	ring.tint = Color(String(r.get("tint_apart", "#8aa0c8"))).lerp(Color(String(r.get("tint_together", "#ffd890"))), near)

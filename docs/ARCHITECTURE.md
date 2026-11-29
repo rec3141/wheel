@@ -26,6 +26,7 @@ core/                 pure simulation + persistent state
   echo.gd             EchoStore (on Game): rolling 10 s buffer, landmark-local clips, echo playback
   signatures.gd       Signatures (on Game): five habit detectors; frames()/behaviour() play them back exaggerated
 realms/realm.gd       base class; realms/<id>.gd per realm
+realms/realm_text.gd  RealmText: on-screen lines from data, with source/rights (US-only lines swap to alt)
 render/
   pipeline.gd         SubViewport at realm resolution -> TextureRect + post shader
   world_view.gd       meshes per slot, billboards per entity, camera
@@ -35,6 +36,8 @@ render/
   assets.gd           texture/sprite/palette loading with generated fallbacks
 ui/hud.gd             crosshair, health, face, messages, cue captions
 ui/debug_overlay.gd   F1: stances, karma, routing odds, director, realm lines
+ui/pause_menu.gd      Esc/Start: pause outside the fiction; Q quits (resume at the start of the life)
+ui/retry_prompt.gd    after a death: Return (merit) or Let go
 scenes/main.gd        boots a run, ticks World in _physics_process, swaps lives
 data/                 tuning.json, routing.json, karma.json, game.json, realms/*.json, chunks/*.json
 tests/                runner.tscn + test_*.gd (extends T from helpers.gd)
@@ -67,3 +70,21 @@ spawns, hints, bleed ...                 # realm-defined
 `p` start, `g` gate/exit, `m` monster, `b` bystander, `l` lure, `o` object, `w` whisper, `x` echo spot.
 Borders are forced to wall except 2-cell sockets at edge midpoints where slots link.
 Landmarks (`"landmark": true`) never change; filler is drawn by tag and can be re-rolled (the Pig).
+
+## Flow between lives, save, retry
+- After any life: `bardo`, unless `info.next` (exits) or cause `finale` (run over). The bardo calls
+  `Game.route_now(w.rng)` itself and exits to the result; each roll appends one "why this realm" line
+  to `Game.route_log` (shown in the F1 overlay).
+- Realm JSON flags: `"interlude": true` (bardo, practices: no karma.end_life, no frustration count),
+  `"practice": true` (practices: Game ignores every event for the karma vector, decay included).
+- Human gate: `open_gate {gate: human}` (white light, god descent) or earned by karma (Router); the roll
+  spends it. Earning it by karma writes a ledger entry, so the finale's ledger is never empty.
+- Save (`Game.save()/load_save()`, `user://wheel_save.json`): only {version, realm, run_seed, life,
+  karma (fast, slow, merit)}, as checkpointed at the start of the current life. Autosave in
+  `begin_life` (Main sets `Game.autosave`; never during screenshots). Booting with no --realm/--seed
+  resumes it: same realm, same seed. Ledger, gates, flags, frustration, echoes and signatures live in
+  memory for the session only. `Game.register_persist` registers in-memory stores to reset on new_run.
+- Retry: on cause "death" (not expired/exit, not interludes) Main offers Return for
+  `Game.retry_cost()` merit (`Karma.merit`, earned via the "merit" pseudo-key in karma tables) or
+  Let go. `Game.retry()` replays the same life and seed, emits `retry`, pushes the "retry" rows.
+  The prompt is skipped when Return is unaffordable (Let go is then the only choice).

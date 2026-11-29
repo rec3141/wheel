@@ -18,7 +18,7 @@
   "demon_sprite": "demon",
   "messengers": ["infant", "elder", "sick", "punished", "corpse"],
   "hints": {
-    "1": { "id": "demon_face", "demon_sprite": "demon_face" },
+    "1": { "id": "demon_face", "demon_sprite": "demon_face", "also": "one demon kneels wounded from the start (heal it with Tend)" },
     "2": { "id": "dead_end_ambush" },
     "3": { "id": "still_echo", "echo_slot": "gate", "echo_sprite": "echo_still" }
   },
@@ -39,7 +39,7 @@
     "stance:attack:demon":  { "aversion": 0.5 },
     "stance:charge:demon":  { "aversion": 0.5 },
     "stance:hold:demon":    { "aversion": -0.4, "responsiveness": 0.3 },
-    "killed":               { "aversion": 0.3 },
+    "killed":               { "aversion": 0.3, "merit": -0.3 },
     "gate_slammed":         { "aversion": 0.2, "repetition": 0.3 },
     "helped":               { "responsiveness": 0.6, "merit": 0.5 }
   }

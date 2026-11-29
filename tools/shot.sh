@@ -23,7 +23,7 @@ for attempt in 1 2 3 4; do
 import sys
 from PIL import Image
 im = Image.open(sys.argv[1]).convert("RGB").resize((32, 18))
-sys.exit(1 if len(set(im.getdata())) <= 2 else 0)
+sys.exit(1 if len(set(im.tobytes()[i:i+3] for i in range(0, 32 * 18 * 3, 3))) <= 2 else 0)
 PY
   echo "blank frame, retrying ($attempt)" >&2
 done

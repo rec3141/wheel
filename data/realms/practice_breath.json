@@ -46,7 +46,8 @@
   "mandala": {
     "sprite": "mandala",
     "tint": "#c8b8ff",
-    "height": 0.35
+    "height": 0.35,
+    "center": 1.2
   },
   "ring": {
     "sprite": "breath_ring",

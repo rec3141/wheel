@@ -122,7 +122,7 @@ func after_life(info: Dictionary) -> StringName:
 
 ## Retry: after a death (cause "death" only, not "expired" or an exit, and
 ## never in the bardo or a practice) the player may return to the same life
-## instead of letting go, for merit. The cost doubles with each consecutive
+## instead of letting go, for merit. The cost grows with each consecutive
 ## try: retry.base_cost times the Fibonacci number for this try
 ## (1, 2, 3, 5, 8, 13...: the sequence from its second 1, so each try costs more).
 func retry_cost() -> float:

@@ -114,6 +114,18 @@
       "fallback": "lure",
       "kind": "lure",
       "realm": "humans"
+    },
+    {
+      "sprite": "mara_boar",
+      "fallback": "demon",
+      "kind": "pursuer",
+      "realm": "mara"
+    },
+    {
+      "sprite": "mara_tiger",
+      "fallback": "demon",
+      "kind": "pursuer",
+      "realm": "mara"
     }
   ],
   "compassionate_kinds": [

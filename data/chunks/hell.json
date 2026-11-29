@@ -1,5 +1,5 @@
 {
- "_doc": "Hell: six chunks. Three landmarks (start, dead end, gate) and three filler rooms tagged 'hell' (the Pig may re-roll them). Gate: D = the gate door, g = the cell beyond it (walk onto it to leave). Dead end: D = the ambush doors, open at life start, shut by frustration stage 2; h = the harnessed sufferer.",
+ "_doc": "Hell: six chunks. Three landmarks (start, dead end, gate) and three filler rooms tagged 'hell' (the Pig may re-roll them). Gate: D = the gate door, g = the cell beyond it (walk onto it to leave). Dead end: D = the ambush doors, open at life start, shut by frustration stage 2; h = the harnessed sufferer. o = potion spots (core/supply.gd).",
  "chunks": {
   "hell_start": {
    "landmark": true,
@@ -48,7 +48,7 @@
     "#.##.#.#",
     "#..m...#",
     "#...#..#",
-    "#.#....#",
+    "#.#..o.#",
     "#......#",
     "########"
    ]
@@ -70,7 +70,7 @@
    "tags": ["hell"],
    "rows": [
     "########",
-    "#......#",
+    "#..o...#",
     "#.#..#.#",
     "#...m..#",
     "#..m...#",

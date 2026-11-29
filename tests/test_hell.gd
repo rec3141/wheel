@@ -2,6 +2,12 @@ extends T
 ## Hell: the kill trap, blows by stance, the Hold exit, the gate (slam,
 ## messenger), hint stages, the kneeling-demon probe, frustration.
 
+## Every Hell test starts as an ordinary arrival (no leftover entry from
+## another suite's life: Game.new_run does not clear Game.last_end).
+func world(realm: StringName = &"sandbox", seed_value := 7) -> World:
+	Game.last_end = {}
+	return super(realm, seed_value)
+
 func _demon(w: World, p: Vector2, speed := 0.0, weave := 0.0) -> Pursuer:
 	var d: Pursuer = w.realm._make_demon(p)
 	d.speed = speed
@@ -220,7 +226,10 @@ func test_stage1_demon_face() -> void:
 	var w := world(&"hell")
 	eq(w.realm.stage, 1, "stage from context.frustration")
 	for e in w.of_kind(&"pursuer"):
-		eq(e.sprite, &"demon_face", "demons wear the HUD face")
+		if e != w.realm.wounded:
+			eq(e.sprite, &"demon_face", "demons wear the HUD face")
+	var wd: Pursuer = w.realm.wounded
+	check(wd != null and wd.needs_help and wd.is_kneeling(), "stage 1: a wounded demon kneels, needing help")
 	w.teardown()
 
 func test_stage2_dead_end_ambush() -> void:
@@ -355,7 +364,7 @@ func test_gate_exit_is_named() -> void:
 func test_arrival_from_gods_differs() -> void:
 	Game.last_end = {"realm": &"gods", "cause": "fall", "exit": "merit_spent"}
 	var log := _log([&"music"], null)
-	var w := world(&"hell")
+	var w := super.world(&"hell")
 	eq(w.realm.arrival, &"fallen", "fallen from the gods")
 	var dead: Dictionary = w.level.slot_by_id["dead"]
 	eq(w.level.slot_at_cell(w.level.grid.cell_of(w.player.pos)).get("id", ""), dead["id"], "lands in the dead end")
@@ -366,7 +375,7 @@ func test_arrival_from_gods_differs() -> void:
 	check(_find(log, "music", "cue", &"riff_start").size() >= 1, "then the riff")
 	w.teardown()
 	Game.last_end = {"realm": &"bardo", "cause": "exit"}
-	var w2 := world(&"hell")
+	var w2 := super.world(&"hell")
 	eq(w2.realm.arrival, &"rolled", "rolled in from the bardo")
 	eq(w2.level.slot_at_cell(w2.level.grid.cell_of(w2.player.pos)).get("id", ""), "start", "starts in the start room")
 	w2.teardown()
@@ -374,8 +383,49 @@ func test_arrival_from_gods_differs() -> void:
 
 func test_arrival_by_secret_door() -> void:
 	Game.last_end = {"realm": &"finale", "cause": "secret_door", "exit": "secret_door"}
-	var w := world(&"hell")
+	var w := super.world(&"hell")
 	eq(w.realm.arrival, &"returned", "came back")
 	check(w.realm.gate_open, "the gate stands open")
 	w.teardown()
 	Game.last_end = {}
+
+func test_heal_kneeling_demon() -> void:
+	var w := world(&"hell")
+	clear(w)
+	var line := open_line(w, 1)
+	w.player.pos = line[0]
+	var d := _demon(w, line[1])
+	d.kneel(10.0)
+	check(d.needs_help, "a kneeling demon needs help")
+	face(w, d)
+	var log := _log([&"healed", &"dissolving", &"cue"], w)
+	w.tick(T.alive_still(w.time))
+	w.tick(InputFrame.make(Vector2.ZERO, 0.0, false, true))
+	check(_find(log, "healed").size() == 1, "Tend heals the demon")
+	check(_find(log, "dissolving").size() == 1, "and it dissolves in peace")
+	check(_find(log, "cue", "name", "demon_healed").size() == 1, "healing caption")
+	check(_ledger_has("healed"), "first healing written to the ledger")
+	check(w.realm.gate_open, "healing counts for the gate")
+	var before := Game.ledger.size()
+	var d2 := _demon(w, line[1])
+	d2.kneel(10.0)
+	face(w, d2)
+	w.tick(T.alive_still(w.time))
+	w.tick(InputFrame.make(Vector2.ZERO, 0.0, false, true))
+	eq(Game.ledger.filter(func(e): return e.get("kind", "") == "healed").size(), 1, "ledger entry only the first time")
+	check(Game.ledger.size() >= before, "ledger append-only")
+	w.teardown()
+
+func test_potions_glow_with_merit() -> void:
+	var w := world(&"hell")
+	clear(w)
+	var pk := Pickup.new()
+	pk.archetype = &"health"
+	pk.pos = w.player.pos + Vector2(6, 0)
+	w.spawn(pk)
+	w.tick(T.alive_still(w.time))
+	eq(float(pk.state.get("glow", 0.0)), 0.0, "no glow without merit")
+	Game.karma.merit = Tuning.f("hell.potion_glow_full", 6.0)
+	w.tick(T.alive_still(w.time))
+	check(float(pk.state.get("glow", 0.0)) >= 0.99, "high merit makes potions glow")
+	w.teardown()

@@ -58,11 +58,11 @@ MAX_LIMIT_DB = 4.0      # never squash more than this; report the shortfall inst
 SR = 44100
 
 
-def lufs(x):
+def lufs(x, sr=SR):
     import pyloudnorm as pyln
-    dur = len(x) / SR
+    dur = len(x) / sr
     block = 0.4 if dur > 0.401 else dur * 0.98
-    m = pyln.Meter(SR, block_size=block)
+    m = pyln.Meter(sr, block_size=block)
     with np.errstate(divide="ignore"):
         v = m.integrated_loudness(x)
     return float(v)
@@ -123,21 +123,41 @@ def jump_ratio(x, ref=None):
     return float(abs(x[0] - x[-1]) / (base + 1e-12))
 
 
-def write_wav(path, x):
+# Output sample rate and Vorbis quality per class: music, beds and loops have
+# nothing above ~12 kHz worth the bits, so they ship at 32 kHz; transients
+# (sfx, stingers, UI, steps) keep 44.1 kHz.
+RATES = {"bed": 32000, "landmark": 32000, "stem": 32000, "whisper": 32000, "music1": 32000}
+QUALITY = {"bed": 3, "landmark": 3}
+
+
+def resample(x, sr, loop):
+    """44.1 kHz -> sr. Loops use FFT resampling, which is circular, so the
+    loop stays seamless; one-shots use a polyphase filter."""
+    if sr == SR:
+        return x
+    from scipy.signal import resample as fft_resample, resample_poly
+    from math import gcd
+    if loop:
+        return fft_resample(x, int(round(len(x) * sr / SR)))
+    g = gcd(sr, SR)
+    return resample_poly(x, sr // g, SR // g)
+
+
+def write_wav(path, x, sr=SR):
     pcm = np.clip(np.round(x * 32767), -32768, 32767).astype("<i2")
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
-        w.setframerate(SR)
+        w.setframerate(sr)
         w.writeframes(pcm.tobytes())
     return pcm.astype(np.float64) / 32768.0
 
 
-def encode_ogg(wav, ogg):
+def encode_ogg(wav, ogg, q=4):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-fflags", "+bitexact", "-i", str(wav),
-                    "-map_metadata", "-1", "-c:a", "libvorbis", "-q:a", "5",
+                    "-map_metadata", "-1", "-c:a", "libvorbis", "-q:a", str(q),
                     "-flags:a", "+bitexact", "-fflags", "+bitexact", str(ogg)], check=True)
-    out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ogg), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ogg), "-f", "s16le", "-ac", "1", "-"],
                          check=True, capture_output=True).stdout
     return np.frombuffer(out, dtype="<i2").astype(np.float64) / 32768.0
 
@@ -155,7 +175,7 @@ def build_one(name, use_ogg=True):
     x = x / np.max(np.abs(x))
     cat = spec["cat"]
     target = TARGETS[cat]
-    ogg = use_ogg and loop and shutil.which("ffmpeg") is not None
+    ogg = use_ogg and shutil.which("ffmpeg") is not None
     ceiling = CEILING_OGG if ogg else CEILING_WAV
     limited = 0.0
     for _ in range(4):
@@ -175,13 +195,18 @@ def build_one(name, use_ogg=True):
     if true_peak_db(x) > ceiling:
         x = x * 10 ** ((ceiling - true_peak_db(x) - 0.05) / 20)
     entry = {"name": name, "class": cat, "loop": loop, "target_lufs": target}
+    sr = RATES.get(cat, SR) if ogg else SR
+    x = resample(x, sr, loop)
+    if true_peak_db(x) > ceiling:
+        x = x * 10 ** ((ceiling - true_peak_db(x) - 0.05) / 20)
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
         wav_tmp = Path(td) / f"{name}.wav"
-        written = write_wav(wav_tmp, x)
+        written = write_wav(wav_tmp, x, sr)
         if ogg:
-            dec = encode_ogg(wav_tmp, OUT / f"{name}.ogg")
+            dec = encode_ogg(wav_tmp, OUT / f"{name}.ogg", QUALITY.get(cat, 4))
             (OUT / f"{name}.wav").unlink(missing_ok=True)
+            (OUT / f"{name}.wav.import").unlink(missing_ok=True)
             entry["file"] = f"{name}.ogg"
             final = dec
             entry["decoded_len_ok"] = bool(len(dec) == len(written))
@@ -190,9 +215,10 @@ def build_one(name, use_ogg=True):
             (OUT / f"{name}.ogg").unlink(missing_ok=True)
             entry["file"] = f"{name}.wav"
             final = written
+    entry["rate"] = sr
     entry["frames"] = int(len(written))
-    entry["seconds"] = round(len(written) / SR, 4)
-    entry["lufs"] = round(lufs(final), 2)
+    entry["seconds"] = round(len(written) / sr, 4)
+    entry["lufs"] = round(lufs(final, sr), 2)
     entry["true_peak_dbtp"] = round(true_peak_db(final), 2)
     entry["clipped"] = int(np.sum(np.abs(final) >= 32767 / 32768))
     entry["limited_db"] = round(limited, 2)

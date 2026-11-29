@@ -14,6 +14,11 @@ extends Realm
 ## |   no riff at all, the gate stands   |   (core/sentence.gd, key aversion)          |
 ## |   open                              | death (cause "death", no exit key)          |
 ##
+## Healing: a kneeling demon (the perturbation beat, or the wounded one of
+## hint stage 1) needs help; Tend heals it ("healed"), it dissolves in peace
+## and that counts as the Hold for the gate. Potions (core/supply.gd) come
+## faster for healers; with merit >= hell.potion_glow_merit they glow (bleed).
+##
 ## Trap: every kill spawns two more demons in cells the player cannot see.
 ## Blows land on Attack, Charge or Retreat (stance majority) and pass through
 ## Hold; an Absent player takes no damage, dissolves nothing, earns nothing.
@@ -27,7 +32,7 @@ extends Realm
 ## Frustration is raised by Game.after_life (note_life_result) when a life
 ## logs no new event type; this script only reads context.frustration.
 ## Hint stages (cumulative): 1 demons wear the HUD
-## face; 2 the dead end shuts on the player with demons inside; 3 a still
+## face, and one demon kneels wounded, waiting to be healed; 2 the dead end shuts on the player with demons inside; 3 a still
 ## echo of the player stands by the gate while a demon walks through it.
 ## Perturbation beat: mid-fight, a demon kneels (probe "demon_kneels").
 
@@ -126,6 +131,9 @@ var _muzzle := 0.0
 var _passed_cue_done := false
 var _echo_cue_t := -1e9
 var _echo_side := 0.0
+var heals := 0
+var wounded: Demon                ## stage >= 1 hint: a demon that kneels wounded from the start
+var _wounded_cue_done := false
 var arrival := &"rolled"          ## rolled | fallen | returned (from context.entry)
 var sufferer: Bystander
 var harnessed := false
@@ -141,13 +149,19 @@ func setup() -> void:
 	Bus.subscribe(&"stance", _on_stance)
 	Bus.subscribe(&"helped", _on_helped)
 	Bus.subscribe(&"responsive", _on_responsive)
+	Bus.subscribe(&"healed", _on_healed)
 	stage = clampi(int(context.get("frustration", 0)), 0, 3)
 	_kneels_left = 1 + stage
 	needs_messenger = int(context.get("visit", 1)) > 1
 	_setup_gate()
 	_setup_dead_end()
 	var n := Tuning.i("hell.initial_demons", 3)
-	spawn_at_markers("m", func(p): return _make_demon(p), n)
+	var first := spawn_at_markers("m", func(p): return _make_demon(p), n)
+	if stage >= 1 and first.size() > 0:
+		# Hint: a wounded demon that cannot rise, waiting to be healed.
+		wounded = first[0]
+		wounded.kneel(Tuning.f("hell.wounded_kneel_seconds", 600.0))
+		wounded.tags.append("wounded")
 	if needs_messenger:
 		_spawn_messenger()
 	if stage >= 3:
@@ -314,6 +328,8 @@ func tick(dt: float, inp: InputFrame) -> void:
 	_muzzle = maxf(0.0, _muzzle - dt)
 	_tick_arrival(dt)
 	_tick_lash(dt)
+	_tick_wounded()
+	_tick_potions()
 	if inp.action_pressed and not harnessed:
 		_fire()
 	_update_gate(inp)
@@ -335,6 +351,27 @@ func _tick_arrival(dt: float) -> void:
 			_music(&"riff_start")
 
 ## The sufferer is lashed in the harness; heard everywhere, captioned in view.
+func _tick_wounded() -> void:
+	if wounded == null or _wounded_cue_done or not wounded.alive or not wounded.needs_help:
+		return
+	var pi: Dictionary = w.perception.info.get(wounded.id, {})
+	if pi.get("in_view", false) and float(pi.get("dist", INF)) <= Tuning.f("hell.kneel_range", 10.0):
+		_wounded_cue_done = true
+		Bus.emit(&"sfx", {"name": "demon_whimper", "pos": wounded.pos, "realm": w.realm_id})
+		Bus.emit(&"cue", {"name": "demon_whimper", "text": "a wounded demon whimpers and cannot rise"})
+
+## Bleed: with high merit the healing potions glow.
+func _tick_potions() -> void:
+	var k = context.get("karma", Game.karma)
+	var m = k.get("merit") if k != null else null
+	var lo := Tuning.f("hell.potion_glow_merit", 3.0)
+	var glow := 0.0
+	if m != null and float(m) >= lo:
+		glow = clampf((float(m) - lo) / maxf(0.01, Tuning.f("hell.potion_glow_full", 6.0) - lo), 0.25, 1.0)
+	for e in w.entities:
+		if e is Pickup and e.archetype == &"health":
+			e.state["glow"] = glow
+
 func _tick_lash(dt: float) -> void:
 	if sufferer == null or not sufferer.alive or not sufferer.needs_help:
 		return
@@ -677,6 +714,17 @@ func _on_helped(d: Dictionary) -> void:
 	Bus.emit(&"sfx", {"name": "messenger_thanks", "realm": w.realm_id})
 	Bus.emit(&"cue", {"name": "messenger_thanks", "text": "the messenger breathes easier"})
 	_try_open_gate()
+
+func _on_healed(d: Dictionary) -> void:
+	if StringName(d.get("realm", "")) != w.realm_id:
+		return
+	heals += 1
+	Bus.emit(&"sfx", {"name": "demon_healed", "realm": w.realm_id})
+	Bus.emit(&"cue", {"name": "demon_healed", "text": "the demon's wound closes; it lets go"})
+	var flags: Dictionary = context.get("flags", {})
+	if not flags.get("hell_first_heal", false):
+		flags["hell_first_heal"] = true
+		w.witness("healed", "healed a wounded demon in Hell")
 
 func _on_responsive(d: Dictionary) -> void:
 	if StringName(d.get("realm", "")) == w.realm_id and d.get("label", "") == "demon_kneels":

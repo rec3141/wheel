@@ -270,6 +270,7 @@ func _on_flash(d: Dictionary) -> void:
 func _process(delta: float) -> void:
 	_frames += 1
 	_tool_flash()
+	_tool_swap()
 	_time += delta
 	_uni("time_s", _time)
 	# bat clicks
@@ -370,3 +371,14 @@ func _tool_flash() -> void:
 	var parts := a[i + 1].split(":")
 	if parts.size() >= 2 and int(parts[0]) == _frames:
 		Bus.emit(&"screen_flash", {"colors": Array(parts[1].split("/")), "seconds": float(parts[2]) if parts.size() > 2 else 1.0})
+
+## Tools only: --swap "<frame>:<slot id>" makes the Pig re-roll that slot on
+## that frame (bypassing its visibility rule), to see the seam shimmer.
+func _tool_swap() -> void:
+	var a := OS.get_cmdline_user_args()
+	var i := a.find("--swap")
+	if i < 0 or i + 1 >= a.size() or view == null or view.w == null:
+		return
+	var parts := a[i + 1].split(":")
+	if parts.size() == 2 and int(parts[0]) == _frames and view.w.level.slot_by_id.has(parts[1]):
+		print("[tools] swap ", parts[1], " -> ", view.w.swap_slot(view.w.level.slot_by_id[parts[1]]))

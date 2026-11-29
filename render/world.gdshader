@@ -65,7 +65,7 @@ void fragment() {
 			float e = min(min(wpos.x - slot_rect.x, slot_rect.z - wpos.x), min(wpos.z - slot_rect.y, slot_rect.w - wpos.z));
 			float near_seam = 1.0 - smoothstep(0.0, 2.5, e);
 			float s = sin(UV.y * 40.0 + time_s * 6.0 + wpos.x * 3.0 + wpos.z * 3.0) * 0.5 + 0.5;
-			col += vec3(0.25, 0.2, 0.35) * s * shimmer * near_seam;
+			col += vec3(0.38, 0.3, 0.55) * s * shimmer * near_seam;
 		}
 		float f = clamp((vdist - fog_start) / max(0.001, fog_end - fog_start), 0.0, 1.0);
 		col = mix(col, fog_color.rgb, f);

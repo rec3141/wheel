@@ -64,7 +64,8 @@ func test_army_from_six_realms() -> void:
 	var realms := {}
 	for spec in w.data.get("army", []):
 		realms[spec.get("realm", "")] = true
-	eq(realms.size(), 6, "the army draws on all six realms")
+	for r in ["hell", "ghosts", "animals", "asuras", "gods", "humans"]:
+		check(realms.has(r), "the army draws on %s" % r)
 	eq(w.realm.members.size(), Tuning.i("finale.army_count", 20), "the army is on screen at once")
 	w.teardown()
 

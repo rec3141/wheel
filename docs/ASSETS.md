@@ -74,7 +74,7 @@ All images below exist under `assets/`, built by `tools/art/` (see its README); 
 - sprites:
   - `demon`: the one demon type, mid-stride, weapon-hand raised; reads at 160x90
   - `demon_face`: the same demon wearing the player's HUD face (`face_calm`) as a mask (frustration stage 1; also the phantom of stage 3)
-  - `demon_kneel`: the demon on one knee, head bowed, hands open (perturbation beat)
+  - `demon_kneel`: the demon on one knee, head bowed, hands open (perturbation beat; also the wounded demon of hint stage 1, waiting to be healed)
   - `echo_still`: the player's silhouette standing still, arms down, pale, drawn at alpha 0.6 (stage 3)
   - `messenger_infant`, `messenger_elder`, `messenger_sick`, `messenger_punished`, `messenger_corpse`: the five divine messengers of the Devaduta Sutta (a helpless infant, a bent old person, a sick person lying down, a prisoner being punished, a corpse), each in need of help
   - `sufferer_harness`: a fellow prisoner bent under a cart harness, straining (the Jataka of the future Buddha in hell)
@@ -83,7 +83,9 @@ All images below exist under `assets/`, built by `tools/art/` (see its README); 
 - hud: `gun_raised` (first-person gun held up), `gun_lowered` (gun lowered to the hip, drawn lower), `gun_fire` (gun up with muzzle flash); face `calm`
 - audio: `hell_riff` (looping metal riff; music cues riff_start/riff_resume), `hell_riff_thin` (the riff stripped to one layer: riff_falter), riff_cut is silence with a short room tail,
   `gunshot`, `demon_die`, `demon_howl` (two more spawn; positional), `demon_strike`, `blow_pass` (a blow passing through: a soft rush of air), `demon_dissolve`,
-  `demon_kneel`, `gate_open` (stone grinding), `gate_slam`, `gate_pass`, `ambush_slam`, `ambush_release`, `messenger_thanks`, `lash` (a whip crack, positional), `harness_take` (creak of leather and wood)
+  `demon_kneel`, `gate_open` (stone grinding), `gate_slam`, `gate_pass`, `ambush_slam`, `ambush_release`, `messenger_thanks`, `lash` (a whip crack, positional), `harness_take` (creak of leather and wood),
+  `demon_whimper` (a wounded demon, small and hurt), `demon_healed` (a breath let out, the wound closing)
+- `potion_health` (shared pickup, core/supply.gd): in Hell it glows (entity state.glow) when merit is high; no extra sprite needed
 
 ## Gods
 - textures: `gods` (garden walls, flowered floor, sky ceiling); palette `gods` optional (the profile uses none)
@@ -94,3 +96,26 @@ All images below exist under `assets/`, built by `tools/art/` (see its README); 
 - hud: face `serene`
 - audio: `gods_layers` (layered loops with randomised entries; music cue gods_layers), `gods_deepen` (a layer drops as the melt deepens, per stage), `gods_fade` (the music thinning at the fall),
   `garland_rustle` (petals falling: the garland gaze), `decay_tone` (the merit clock runs out), `descend_bell` (a bell far below: the descent)
+
+## Bardo (realms/bardo.gd)
+- textures: `bardo` (dark hall; walls barely visible through fog)
+- sprites: `bardo_white_light` (the dazzling white light, Day 2's mirror-like wisdom; glows, drifts; tinted and brightness-capped in code), `bardo_smoky_light` (the dull smoke-coloured light from Hell, a dim inviting ember), `mandala` (the breath practice offered at the threshold; glows)
+- audio (music states via `music` {state}): `bardo` (dissonant chord, `chord: dissonant`), `bardo_clarity` (the chord resolves), `bardo_fade`; landmark loops `bardo_hush` (threshold), `bardo_drone` (hall); cues `bardo_chord`, `bardo_clarity` (visual twins)
+
+## Breath practice (realms/practice_breath.gd)
+- textures: `practice`
+- sprites: `mandala` (scales with the breathing phase), `breath_ring` (the player's breath, drawn over the mandala; tint moves pale blue -> gold as they agree)
+- audio: music state `practice_breath`; cues `breath_in`, `breath_out` (one per half-breath); landmark loop `practice_room_tone`
+
+## Humans (realms/humans.gd)
+- textures: `humans`
+- sprites: `human_parent`, `human_child`, `human_worker`, `human_neighbour` (the four inhabitants on loops), `sight_old_age` (an old person walking very slowly), `sight_sickness` (a sick person lying down; needs help), `sight_death` (a corpse, still), `sight_renunciant` (the wanderer with bowl and staff who leads to the tree), `phone` (a buzzing phone on a desk, small), `bodhi_tree` (the tree, large: scale 2.2)
+- audio: music state `humans`; cues `phone_buzz` (positional: payload pos), `cough` (the sick person, first seen); landmark loops `kettle` (kitchen), `clock` (home), `traffic` (street), `office_hum` (workplace), `leaves` (tree)
+
+## Finale (realms/finale.gd)
+- textures: `finale` (door identical to wall: the unmarked secret door)
+- sprites: `bodhi_tree` (scale 2.6), `earth_witness` (the earth rising half-bodied from the ground to bear witness), `mara_weapon` (a thrown weapon), `lotus_petals` (what every weapon becomes near the seated one), `morning_star` (the ending image, glowing, rising over the tree); Mara's army reuses `demon`, `ghost_figure`, `ghost_archway`, `ghost_pickup`, `animal_predator`, `asura_soldier`, `asura_rival`, `god_dancer`, `god_garland`, `phone`, `mara_boar`, `mara_tiger` (each with a fallback in data/realms/finale.json)
+- audio: music states `mara`, `earth`, `dawn`, `silence`; cues `mara_army` (an army approaches), `earth_rings` (the earth rings like struck bronze); `earth_speaks` carries each testimony line (voice or rumble; the caption is its twin); landmark loop `night_wind`
+
+## Retry (ui/retry_prompt.gd)
+- no assets: drawn with the default font outside the fiction

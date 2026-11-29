@@ -70,10 +70,25 @@ Payloads are dictionaries; `t` (sim seconds) is stamped automatically. Add new e
 | fall | gods | step (0..3), color ("#rrggbb": white, black, white, red), realm. The merit clock ran out; Realm.screen_tint carries the ramped colour every tick |
 
 Music cues (`music` {cue}): hell `riff_start`, `riff_falter` (Hold onset on a demon within hell.falter_max_dist; thin the riff at once), `riff_resume`, `riff_cut` (same tick as the Hold dissolve; visual twin cue `riff_cut`), `silence` (fallen/returned arrivals); gods `gods_layers`, `gods_deepen` {stage}, `gods_fade`.
-Sfx names (`sfx` {name, pos?}): hell `gunshot`, `demon_die`, `demon_howl`, `demon_strike`, `blow_pass`, `demon_dissolve`, `demon_kneel`, `gate_open`, `gate_slam`, `gate_pass`, `ambush_slam`, `ambush_release`, `messenger_thanks`, `lash`, `harness_take`; gods `garland_rustle`, `decay_tone`, `descend_bell`.
+Sfx names (`sfx` {name, pos?}): hell `gunshot`, `demon_die`, `demon_howl`, `demon_strike`, `blow_pass`, `demon_dissolve`, `demon_kneel`, `gate_open`, `gate_slam`, `gate_pass`, `ambush_slam`, `ambush_release`, `messenger_thanks`, `lash`, `harness_take`, `demon_whimper` (the stage-1 wounded demon, first seen), `demon_healed`; gods `garland_rustle`, `decay_tone`, `descend_bell`.
 Exit names (`life_ended.exit`): hell `gate`, `harness`; gods `descend`, `merit_spent`; core `sentence`.
 Realm fields read by render/HUD: gods `realm.melt` (0..1), `realm.melt_stage` (0..3), `realm.light_level` (multiplier on profile.light), `realm.centuries`; any realm `screen_tint`, `weapon_sprite`, `hud_lines()`.
 | sentence_set / sentence_served | Sentence | realm, key, term / served |
 | supply_spawn | Supply | rule, id, rate, realm |
 | picked_up | Pickup | id, kind, archetype, heal, realm, source |
 | healed | realms (Tend on a wounded pursuer, e.g. a demon) | id, kind, archetype, realm |
+| music (flow) | bardo, finale, humans, practice_breath | state (bardo, bardo_clarity, bardo_fade, humans, practice_breath, mara, earth, dawn, silence), chord? (dissonant, resolved), entry? (bardo: how you arrived), volume? (capped by bardo.music_volume), realm |
+| play_clip | finale | clip (the ledger entry's clip reference), index, realm. Echo playback hook; emitted only when the entry has a clip; a no-op if nobody listens |
+| earth_speaks | finale | text, index (-1 = the closing line), count?, kind, realm (of the entry), life?. One line of the earth's testimony; the hud_message caption is its visual twin |
+| mara_challenge / touch_earth | finale | realm / by_player (bool: primary pressed, else the wait ran out), realm |
+| weapon_thrown / weapon_flowered | finale | id, from (army member) / id, realm. Every weapon turns to flowers near the seated player |
+| ending_image | finale | realm. The army is gone; the morning star rises |
+| secret_door | finale | realm. The unmarked door was taken (life ends exit next "hell", Game.flags.secret_door) |
+| renunciant_leads / renunciant_seated | humans | id, realm. Sustained Pursue started the lead / they sat by the tree |
+| sight_seen | humans | id, archetype (old_age, sickness, death, renunciant), realm. First good look this life |
+| phone_checked | humans | id, realm (karma: absorption, craving) |
+| sat_down | humans | realm. Sitting beneath the tree; the finale follows |
+| retry | Game.retry | realm, tries (consecutive), cost (merit spent). Karma row "retry" (default + realm) is applied by Game, not by the generic table lookup |
+
+Cue names (flow): bardo `bardo_chord`, `bardo_clarity`; humans `phone_buzz` (+ id, pos), `cough`; finale `mara_army`, `earth_rings`; practice `breath_in`, `breath_out`.
+Life end causes (flow): `secret_door` (finale -> hell), `finale` (run over); bardo end_info carries `bardo` (why the roll happened: held the white light, pursued the smoky light, turned from the white light, the interval closed, breath practice).
