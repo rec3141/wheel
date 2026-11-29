@@ -2,10 +2,7 @@
   "_doc": "Beneath the tree (Lalitavistara order: army, challenge, earth). The player sits; Mara's army (pursuer and lure sprites from all six realms) comes and throws; every weapon turns to flowers as it reaches the seated one. The challenge: who is your witness? Touch the earth (primary) or wait: the earth rings, the earth rises, and speaks the witness ledger as its testimony, giving and tending first, then firsts. The army flees. The ending image. Then, unmarked, a door back to Hell opens behind; otherwise the run ends. Text entries carry source/rights.",
   "name": "The Tree",
   "profile": {
-    "resolution": [
-      640,
-      360
-    ],
+    "resolution": "native*2",
     "fov_deg": 80,
     "palette": "",
     "dither": 0.05,
@@ -22,7 +19,8 @@
     },
     "post_params": {
       "vignette": 0.3
-    }
+    },
+    "filter": "smooth"
   },
   "sentence": false,
   "pig": false,

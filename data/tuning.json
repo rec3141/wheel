@@ -117,7 +117,7 @@
     "calm_seconds": 5.0, "bond_pips": 5, "gate_radius": 1.0, "board_rows": 6,
     "rival_follow": 4.0, "rival_speed": 2.4, "rival_idle_every": 7.0, "entry_rank_fallen": 3, "surrender_probe": 5.0
   },
-  "render": {
+  "render": { "max_internal": [3840, 2160], "_ladder": "realm resolutions climb: hell 160x90, ghosts 240x135, animals 320x180, bardo 480x270, asuras 640x360, humans native (smooth), gods and finale native*2 up to 4K (smooth)",
     "transition_seconds": 1.6,
     "echo_speed": 12.0, "echo_fade": 2.0, "echo_range": 22.0, "echo_fill": 0.06, "echo_front": 0.8, "echo_edge": 0.05,
     "bloom": 1.0, "bloom_threshold": 0.75, "bloom_radius": 10.0,

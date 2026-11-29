@@ -97,10 +97,27 @@ func teardown() -> void:
 func _fog_color() -> Color:
 	return Color(String(profile.get("fog", {}).get("color", "#000000")))
 
+## Higher realms sample their art smoothly (mipmapped, anisotropic) instead of
+## nearest-neighbour: profile "filter": "smooth". Part of the resolution ladder.
+func smooth() -> bool:
+	return String(profile.get("filter", "")) == "smooth"
+
+static var _smooth_shaders: Dictionary = {}
+
+static func smooth_variant(base: Shader) -> Shader:
+	if not _smooth_shaders.has(base.resource_path):
+		var s := Shader.new()
+		s.code = base.code.replace("filter_nearest,", "filter_linear_mipmap_anisotropic,").replace("filter_nearest;", "filter_linear_mipmap_anisotropic;")
+		_smooth_shaders[base.resource_path] = s
+	return _smooth_shaders[base.resource_path]
+
+func _tex(t: Texture2D) -> Texture2D:
+	return Assets.mipmapped(t) if smooth() else t
+
 func _make_mat(t: Texture2D) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
-	m.shader = WORLD_SHADER
-	m.set_shader_parameter("albedo", t)
+	m.shader = smooth_variant(WORLD_SHADER) if smooth() else WORLD_SHADER
+	m.set_shader_parameter("albedo", _tex(t))
 	_apply_fog(m)
 	return m
 
@@ -231,7 +248,7 @@ func _sprite_node(_e: Entity) -> MeshInstance3D:
 	q.size = Vector2(1, 1)
 	mi.mesh = q
 	var m := ShaderMaterial.new()
-	m.shader = BILLBOARD_SHADER
+	m.shader = smooth_variant(BILLBOARD_SHADER) if smooth() else BILLBOARD_SHADER
 	_apply_fog(m)
 	mi.material_override = m
 	mi.extra_cull_margin = 4.0
@@ -260,7 +277,7 @@ func sync(delta: float) -> void:
 			mi = _sprite_node(e)
 			_sprites[e.id] = mi
 		mi.visible = not e.hidden
-		var tex := Assets.sprite(String(e.sprite), e.sprite_level)
+		var tex := _tex(Assets.sprite(String(e.sprite), e.sprite_level))
 		var m: ShaderMaterial = mi.material_override
 		m.set_shader_parameter("albedo", tex)
 		m.set_shader_parameter("tint", e.tint)

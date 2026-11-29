@@ -4,8 +4,8 @@
   "interlude": true,
   "profile": {
     "resolution": [
-      320,
-      180
+      480,
+      270
     ],
     "fov_deg": 75,
     "palette": "",

@@ -54,6 +54,7 @@ var _safe_mat: Array[ShaderMaterial] = []
 var _safe_cur := 0
 var _safe_reset := 2
 var _native := false
+var _scale := 1.0      ## internal resolution = screen * _scale ("native*2" supersamples)
 var _frames := 0
 var _time := 0.0
 var _clicks: Array = []           ## render-time seconds of recent bat clicks
@@ -149,7 +150,10 @@ func _fit() -> void:
 	size = get_viewport().get_visible_rect().size
 	screen.size = size
 	if _native:
-		_resize(Vector2i(maxi(1, int(size.x)), maxi(1, int(size.y))))
+		var want := size * _scale
+		var cap: Array = Tuning.v("render.max_internal", [3840, 2160])
+		var k := minf(1.0, minf(float(cap[0]) / maxf(1.0, want.x), float(cap[1]) / maxf(1.0, want.y)))
+		_resize(Vector2i(maxi(1, int(want.x * k)), maxi(1, int(want.y * k))))
 
 func _resize(res: Vector2i) -> void:
 	viewport.size = res
@@ -178,7 +182,12 @@ func apply_profile(p: Dictionary) -> void:
 	var pp: Dictionary = p.get("post_params", {})
 	motion = motion_scale()
 	var res = p.get("resolution", [320, 180])
-	_native = res is String and String(res) == "native"
+	# The resolution ladder: tiny in Hell, supersampled toward 4K in the god realm.
+	# "native" = screen size; "native*2" = twice it (capped at render.max_internal),
+	# filtered down smoothly; [w, h] = fixed low resolution, upscaled nearest.
+	_native = res is String and String(res).begins_with("native")
+	_scale = float(String(res).get_slice("*", 1)) if _native and String(res).contains("*") else 1.0
+	screen.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if _scale > 1.0 else CanvasItem.TEXTURE_FILTER_NEAREST
 	if _native:
 		_fit()
 	else:

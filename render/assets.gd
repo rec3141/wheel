@@ -105,3 +105,21 @@ static func _fallback_light(name: String) -> Texture2D:
 	var t := ImageTexture.create_from_image(img)
 	_cache[key] = t
 	return t
+
+## A copy of `t` with generated mipmaps (for smooth filtering in the higher
+## realms; the importer leaves mipmaps off so the pixel realms stay crisp).
+static func mipmapped(t: Texture2D) -> Texture2D:
+	if t == null:
+		return null
+	var key := "mip:%d" % t.get_instance_id()
+	if _cache.has(key):
+		return _cache[key]
+	var img := t.get_image()
+	if img == null:
+		return t
+	if img.is_compressed():
+		img.decompress()
+	img.generate_mipmaps()
+	var out := ImageTexture.create_from_image(img)
+	_cache[key] = out
+	return out

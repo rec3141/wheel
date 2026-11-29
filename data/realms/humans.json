@@ -16,7 +16,8 @@
     "post": [],
     "movement": {
       "speed_scale": 1.0
-    }
+    },
+    "filter": "smooth"
   },
   "sentence": false,
   "pig": false,

@@ -2,45 +2,167 @@
   "_doc": "Hell. Trap: every kill spawns two more; blows land on Attack/Charge/Retreat and pass through Hold. Exit: Hold a demon 0.8 s -> weapon lowers, riff cuts, demon dissolves, gate opens; walk through (sprint/fire in the gate area slams it). Later visits also need one Tend on a messenger. Numbers live in tuning.json 'hell'.",
   "name": "Hell",
   "profile": {
-    "resolution": [160, 90], "fov_deg": 75, "palette": "hell", "dither": 0.6,
-    "fog": { "color": "#1c0503", "start": 3.0, "end": 22.0 },
-    "light": 1.0, "textures": "hell", "post": [],
-    "post_params": { "grade": "#ffd2c0", "vignette": 0.35 },
-    "movement": { "speed_scale": 1.0 },
+    "resolution": [
+      160,
+      90
+    ],
+    "fov_deg": 75,
+    "palette": "hell",
+    "dither": 0.6,
+    "fog": {
+      "color": "#1c0503",
+      "start": 3.0,
+      "end": 22.0
+    },
+    "light": 1.0,
+    "textures": "hell",
+    "post": [],
+    "post_params": {
+      "grade": "#ffd2c0",
+      "vignette": 0.35
+    },
+    "movement": {
+      "speed_scale": 1.0
+    },
     "ambient": "#802010"
   },
   "pig": true,
-  "snake": { "cooldown": 5.0 },
-  "hud": { "health": true, "face": "calm" },
+  "snake": {
+    "cooldown": 5.0
+  },
+  "hud": {
+    "health": true,
+    "face": "calm"
+  },
   "start_yaw_deg": 0,
   "gate_slot": "gate",
   "dead_end_slot": "dead",
   "demon_sprite": "demon",
-  "messengers": ["infant", "elder", "sick", "punished", "corpse"],
+  "messengers": [
+    "infant",
+    "elder",
+    "sick",
+    "punished",
+    "corpse"
+  ],
   "hints": {
-    "1": { "id": "demon_face", "demon_sprite": "demon_face", "also": "one demon kneels wounded from the start (heal it with Tend)" },
-    "2": { "id": "dead_end_ambush" },
-    "3": { "id": "still_echo", "echo_slot": "gate", "echo_sprite": "echo_still" }
+    "1": {
+      "id": "demon_face",
+      "demon_sprite": "demon_face",
+      "also": "one demon kneels wounded from the start (heal it with Tend)"
+    },
+    "2": {
+      "id": "dead_end_ambush"
+    },
+    "3": {
+      "id": "still_echo",
+      "echo_slot": "gate",
+      "echo_sprite": "echo_still"
+    }
   },
   "level": {
-    "filler_tags": ["hell"],
-    "slots": [
-      { "id": "start", "at": [0, 0], "chunk": "hell_start" },
-      { "id": "a", "at": [1, 0] },
-      { "id": "b", "at": [2, 0] },
-      { "id": "dead", "at": [0, 1], "chunk": "hell_dead_end" },
-      { "id": "c", "at": [1, 1] },
-      { "id": "gate", "at": [2, 1], "chunk": "hell_gate" }
+    "filler_tags": [
+      "hell"
     ],
-    "links": [["start", "a"], ["a", "b"], ["b", "gate"], ["a", "c"], ["c", "gate"], ["c", "dead"]]
+    "slots": [
+      {
+        "id": "start",
+        "at": [
+          0,
+          0
+        ],
+        "chunk": "hell_start"
+      },
+      {
+        "id": "a",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "dead",
+        "at": [
+          0,
+          1
+        ],
+        "chunk": "hell_dead_end"
+      },
+      {
+        "id": "c",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "gate",
+        "at": [
+          2,
+          1
+        ],
+        "chunk": "hell_gate"
+      }
+    ],
+    "links": [
+      [
+        "start",
+        "a"
+      ],
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "gate"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "c",
+        "gate"
+      ],
+      [
+        "c",
+        "dead"
+      ]
+    ]
   },
   "karma": {
-    "stance:retreat:demon": { "aversion": 0.7 },
-    "stance:attack:demon":  { "aversion": 0.5 },
-    "stance:charge:demon":  { "aversion": 0.5 },
-    "stance:hold:demon":    { "aversion": -0.4, "responsiveness": 0.3 },
-    "killed":               { "aversion": 0.3, "merit": -0.3 },
-    "gate_slammed":         { "aversion": 0.2, "repetition": 0.3 },
-    "helped":               { "responsiveness": 0.6, "merit": 0.5 }
+    "stance:retreat:demon": {
+      "aversion": 0.7
+    },
+    "stance:attack:demon": {
+      "aversion": 0.5
+    },
+    "stance:charge:demon": {
+      "aversion": 0.5
+    },
+    "stance:hold:demon": {
+      "aversion": -0.4,
+      "responsiveness": 0.3
+    },
+    "killed": {
+      "aversion": 0.3,
+      "merit": -0.3
+    },
+    "gate_slammed": {
+      "aversion": 0.2,
+      "repetition": 0.3
+    },
+    "helped": {
+      "responsiveness": 0.6,
+      "merit": 0.5
+    }
   }
 }
