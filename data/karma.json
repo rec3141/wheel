@@ -1,0 +1,18 @@
+{
+  "_doc": "Default karma weights. Keys: stance:<stance>:<archetype>, stance:<stance>:<kind>, stance:<stance>, or an event name (responsive, rigid, tend, route_repeat...). Values push karma keys; each push is capped at karma.max_step. Realm files may add a 'karma' table that overrides these per key.",
+  "default": {
+    "stance:retreat:pursuer": { "aversion": 0.6 },
+    "stance:attack:pursuer":  { "aversion": 0.4 },
+    "stance:charge:pursuer":  { "aversion": 0.4 },
+    "stance:hold:pursuer":    { "aversion": -0.3, "responsiveness": 0.2 },
+    "stance:pursue:lure":     { "craving": 0.7 },
+    "stance:hold:lure":       { "craving": -0.3, "responsiveness": 0.2 },
+    "stance:attack:bystander": { "comparison": 0.6, "aversion": 0.3 },
+    "stance:ignore:bystander": { "absorption": 0.1 },
+    "stance:absent":          { "absorption": 0.3 },
+    "tend":                   { "responsiveness": 0.8, "absorption": -0.3 },
+    "responsive":             { "responsiveness": 1.0 },
+    "rigid":                  { "repetition": 0.4 },
+    "route_repeat":           { "repetition": 0.8 }
+  }
+}

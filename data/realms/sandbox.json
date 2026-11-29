@@ -1,0 +1,24 @@
+{
+  "_doc": "Chassis test realm: one of each shared-kit entity, Pig on. Not part of the wheel.",
+  "name": "Sandbox",
+  "profile": {
+    "resolution": [320, 180], "fov_deg": 75, "palette": "", "dither": 0.0,
+    "fog": { "color": "#000000", "start": 4.0, "end": 30.0 },
+    "textures": "grey", "post": [], "movement": { "speed_scale": 1.0 },
+    "ambient": "#606060"
+  },
+  "pig": true,
+  "level": {
+    "filler_tags": ["any"],
+    "slots": [
+      { "id": "start", "at": [0, 0], "chunk": "lm_start" },
+      { "id": "a", "at": [1, 0] },
+      { "id": "b", "at": [2, 0] },
+      { "id": "c", "at": [0, 1] },
+      { "id": "d", "at": [1, 1] },
+      { "id": "gate", "at": [2, 1], "chunk": "lm_gate" }
+    ],
+    "links": [["start", "a"], ["a", "b"], ["start", "c"], ["c", "d"], ["d", "gate"], ["b", "gate"]]
+  },
+  "karma": {}
+}
