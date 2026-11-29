@@ -5,7 +5,7 @@
 // MultiMesh: COLOR tints each instance, INSTANCE_CUSTOM.x is a phase for the
 // wind sway (sway_amp metres at the tip, scaled by UV.y / height).
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
 
 uniform vec3 base : source_color = vec3(0.3, 0.85, 0.6);
 uniform vec3 deep : source_color = vec3(0.02, 0.2, 0.12);
@@ -69,8 +69,8 @@ void fragment() {
 		vec3 r1 = refract(-v, n, 1.0 / ior);
 		vec3 r2 = refract(-v, n, 1.0 / (ior + dispersion));
 		vec3 inner = vec3(facets(r0 + obj_pos * 0.4), facets(r1 + obj_pos * 0.4), facets(r2 + obj_pos * 0.4));
-		vec3 body = mix(deep, tint, 0.35 + 0.65 * inner);
-		ALBEDO = mix(body * 0.35, wilt_col, wilt);
+		vec3 body = mix(deep, tint, 0.55 + 0.45 * inner);
+		ALBEDO = mix(body * 0.55, wilt_col, wilt);
 		METALLIC = 0.0;
 		ROUGHNESS = roughness + wilt * 0.5;
 		SPECULAR = 0.9;

@@ -17,11 +17,11 @@ var _last_level := 0
 func setup(v, ent: Entity) -> void:
 	super(v, ent)
 	if _flower == null:
-		_flower = MeshKit.blossom(2, 6)
+		_flower = MeshKit.blossom(2, 6, Color(0.6, 0, 0))
 	mat = view.mats.make("lotus", {"emission_energy": 3.2, "bob": 0.0})
 	var xfs: Array = []
 	var custom: Array = []
-	var cols := [Color(1.0, 0.92, 0.55), Color(1.0, 0.55, 0.45), Color(1.0, 0.97, 0.92)]
+	var cols := [Color(1.0, 0.62, 0.08), Color(1.0, 0.85, 0.15), Color(1.0, 0.36, 0.12), Color(1.0, 0.95, 0.85)]
 	for i in range(n):
 		var a := TAU * float(i) / n
 		var p := Vector3(cos(a) * radius, 0.0, sin(a) * radius)
@@ -36,6 +36,8 @@ func setup(v, ent: Entity) -> void:
 	petals.amount = 12
 	petals.lifetime = 3.0
 	petals.emitting = false
+	petals.one_shot = true
+	petals.explosiveness = 0.6
 	var pm := ParticleProcessMaterial.new()
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
 	pm.emission_ring_radius = radius

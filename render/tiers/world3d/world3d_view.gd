@@ -46,8 +46,14 @@ var forced_decay := -1.0
 var forced_melt := -1.0
 var _vp_old: Dictionary = {}
 var _melt_target := 0.0
+var _stats_at := -1.0
 
 static func load_spec(realm_id: StringName) -> Dictionary:
+	# tools: --spec <path> loads another scene spec (look-dev variants)
+	var a := OS.get_cmdline_user_args()
+	var i := a.find("--spec")
+	if i >= 0 and i + 1 < a.size() and FileAccess.file_exists(a[i + 1]):
+		return JsonUtil.load_dict(a[i + 1])
 	return JsonUtil.load_dict(SCENE_DIR + String(realm_id) + ".json")
 
 func setup(world: World) -> void:
@@ -114,6 +120,8 @@ func _read_tool_args() -> void:
 				forced_decay = clampf(float(a[i + 1]), 0.0, 1.0)
 			"--melt":
 				forced_melt = clampf(float(a[i + 1]), 0.0, 1.0)
+			"--stats":
+				_stats_at = maxf(0.05, float(a[i + 1]))
 
 ## Bounding box of the walkable cells and the composition origin.
 func _find_court() -> void:
@@ -165,6 +173,16 @@ func sync(delta: float) -> void:
 		builder.update(self, delta)
 	mats.set_all("time_s", time)
 	mats.set_all("motion", motion)
+	if _stats_at > 0.0 and time >= _stats_at:
+		_stats_at = -1.0
+		var st := stats()
+		st["draw_calls"] = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+		st["primitives_drawn"] = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
+		st["objects_drawn"] = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME)
+		st["video_mem_mb"] = RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576
+		if builder and builder.parts.has("airavata_counts"):
+			st["airavata"] = builder.parts["airavata_counts"]
+		print("[world3d stats] ", JSON.stringify(st))
 
 func _place_camera() -> void:
 	var p := w.player

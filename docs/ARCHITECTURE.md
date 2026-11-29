@@ -44,6 +44,17 @@ render/
   post.gdshader       one pass: echo (bat, depth-encoded world), sharpen, bloom, dichromat, grade,
                       vignette, sterile HUD, melt feedback, palette + dither, cross-fade, flash
   assets.gd           texture/sprite/palette loading with generated fallbacks
+  tiers/world3d/      the free-3D view tier (docs/FIDELITY.md): a profile with "tier": "world3d"
+                      is drawn by World3DView (Pipeline._pick_view); the grid stays the walkable blueprint
+    world3d_view.gd   camera, actors per entity, decay easing, shared uniforms; tools --camera/--decay/
+                      --quality/--stats/--spec/--w3d
+    environment.gd    W3DEnv: quality presets (tuning world3d.presets), Compatibility fallback, sky/GI/fog/post
+    decay.gd          W3DDecay: decay = 1 - realm.merit -> sign strengths (spec "decay.signs")
+    mats.gd           W3DMats: shader material registry (shared uniforms each frame)
+    build/            scene builders named by data/scenes/<realm>.json "builder" (gods: heaven.gd + arch,
+                      flora, clouds, flowers, airavata); kit.gd = MeshKit procedural meshes
+    actors/           3D stand-ins by archetype (deva, garland, marker, generic)
+    shaders/          sky, lapis ground, gem, water, clouds, lotus, bodies, halos, rays...
   assets3d.gd         Assets3D: PBR materials, HDRI skies, glTF and AI-generated models by lock id,
                       with fallbacks when not fetched (docs/ASSETS3D.md)
 ui/hud.gd             crosshair, health, face, messages, cue captions
@@ -51,7 +62,8 @@ ui/debug_overlay.gd   F1: stances, karma, routing odds, director, realm lines
 ui/pause_menu.gd      Esc/Start: pause outside the fiction; Q quits (resume at the start of the life)
 ui/retry_prompt.gd    after a death: Return (merit) or Let go
 scenes/main.gd        boots a run, ticks World in _physics_process, swaps lives
-data/                 tuning.json, routing.json, karma.json, game.json, realms/*.json, chunks/*.json
+data/                 tuning.json, routing.json, karma.json, game.json, realms/*.json, chunks/*.json,
+                      scenes/<realm>.json (free-3D scene specs: builder, cameras, layout, decay signs)
 tests/                runner.tscn + test_*.gd (extends T from helpers.gd)
 tools/shot.sh         headless screenshot via xvfb
 tools/assets3d/       fetch.py: CC0 fetch from assets3d.lock.json into assets3d/ (gitignored), AI-3D import

@@ -54,7 +54,8 @@ settings menu exposes them. Every tier honours the safety limiter and reduced mo
 2. Heaven art bible (research, with vision on pure-land paintings).
 3. 3D asset pipeline (CC0 fetch with licences, AI-3D importer, size policy). Desktop CI builds.
 4. Heaven vertical slice: one garden of the god realm, hero-shot quality, playable with the real
-   sim (melt, merit clock, garland, descend).
+   sim (melt, merit clock, garland, descend). **First slice built** (render/tiers/world3d,
+   data/scenes/gods.json); hero shots and pass notes in docs/screens/heaven_notes.md.
 5. Humans on the free-3D tier (modern, plain, beautiful in an ordinary way).
 6. Finale and bardo on the high tier; asuras gains real-time lights and normal maps (2008 look).
 7. Iterate on hero shots until the god realm is the most beautiful thing the player has seen.

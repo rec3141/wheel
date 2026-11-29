@@ -70,6 +70,8 @@ func _ready() -> void:
 		weaver_settings.open.call_deferred(not args.has("shot"))
 	if args.has("shot") and not args.has("overlay"):
 		overlay.visible = false
+	if args.has("nohud"):   # tools: clean frames for hero shots (tools/heaven_shots.sh)
+		hud.visible = false
 	_script = InputScript.parse(String(args.get("script", "")))
 	if args.has("tune"):
 		for kv in String(args["tune"]).split(","):

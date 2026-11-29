@@ -62,7 +62,9 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 p = wpos.xz;
+	// world projection by the surface's facing (floors use xz; walls their own plane)
+	vec3 wn = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
+	vec2 p = abs(wn.y) > 0.5 ? wpos.xz : (abs(wn.x) > abs(wn.z) ? wpos.zy : wpos.xy);
 	// lapis stone: deep blue with cloudy mid tones and thin calcite veins
 	float n = fbm(p * 0.6);
 	float n2 = fbm(p * 2.3 + 4.0);
@@ -81,7 +83,7 @@ void fragment() {
 	float lat = 1.0 - smoothstep(0.02, 0.09, min(g2.x, g2.y));
 	vec2 d2 = abs(fract((below - cord_offset) / cord_spacing) - 0.5);
 	float diag = 1.0 - smoothstep(0.015, 0.05, abs(d2.x - d2.y));
-	float banner = max(lat, diag * 0.6) * (0.55 + 0.45 * smoothstep(0.3, 0.9, n));
+	float banner = max(lat, diag * 0.35) * (0.35 + 0.65 * smoothstep(0.45, 0.95, n));
 	float through = (1.0 - smoothstep(0.2, 0.7, n)) * 0.85 + 0.15;    // clearer where the stone is paler
 	// gold cords on the surface, raised
 	vec2 q = (p - cord_offset) / cord_spacing;
@@ -102,7 +104,7 @@ void fragment() {
 	vec3 alb = stone;
 	float metal = 0.0;
 	float rough = 0.32 + 0.15 * n2;
-	vec3 em = gold * banner * lattice_glow * through * 0.6;
+	vec3 em = gold * banner * lattice_glow * through * 0.3;
 	alb = mix(alb, gold, fleck);
 	metal = max(metal, fleck);
 	alb = mix(alb, gold * twist, cord);

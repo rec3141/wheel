@@ -7,7 +7,7 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 uniform vec3 gold : source_color = vec3(1.0, 0.74, 0.34);
 uniform vec3 deep : source_color = vec3(0.9, 0.5, 0.22);
 uniform float emission_energy = 1.1;
-uniform float caustic_energy = 0.9;
+uniform float caustic_energy = 0.35;
 uniform float time_s = 0.0;
 uniform float motion = 1.0;
 uniform float light_level = 1.0;
@@ -52,8 +52,8 @@ void fragment() {
 	vec2 p = wpos.xz;
 	float sand = hash12(floor(p * 90.0));
 	float sparkle = step(0.985, sand);
-	float ca = caustic(p * 0.35) * 0.7 + caustic(p * 0.8 + 3.0) * 0.3;
-	vec3 c = mix(deep, gold, 0.6 + 0.4 * hash12(floor(p * 7.0)));
+	float ca = caustic(p * 1.1) * 0.6 + caustic(p * 2.3 + 3.0) * 0.4;
+	vec3 c = mix(deep, gold, 0.75 + 0.25 * hash12(floor(p * 3.0)));
 	ALBEDO = c;
 	METALLIC = 0.85;
 	ROUGHNESS = 0.35 - sparkle * 0.3;

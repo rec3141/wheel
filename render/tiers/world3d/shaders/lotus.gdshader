@@ -6,7 +6,7 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
 
-uniform float emission_energy = 2.2;
+uniform float emission_energy = 1.3;
 uniform float bob = 0.04;
 uniform float time_s = 0.0;
 uniform float motion = 1.0;
@@ -37,7 +37,7 @@ void vertex() {
 void fragment() {
 	float tip = UV.y;
 	float vein = 0.85 + 0.15 * sin(UV.x * 40.0);
-	vec3 base = mix(lc * 0.55, mix(lc, vec3(1.0), 0.35), smoothstep(0.0, 0.9, tip));
+	vec3 base = mix(mix(lc, vec3(1.0), 0.55), lc, smoothstep(0.1, 0.95, tip));
 	vec3 c = mix(base * vein, vec3(1.0, 0.82, 0.35), pod);
 	vec3 brown = vec3(0.32, 0.2, 0.1);
 	c = mix(c, brown, wilt);

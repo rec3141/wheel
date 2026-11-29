@@ -4,12 +4,12 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
-uniform vec3 red : source_color = vec3(0.72, 0.10, 0.08);
-uniform vec3 red_dark : source_color = vec3(0.42, 0.04, 0.05);
+uniform vec3 red : source_color = vec3(0.50, 0.05, 0.06);
+uniform vec3 red_dark : source_color = vec3(0.30, 0.02, 0.04);
 uniform vec3 gold : source_color = vec3(1.0, 0.76, 0.36);
 uniform vec3 green : source_color = vec3(0.12, 0.45, 0.32);
 uniform vec3 blue : source_color = vec3(0.10, 0.25, 0.62);
-uniform float emission_energy = 0.25;
+uniform float emission_energy = 0.15;
 uniform float light_level = 1.0;
 uniform float joyless = 0.0;
 uniform float stays = 0.0;
@@ -40,9 +40,13 @@ void fragment() {
 	c = mix(c, gold, rose2);
 	metal = max(metal, rose2);
 	// scattered gold flowers in the field
-	vec2 g = fract(p * 6.0) - 0.5;
-	float fl = 1.0 - smoothstep(0.08, 0.1, length(g) * (1.0 + 0.4 * cos(atan(g.y, g.x) * 5.0)));
-	c = mix(c, gold, fl * 0.7 * step(r, 0.78) * step(0.26, r));
+	// a woven field: fine warp and weft, and a ring of small gold roundels
+	float weave = 0.9 + 0.1 * sin(UV.x * 900.0) * sin(UV.y * 900.0);
+	c *= weave;
+	float ring = smoothstep(0.5 - aa, 0.5, r) * (1.0 - smoothstep(0.51 - aa, 0.51, r));
+	float dots = 1.0 - smoothstep(0.012, 0.016, length(vec2(fract(a / 6.2831 * 24.0) - 0.5, (r - 0.62) * 4.0)) * 0.25);
+	c = mix(c, gold, max(ring, dots * step(0.58, r) * step(r, 0.66)));
+	metal = max(metal, ring);
 	c = mix(c, c * vec3(0.6, 0.55, 0.5), joyless * 0.6);
 	ALBEDO = c;
 	METALLIC = metal;

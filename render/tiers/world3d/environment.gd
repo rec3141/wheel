@@ -45,6 +45,14 @@ static func preset(name: String, compat := false) -> Dictionary:
 	var q: Dictionary = (all.get("high", {}) as Dictionary).duplicate(true)
 	q.merge(all.get(name, {}), true)
 	q["name"] = name
+	# tools: --w3d key=value,key=value overrides preset keys (look-dev)
+	var a := OS.get_cmdline_user_args()
+	var i := a.find("--w3d")
+	if i >= 0 and i + 1 < a.size():
+		for kv in a[i + 1].split(","):
+			var parts := kv.split("=")
+			if parts.size() == 2:
+				q[parts[0]] = str_to_var(parts[1])
 	if compat:
 		var c: Dictionary = Tuning.v("world3d.compat", {})
 		q.merge(c, true)

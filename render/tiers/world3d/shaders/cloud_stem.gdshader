@@ -26,7 +26,8 @@ void vertex() {
 void fragment() {
 	float s = fract(UV.x * stripes);
 	int i = int(mod(floor(UV.x * stripes), 4.0));
-	vec3 c = (i == 0) ? c0 : (i == 1) ? c1 : (i == 2) ? c2 : c1;
+	vec3 c = c1;
+	if (i == 0) { c = c0; } else if (i == 2) { c = c2; }
 	// soft painted edges between stripes, a fine dark line on each edge
 	float edge = smoothstep(0.0, 0.06, s) * smoothstep(1.0, 0.94, s);
 	c *= mix(0.55, 1.0, edge);

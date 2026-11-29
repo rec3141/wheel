@@ -10,19 +10,19 @@ shader_type sky;
 render_mode use_quarter_res_pass;
 
 uniform vec3 zenith_col : source_color = vec3(0.035, 0.09, 0.30);
-uniform vec3 lapis_col : source_color = vec3(0.12, 0.30, 0.66);
+uniform vec3 lapis_col : source_color = vec3(0.09, 0.24, 0.62);
 uniform vec3 white_col : source_color = vec3(0.98, 0.94, 0.85);
-uniform vec3 gold_col : source_color = vec3(1.0, 0.78, 0.40);
-uniform vec3 horizon_col : source_color = vec3(1.0, 0.70, 0.45);
+uniform vec3 gold_col : source_color = vec3(1.0, 0.70, 0.28);
+uniform vec3 horizon_col : source_color = vec3(1.0, 0.60, 0.32);
 uniform vec3 below_col : source_color = vec3(0.95, 0.62, 0.55);
 uniform vec3 deep_col : source_color = vec3(0.45, 0.30, 0.42);
 uniform float lapis_edge = 0.30;
 uniform float white_edge = 0.11;
 uniform float softness = 0.012;
-uniform float e_zenith = 0.55;
-uniform float e_lapis = 0.9;
+uniform float e_zenith = 0.35;
+uniform float e_lapis = 0.62;
 uniform float e_white = 2.2;
-uniform float e_gold = 1.6;
+uniform float e_gold = 1.0;
 uniform float e_below = 1.3;
 uniform float energy = 1.0;
 uniform float time_s = 0.0;
@@ -101,7 +101,7 @@ vec3 flowers(vec3 d, vec3 c) {
 	}
 	float az = atan(d.x, d.z);
 	float el = asin(clamp(d.y, -1.0, 1.0));
-	vec2 p = vec2(az * 14.0 + time_s * 0.01 * motion, el * 14.0 - time_s * 0.004 * motion);
+	vec2 p = vec2(az * 22.0 + time_s * 0.01 * motion, el * 22.0 - time_s * 0.004 * motion);
 	vec2 cell = floor(p);
 	vec2 f = fract(p) - 0.5;
 	float h = hash12(cell);
@@ -112,13 +112,13 @@ vec3 flowers(vec3 d, vec3 c) {
 	float rot = h * 40.0 + time_s * 0.05 * motion;
 	float r = length(f);
 	float th = atan(f.y, f.x) + rot;
-	float size = 0.09 + 0.07 * hash12(cell + 1.7);
+	float size = 0.08 + 0.05 * hash12(cell + 1.7);
 	float shape = size * (0.62 + 0.38 * abs(cos(th * 2.5)));
 	float m = 1.0 - smoothstep(shape * 0.92, shape, r);
 	float core = 1.0 - smoothstep(size * 0.2, size * 0.28, r);
-	vec3 petal = mix(vec3(1.0, 0.78, 0.82), vec3(1.0, 0.97, 0.93), step(0.5, hash12(cell + 9.0)));
+	vec3 petal = mix(vec3(1.0, 0.62, 0.70), vec3(1.0, 0.92, 0.86), step(0.6, hash12(cell + 9.0)));
 	vec3 fc = mix(petal * 1.1, vec3(1.0, 0.8, 0.35) * 1.4, core);
-	return mix(c, fc * (1.0 - joyless * 0.6), m * 0.9 * smoothstep(lapis_edge, lapis_edge + 0.06, d.y));
+	return mix(c, fc * 0.8 * (1.0 - joyless * 0.6), m * 0.85 * smoothstep(lapis_edge + 0.03, lapis_edge + 0.15, d.y));
 }
 
 // ---- Indra's net ----
@@ -167,10 +167,10 @@ vec3 net(vec3 ro, vec3 d, vec3 base) {
 	// gold threads between the knots (anti-aliased by projected pixel size)
 	vec2 g = abs(fract(q.xz / net_spacing + 0.5) - 0.5) * net_spacing;
 	float px = 0.0016 * t;
-	float thread_w = 0.05;
-	float th = max(1.0 - smoothstep(thread_w, thread_w + px, g.x), 1.0 - smoothstep(thread_w, thread_w + px, g.y));
+	float thread_w = 0.03;
+	float th = max(1.0 - smoothstep(thread_w, thread_w + px, g.x), 1.0 - smoothstep(thread_w, thread_w + px, g.y)) * 0.18;
 	th *= clamp(thread_w * 3.0 / px, 0.0, 1.0);    // fade threads that go sub-pixel
-	float fade = smoothstep(net_start * 0.7, net_start + 0.15, d.y) * net_strength;
+	float fade = smoothstep(net_start * 0.7, net_start + 0.25, d.y) * net_strength * (1.0 - smoothstep(250.0, 700.0, t));
 	vec3 col = mix(base, gold_col * 1.6 * light_level, th * 0.55 * fade);
 	vec4 hit = trace_net(ro, d, kc, 1, vec2(1e5));
 	if (hit.z < 1e8) {
