@@ -433,11 +433,8 @@ def cmd_generated(args):
         log("REFUSED: meta.licence %r; generated output must be ours to dedicate CC0" % meta["licence"])
         return 3
     dest = os.path.join(lockfile.ASSET_DIR, "generated", aid)
-    os.makedirs(dest, exist_ok=True)
     out = os.path.join(dest, "model.glb")
-    if os.path.abspath(out) != model:
-        shutil.copyfile(model, out)
-    sha, size = net.sha256_file(out), os.path.getsize(out)
+    sha, size = net.sha256_file(model), os.path.getsize(model)
     e = {"source": "generated", "source_id": meta.get("provider_job", aid), "kind": "generated",
          "title": meta.get("title", aid), "page": meta.get("page", ""),
          "licence": lockfile.ALLOWED_LICENCE,
@@ -455,6 +452,9 @@ def cmd_generated(args):
     if errs:
         log("REFUSED:\n  " + "\n  ".join(errs))
         return 3
+    os.makedirs(dest, exist_ok=True)
+    if os.path.abspath(out) != model:
+        shutil.copyfile(model, out)
     with open(os.path.join(dest, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(e["meta"], f, indent=1)
         f.write("\n")

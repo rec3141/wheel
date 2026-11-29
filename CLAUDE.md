@@ -15,6 +15,8 @@ Research briefs (art, texts, audio): `docs/research/`.
   Extra args go after `--` to the game: `--realm`, `--seed`, `--yaw`, `--spawn demon,lure` (sprites in a row in front of you).
   Look at the screenshots: the Read tool shows images.
 - Run the game: `$GODOT --path . -- --realm hell`.
+- 3D assets (CC0 + AI-generated, never committed): `python3 tools/assets3d/fetch.py`, then `--import`.
+  Load by id with `Assets3D` (falls back when not fetched). See `docs/ASSETS3D.md`.
 
 ## Rules
 - Simulation is pure: `World` and everything it owns are RefCounted, ticked at 60 Hz, no nodes.

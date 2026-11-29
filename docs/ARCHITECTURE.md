@@ -44,6 +44,8 @@ render/
   post.gdshader       one pass: echo (bat, depth-encoded world), sharpen, bloom, dichromat, grade,
                       vignette, sterile HUD, melt feedback, palette + dither, cross-fade, flash
   assets.gd           texture/sprite/palette loading with generated fallbacks
+  assets3d.gd         Assets3D: PBR materials, HDRI skies, glTF and AI-generated models by lock id,
+                      with fallbacks when not fetched (docs/ASSETS3D.md)
 ui/hud.gd             crosshair, health, face, messages, cue captions
 ui/debug_overlay.gd   F1: stances, karma, routing odds, director, realm lines
 ui/pause_menu.gd      Esc/Start: pause outside the fiction; Q quits (resume at the start of the life)
@@ -52,6 +54,7 @@ scenes/main.gd        boots a run, ticks World in _physics_process, swaps lives
 data/                 tuning.json, routing.json, karma.json, game.json, realms/*.json, chunks/*.json
 tests/                runner.tscn + test_*.gd (extends T from helpers.gd)
 tools/shot.sh         headless screenshot via xvfb
+tools/assets3d/       fetch.py: CC0 fetch from assets3d.lock.json into assets3d/ (gitignored), AI-3D import
 ```
 
 ## Tick (60 Hz, World.tick)
