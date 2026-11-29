@@ -23,6 +23,12 @@ func _ready() -> void:
 	overlay = DebugOverlay.new()
 	ui.add_child(overlay)
 	var args := _args()
+	# Touch layer: phones in landscape (or --touch 1 to preview on desktop).
+	var touch := TouchControls.new()
+	touch.visible = DisplayServer.is_touchscreen_available() or args.has("touch")
+	touch.overlay_toggled.connect(func(): overlay.visible = not overlay.visible)
+	ui.add_child(touch)
+	reader.touch = touch
 	Game.new_run(int(args.get("seed", -1)))
 	start_life(StringName(args.get("realm", Game.start_realm())))
 	if args.has("yaw"):

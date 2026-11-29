@@ -344,15 +344,14 @@ def render_rolmo(rng):
     accelerando is the rhythmic signature of Tibetan cymbal playing."""
     dur = 5.8
     out = np.zeros(int(dur * SR))
-    t_hit, gap, level = 0.0, 0.0, 1.0
-    hits = [(0.0, 1.0)]
-    t_hit, gap = 1.6, 0.42
+    hits = [(0.0, 1.0)]                 # (time s, level): the opening crash
+    t_hit, gap, level = 1.6, 0.42, 1.0  # roll starts at 1.6 s
     while gap > 0.03 and t_hit < dur - 0.5:
         hits.append((t_hit, level))
         t_hit += gap
         gap *= 0.8
         level *= 0.88
-    for i, (th, lv) in enumerate(hits):
+    for th, lv in hits:
         start = int(th * SR)
         length = min(len(out) - start, int(2.5 * SR))
         out[start:start + length] += cymbal_stroke(length / SR, rng, amp=lv)[:length]
@@ -506,7 +505,7 @@ RENDERS = {
 
 def main(argv):
     names = argv or list(RENDERS)
-    for i, name in enumerate(names):
+    for name in names:
         if name not in RENDERS:
             sys.exit(f"unknown render '{name}'; choose from {', '.join(RENDERS)}")
         rng = np.random.default_rng(1000 + list(RENDERS).index(name))

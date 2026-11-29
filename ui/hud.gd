@@ -31,7 +31,7 @@ func _process(_d: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var sz := size
+	var sz := get_viewport_rect().size
 	var c := sz * 0.5
 	draw_line(c - Vector2(8, 0), c + Vector2(8, 0), Color(1, 1, 1, 0.6), 2)
 	draw_line(c - Vector2(0, 8), c + Vector2(0, 8), Color(1, 1, 1, 0.6), 2)

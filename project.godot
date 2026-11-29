@@ -14,7 +14,9 @@ Game="*res://core/game.gd"
 [display]
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/stretch/mode="disabled"
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
 
 [physics]
 common/physics_ticks_per_second=60
@@ -29,3 +31,6 @@ textures/default_filters/use_nearest_mipmap_filter=true
 [debug]
 gdscript/warnings/inference_on_variant=1
 gdscript/warnings/untyped_declaration=0
+
+[input_devices]
+pointing/emulate_mouse_from_touch=false
