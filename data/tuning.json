@@ -19,7 +19,7 @@
   },
   "karma": {
     "fast_half_life": 90.0, "slow_lives": 3.0, "max_step": 0.05,
-    "fast_weight": 0.6, "slow_weight": 0.4
+    "fast_weight": 0.6, "slow_weight": 0.4, "merit_scale": 1.0
   },
   "routing": {
     "temperature": 0.6,
@@ -32,6 +32,108 @@
     "temptation_explore": 0.2
   },
   "recorder": { "clip_seconds": 10.0, "clip_hz": 20, "max_clips": 30, "exaggerate": 1.25 },
-  "safety": { "max_luma_step": 0.12, "max_flash_hz": 3.0 },
-  "accessibility": { "reduced_motion": false, "reduced_motion_scale": 0.3, "figure_lures": true }
+  "safety": { "max_luma_step": 0.12, "max_flash_hz": 3.0, "flash_threshold": 0.1, "brightness_cap": 1.0, "grid": [16, 9] },
+  "accessibility": { "reduced_motion": false, "reduced_motion_scale": 0.3, "figure_lures": true },
+  "audio": {
+    "_doc": "Volumes in dB per bus; reduced_intensity lowers music and stingers and limits SFX peaks (no sudden loud sounds); reduce_high_freq is a -6 dB shelf above 6 kHz on SFX, stingers and UI; mono downmixes the master. bat_click_pitch scales the echolocation click (0.4-1.0 moves it from ~9 kHz down to ~3.5 kHz). Read by audio/audio_director.gd (apply_options).",
+    "master_db": 0.0, "music_db": 0.0, "stingers_db": 0.0, "ambience_db": 0.0, "positional_db": 0.0, "sfx_db": 0.0, "ui_db": 0.0,
+    "reduced_intensity": false, "reduced_intensity_music_db": -6.0, "reduced_intensity_stingers_db": -6.0, "reduced_intensity_sfx_db": -4.0,
+    "reduce_high_freq": false, "mono": false, "bat_click_pitch": 1.0,
+    "duck_db": -6.0, "duck_release": 1.5, "realm_fade_out": 1.5
+  },
+  "hell": {
+    "initial_demons": 3, "demon_speed": 2.6, "demon_weave_amp": 1.1, "demon_damage": 12.0,
+    "hold_seconds": 0.8, "gun_damage": 1.0, "fire_cone_deg": 20.0, "muzzle_seconds": 0.12,
+    "spawn_per_kill": 2, "spawn_min_cells": 4, "spawn_max_cells": 14, "kill_spawn_cost": 0.35, "max_demons": 40,
+    "gate_area_cells": 2,
+    "kneel_after_kills": 2, "kneel_range": 10.0, "kneel_seconds": 4.0, "kneel_probe_seconds": 3.0,
+    "kneel_recent_shot": 1.5,
+    "ambush_demons": 3, "ambush_depth_cells": 1.5, "ambush_max_seconds": 60.0,
+    "fall_riff_delay": 2.5, "fall_tint_seconds": 3.0,
+    "lash_interval": 3.0, "lash_cue_cooldown": 10.0, "harness_slow": 0.6,
+    "falter_max_dist": 10.0,
+    "echo_pass_span": 2.5, "echo_pass_speed": 1.4, "echo_cue_cooldown": 12.0
+  },
+  "gods": {
+    "still_speed": 0.3, "melt_seconds": 60.0, "melt_recover_rate": 3.0,
+    "melt_stage_at": [0.1, 0.45, 0.8], "melt_event_step": 0.02,
+    "century_rate": 0.5, "century_melt_boost": 30.0,
+    "merit_seconds": 240.0, "merit_seconds_per_unit": 120.0, "merit_min_seconds": 60.0, "merit_max_seconds": 480.0,
+    "light_min": 0.25, "light_event_step": 0.02,
+    "garland_gaze_seconds": 2.0, "garland_steps": 4,
+    "dancers": 6, "dance_radius": 2.4, "dance_hz": 0.05, "garland_radius_scale": 0.75,
+    "descend_radius": 0.9,
+    "fall_step_seconds": 0.7, "fall_fade_seconds": 0.25
+  },
+  "bardo": {
+    "hold_seconds": 6.0, "hold_decay": 0.5, "clarity_seconds": 5.0,
+    "pursue_seconds": 1.0, "retreat_seconds": 0.3, "timeout_seconds": 49.0,
+    "white_drift_amp": 1.2, "white_drift_hz": 0.12, "white_recede": 1.5, "white_max_recede": 6.0,
+    "smoky_drift_amp": 0.5, "smoky_drift_hz": 0.25, "smoky_recede": 2.5, "smoky_max_recede": 6.0,
+    "max_brightness": 0.92, "start_brightness": 0.85, "brightness_rate": 0.25, "clarity_scale": 1.6,
+    "offer_range": 3.0, "music_volume": 0.6
+  },
+  "humans": {
+    "loop_seconds": 240.0, "walk_speed": 1.1, "old_age_speed": 0.4,
+    "renunciant_speed": 1.6, "renunciant_flee_speed": 3.4, "renunciant_lead": 4.0,
+    "follow_grace": 1.5, "follow_seconds": 3.0, "sight_gaze_seconds": 1.0,
+    "sickness_probe_seconds": 6.0,
+    "phone_buzz_every": 9.0, "phone_buzz_range": 10.0, "phone_drift_amp": 0.06, "phone_drift_hz": 3.0,
+    "sit_range": 2.6, "lifespan_seconds": 900.0
+  },
+  "finale": {
+    "approach_seconds": 9.0, "wait_seconds": 10.0, "entry_seconds": 4.5,
+    "army_count": 20, "army_start_radius": 7.0, "army_stop_radius": 2.6, "army_stop_spread": 1.2,
+    "army_weave": 0.35, "army_dissolve_seconds": 1.2,
+    "challenge_seconds": 4.0, "earth_rise_seconds": 4.0, "close_seconds": 4.0,
+    "throw_every": 0.7, "throw_speed": 4.5, "flower_radius": 1.8, "flower_fall_seconds": 1.6,
+    "image_seconds": 10.0, "door_window_seconds": 30.0, "star_rise": 0.15
+  },
+  "practice": {
+    "breath_period": 8.0, "breath_cycles": 6, "ramp_scale": 1.25, "match_tolerance": 0.18,
+    "mandala_scale": 0.6, "mandala_amp": 0.9
+  },
+  "echo": {
+    "min_frames": 4, "max_playing": 2, "loop_gap": 2.0, "alpha": 0.55, "salient": false, "anchor_dist": 4.0
+  },
+  "signatures": {
+    "burst_gap": 0.4, "auto_fire_interval": 0.12, "spray_min_shots": 3, "blend_floor": 0.2,
+    "strafe_threshold": 0.5, "peek_max_segment": 1.2, "peek_max_pause": 1.0,
+    "route_len": 3, "route_keep": 40, "default_spray_offsets": [0.0, 0.08, -0.05, 0.14, -0.1]
+  },
+  "ghosts": {
+    "start_hp_frac": 0.55, "entry_hp_frac_expired": 0.8, "entry_hp_frac_fallen": 0.35, "exit_hold": 4.0, "gate_radius": 1.0,
+    "base_weight": 1.0, "favourite_bonus": 1.0, "score_cap": 20.0, "dwell_score": 0.05, "pursue_score": 0.15, "eat_score": 1.0,
+    "greed_rate": 0.1, "greed_cap": 10.0,
+    "sharpen_pursue": 0.8, "sharpen_gaze": 0.35, "sharpen_hold": 0.05,
+    "drift_amp": 0.35, "figure_drift": 0.2, "pickup_drift": 0.12, "recede_speed": 2.5, "wall_inset": 0.45,
+    "stretch_cap": 9, "segment_seconds": 0.4, "archway_close": 1.4,
+    "pickup_radius": 0.9, "pickup_heal": 30.0, "pickup_decay": 0.6, "pickup_max_cut": 0.1, "min_max_hp": 10.0,
+    "respawn_seconds": 12.0, "whisper_soft": 0.25
+  },
+  "asuras": {
+    "soldiers_per_wave": 3, "soldier_hp": 1.0, "soldier_speed": 2.2, "soldier_damage": 8.0, "soldier_interval": 1.5,
+    "soldier_aggro": 2.5, "flee_speed": 2.8, "bystander_hp": 100.0, "tend_heal": 25.0,
+    "calm_seconds": 5.0, "bond_pips": 5, "gate_radius": 1.0, "board_rows": 6,
+    "rival_follow": 4.0, "rival_speed": 2.4, "rival_idle_every": 7.0, "entry_rank_fallen": 3, "surrender_probe": 5.0
+  },
+  "render": {
+    "transition_seconds": 1.6,
+    "echo_speed": 12.0, "echo_fade": 2.0, "echo_range": 22.0, "echo_fill": 0.06, "echo_front": 0.8, "echo_edge": 0.05,
+    "bloom": 1.0, "bloom_threshold": 0.75, "bloom_radius": 10.0,
+    "dichromat": 1.0, "sharpen": 0.6, "sterile": 1.0,
+    "melt_warp": 1.5, "melt_max": 0.93, "melt_ease_seconds": 1.0, "melt_fade_seconds": 4.0,
+    "scent_seconds": 20.0, "scent_strength": 1.0, "shimmer": 1.0, "lamp_reach": 6.0, "lamp_gain": 0.5
+  },
+  "animals": {
+    "life_min": 60.0, "life_max": 120.0, "card_seconds": 5.0, "exit_delay": 1.5,
+    "click_meter": 0.07, "meter_decay": 0.004, "echo_reveal_range": 22.0,
+    "dog_reveal": 3.5, "moth_reveal": 4.0,
+    "lamp_light": 1.2, "flame_light": 3.0, "max_lamps": 3,
+    "steer": 3.0, "steer_max": 2.6, "steer_falloff": 6.0, "flame_radius": 0.7,
+    "wanderers": 3, "wanderer_speed": 1.1, "trail_sample": 0.25, "trail_points": 120,
+    "target_trail_min_cells": 10, "target_trail_step": 0.4,
+    "min_slots": 2, "route_fraction": 0.5
+  },
+  "retry": { "base_cost": 1.0, "_cost": "base_cost * fib(tries+2): 1,2,3,5,8,13...", "arm_seconds": 0.6 }
 }

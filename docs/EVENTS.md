@@ -30,3 +30,50 @@ Payloads are dictionaries; `t` (sim seconds) is stamped automatically. Add new e
 | hud_message | anyone | text, seconds |
 | cue | anyone | name, text (visual twin of an audio cue) |
 | run_over | Main | |
+| play_clip | finale (or anyone) | clip (id), pos? (Vector2 or [x, y]: anchor when the clip's landmark is not in this level), loop? |
+| level_changed | realms (ghosts) | slots (indices whose cells changed in place), realm. WorldView rebuilds those slots |
+| sfx / music | realms (hell, asuras) | name (sfx) / cue (music), realm |
+| whispers | ghosts | level (0..1), positions? (emitter positions), realm |
+| corridor_stretched | ghosts | segments, cap, realm |
+| side_passage_opened | ghosts | by (entity id), archetype, how (release, generosity), realm |
+| ghost_pickup | ghosts | id, heal, max_hp, hp, realm |
+| ghost_carry | ghosts | id (pickup picked up to give away), realm |
+| ghost_given | ghosts | id (the hungry ghost), food (bool: a carried pickup was given), realm |
+| lure_spent | ghosts | id, archetype, realm (sharpened into wall / eaten) |
+| surrender | asuras | id, wave, realm |
+| rank_up | asuras | rank, realm |
+| bonds | asuras | pips, max, why?, realm |
+| leaderboard | asuras | rows [{label, kills, current?, rival?}], rank, realm |
+| bystander_hurt / bystander_died | asuras | id, hp?, by?, realm |
+| protected | asuras | id, hp, realm |
+| rival_burst | asuras Rival | id, signature (panic_spray, fire_cadence), frames, realm |
+| rival_shot | asuras Rival | id, yaw, pos, realm |
+| melt | gods | amount (0..1), stage (0..3), realm. Render: feedback strength = amount; walls fade from stage 2, shapes from stage 3 |
+| light | gods (or any realm) | value (multiplier on profile.light), realm. Render dims/brightens walls and sprites |
+| screen_flash | anyone | color ("#rrggbb") or colors [..], seconds (each). Drawn by render/pipeline.gd under the safety limiter. Realm.screen_tint is also drawn there (HUD skips it while Pipeline.handles_screen_tint) |
+| echo_click | animals (bat) | pos, range, realm. Render sends the echolocation ring |
+| animal_body | animals | body (bat, dog, moth), lifespan, realm. Start of an animal life; the body card shows it briefly |
+| animal_card | animals | body, next (true), realm. The silhouette card for the NEXT body, at the end of an animal life |
+| animal_death | animals | body, cause (predator, clock, flame, age), realm. Sudden; nothing warns of it |
+| leash | animals | slot (id walled off for following lives), realm |
+| weapon | hell | state (raised, lowered, fired), hit? (entity id or -1, on fired), realm. HUD/renderer: gun pose, muzzle flash; also Realm.weapon_sprite (gun_raised, gun_lowered, gun_fire, "" in the harness) |
+| gate | hell | state (open, slammed), why? (sprint, fire), realm. The gate door itself moves through door_changed |
+| gate_slammed | hell | why, realm (karma key) |
+| blow_passed | hell | id, stance, realm. A demon's blow passed through the player (Hold, Ignore, Absent) |
+| demons_multiplied | hell | killed (id), spawned (count), realm. The kill trap fired |
+| ambush | hell | slot, demons, realm. Frustration stage 2: the dead end shuts with demons inside |
+| echo_pass | hell | id (the still echo), realm. Stage 3: a demon walked through the still silhouette, in view |
+| hell_arrival | hell | arrival (rolled, fallen, returned), realm. How this Hell life began (from context.entry) |
+| harness_taken | hell | id (the sufferer), realm. Second exit begun: the next blow ends the life (exit "harness", next gods) |
+| melt_stage | gods | stage (1..3), realm. Emitted only when the stage rises (karma: absorption) |
+| garland_wilt | gods | step (0..3, also the garland's sprite_level), merit (0..1), realm |
+| fall | gods | step (0..3), color ("#rrggbb": white, black, white, red), realm. The merit clock ran out; Realm.screen_tint carries the ramped colour every tick |
+
+Music cues (`music` {cue}): hell `riff_start`, `riff_falter` (Hold onset on a demon within hell.falter_max_dist; thin the riff at once), `riff_resume`, `riff_cut` (same tick as the Hold dissolve; visual twin cue `riff_cut`), `silence` (fallen/returned arrivals); gods `gods_layers`, `gods_deepen` {stage}, `gods_fade`.
+Sfx names (`sfx` {name, pos?}): hell `gunshot`, `demon_die`, `demon_howl`, `demon_strike`, `blow_pass`, `demon_dissolve`, `demon_kneel`, `gate_open`, `gate_slam`, `gate_pass`, `ambush_slam`, `ambush_release`, `messenger_thanks`, `lash`, `harness_take`; gods `garland_rustle`, `decay_tone`, `descend_bell`.
+Exit names (`life_ended.exit`): hell `gate`, `harness`; gods `descend`, `merit_spent`; core `sentence`.
+Realm fields read by render/HUD: gods `realm.melt` (0..1), `realm.melt_stage` (0..3), `realm.light_level` (multiplier on profile.light), `realm.centuries`; any realm `screen_tint`, `weapon_sprite`, `hud_lines()`.
+| sentence_set / sentence_served | Sentence | realm, key, term / served |
+| supply_spawn | Supply | rule, id, rate, realm |
+| picked_up | Pickup | id, kind, archetype, heal, realm, source |
+| healed | realms (Tend on a wounded pursuer, e.g. a demon) | id, kind, archetype, realm |

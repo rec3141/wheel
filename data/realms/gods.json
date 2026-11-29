@@ -1,0 +1,30 @@
+{
+  "_doc": "Gods. No enemies. Trap: stillness melts the screen through three stages while a century counter climbs; a ~4 min merit clock fades the light and wilts one garland; at zero: white, black, white, red, then Hell. Exit: the descend point at the room's edge, always open; it writes a ledger entry and opens the human gate. Numbers live in tuning.json 'gods'.",
+  "name": "Gods",
+  "profile": {
+    "resolution": [320, 180], "fov_deg": 75, "palette": "", "dither": 0.0,
+    "fog": { "color": "#fff3d8", "start": 6.0, "end": 40.0 },
+    "light": 1.25, "textures": "gods", "post": ["melt"],
+    "post_params": { "grade": "#fff4e0", "saturation": 1.15 },
+    "movement": { "speed_scale": 0.8 },
+    "ambient": "#fff0d0"
+  },
+  "pig": false,
+  "hud": { "health": false, "face": "serene" },
+  "start_yaw_deg": 25,
+  "dancer_sprites": ["apsara_a", "apsara_b", "apsara_c"],
+  "garland_sprite": "garland",
+  "descent_sprite": "descent_stair",
+  "fall_colors": ["#ffffff", "#000000", "#ffffff", "#ff0000"],
+  "level": {
+    "filler_tags": ["gods"],
+    "slots": [ { "id": "garden", "at": [0, 0], "chunk": "gods_garden" } ],
+    "links": []
+  },
+  "karma": {
+    "stance:hold:garland": { "absorption": -0.3, "responsiveness": 0.3 },
+    "stance:absent":       { "absorption": 0.5 },
+    "melt_stage":          { "absorption": 0.6 },
+    "open_gate":           { "absorption": -0.5, "responsiveness": 0.3 }
+  }
+}

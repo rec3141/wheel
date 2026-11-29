@@ -1,0 +1,15 @@
+{
+  "id": "bat",
+  "name": "bat",
+  "card": "card_bat",
+  "life": [60, 120],
+  "profile": {
+    "fov_deg": 100, "eye_height": 1.7,
+    "fog": { "color": "#000000", "start": 30.0, "end": 60.0 },
+    "post": ["echo"],
+    "post_params": { "echo_color": "#9ec8ff", "echo_mark_color": "#ffb84a" }
+  },
+  "movement": { "speed_scale": 1.2 },
+  "sense": { "type": "echo", "range": 22.0 },
+  "death": { "type": "meter", "per_action": 0.07, "decay": 0.004, "sound": "owl_strike", "text": "a rush of wings" }
+}

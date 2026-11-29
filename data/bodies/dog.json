@@ -1,0 +1,15 @@
+{
+  "id": "dog",
+  "name": "dog",
+  "card": "card_dog",
+  "life": [60, 120],
+  "profile": {
+    "fov_deg": 100, "eye_height": 0.55, "light": 0.9,
+    "fog": { "color": "#30302a", "start": 4.0, "end": 26.0 },
+    "post": ["dichromat", "scent"],
+    "post_params": { "saturation": 0.85, "vignette": 0.25 }
+  },
+  "movement": { "speed_scale": 1.15 },
+  "sense": { "type": "scent", "radius": 3.5 },
+  "death": { "type": "clock" }
+}

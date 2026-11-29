@@ -1,0 +1,83 @@
+{
+ "_doc": "Human realm block (3x3 macro grid, five chunks) and the finale. Markers: p start, b inhabitant stop, 1 old age, 2 sickness, 3 death, r renunciant, o phone, t tree, q renunciant's seat, h hidden door (finale), g secret exit (finale).",
+ "chunks": {
+  "humans_kitchen": {
+   "rows": [
+    "########",
+    "#......#",
+    "#.b....#",
+    "#.......",
+    "#...2...",
+    "#......#",
+    "#..b...#",
+    "########"
+   ],
+   "tags": ["landmark"], "landmark": true, "sound": "kettle"
+  },
+  "humans_home": {
+   "rows": [
+    "########",
+    "#......#",
+    "#.b..1.#",
+    "..p....#",
+    ".......#",
+    "#..b...#",
+    "#......#",
+    "###..###"
+   ],
+   "tags": ["landmark"], "landmark": true, "sound": "clock"
+  },
+  "humans_street": {
+   "rows": [
+    "###..###",
+    "#......#",
+    "#.b..3.#",
+    "#.......",
+    "#..r....",
+    "#......#",
+    "#....b.#",
+    "###..###"
+   ],
+   "tags": ["landmark"], "landmark": true, "sound": "traffic"
+  },
+  "humans_workplace": {
+   "rows": [
+    "########",
+    "#......#",
+    "#.b..o.#",
+    ".......#",
+    ".......#",
+    "#.#..#.#",
+    "#...b..#",
+    "########"
+   ],
+   "tags": ["landmark"], "landmark": true, "sound": "office_hum"
+  },
+  "humans_tree": {
+   "rows": [
+    "###..###",
+    "#......#",
+    "#......#",
+    "#......#",
+    "#..q...#",
+    "#......#",
+    "#...t..#",
+    "########"
+   ],
+   "tags": ["landmark"], "landmark": true, "sound": "leaves"
+  },
+  "finale_tree": {
+   "rows": [
+    "########",
+    "#......#",
+    "#..t...#",
+    "#......#",
+    "#...p..#",
+    "###h####",
+    "#.g....#",
+    "########"
+   ],
+   "tags": ["landmark"], "landmark": true, "sound": "night_wind"
+  }
+ }
+}

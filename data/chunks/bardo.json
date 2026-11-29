@@ -1,0 +1,44 @@
+{
+ "_doc": "Bardo and breath practice chunks. All landmarks, so they never enter other realms' filler pools.",
+ "chunks": {
+  "bardo_threshold": {
+   "rows": [
+    "########",
+    "#......#",
+    "#......#",
+    "#...o...",
+    "#.......",
+    "#......#",
+    "#......#",
+    "########"
+   ],
+   "tags": ["landmark"], "landmark": true, "sound": "bardo_hush"
+  },
+  "bardo_hall": {
+   "rows": [
+    "########",
+    "#......#",
+    "#.....W#",
+    "#......#",
+    "..p....#",
+    "#......#",
+    "#....S.#",
+    "########"
+   ],
+   "tags": ["landmark"], "landmark": true, "sound": "bardo_drone"
+  },
+  "practice_room": {
+   "rows": [
+    "########",
+    "#......#",
+    "#......#",
+    "#...o..#",
+    "#......#",
+    "#...p..#",
+    "#......#",
+    "########"
+   ],
+   "tags": ["landmark"], "landmark": true, "sound": "practice_room_tone"
+  }
+ }
+}

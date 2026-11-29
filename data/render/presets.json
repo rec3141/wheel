@@ -1,0 +1,64 @@
+{
+  "_doc": "Reference render profiles, one per realm and animal body (render/pipeline.gd documents every key; missing post_params fall back to tuning.json 'render'). Realms own their real profile in data/realms/<id>.json; copy from here. Screenshot any of these over any realm: tools/shot.sh <realm> out.png ... -- --profile <name>. melt_preview drives the melt without the Gods realm (tools only).",
+  "profiles": {
+    "grey": {
+      "resolution": [320, 180], "fov_deg": 75, "palette": "", "dither": 0.0,
+      "fog": { "color": "#000000", "start": 4.0, "end": 30.0 }, "textures": "grey", "post": []
+    },
+    "hell": {
+      "resolution": [160, 90], "fov_deg": 75, "palette": "hell", "dither": 0.6,
+      "fog": { "color": "#1c0503", "start": 3.0, "end": 22.0 },
+      "light": 1.0, "textures": "hell", "post": [],
+      "post_params": { "grade": "#ffd2c0", "vignette": 0.35 }
+    },
+    "ghosts": {
+      "resolution": [240, 135], "fov_deg": 75, "palette": "ghosts", "dither": 0.35,
+      "fog": { "color": "#1c2320", "start": 3.0, "end": 22.0 },
+      "light": 0.85, "textures": "ghosts", "post": [],
+      "post_params": { "saturation": 0.6, "grade": "#c8d8c0", "vignette": 0.35 }
+    },
+    "bat": {
+      "resolution": [320, 180], "fov_deg": 100, "eye_height": 1.7, "textures": "animals",
+      "fog": { "color": "#000000", "start": 30.0, "end": 60.0 },
+      "post": ["echo"],
+      "post_params": { "echo_color": "#9ec8ff", "echo_mark_color": "#ffb84a" }
+    },
+    "dog": {
+      "resolution": [320, 180], "fov_deg": 100, "eye_height": 0.55, "textures": "animals",
+      "palette": "", "dither": 0.0, "light": 0.9,
+      "fog": { "color": "#30302a", "start": 4.0, "end": 26.0 },
+      "post": ["dichromat", "scent"],
+      "post_params": { "saturation": 0.85, "vignette": 0.25 }
+    },
+    "moth": {
+      "resolution": [320, 180], "fov_deg": 110, "eye_height": 1.5, "textures": "animals",
+      "light": 0.22, "dynamic_lights": true,
+      "fog": { "color": "#05060c", "start": 2.0, "end": 18.0 },
+      "post": ["bloom"],
+      "post_params": { "bloom": 1.2, "bloom_threshold": 0.75, "vignette": 0.4 }
+    },
+    "gods": {
+      "resolution": [320, 180], "fov_deg": 80, "palette": "", "dither": 0.0,
+      "fog": { "color": "#fff4e0", "start": 10.0, "end": 40.0 },
+      "light": 1.25, "textures": "gods", "post": ["melt"],
+      "post_params": { "grade": "#fff4e0", "saturation": 1.15, "melt_fade_color": "#fff6e6" }
+    },
+    "gods_melt": {
+      "resolution": [320, 180], "fov_deg": 80, "palette": "", "dither": 0.0,
+      "fog": { "color": "#fff4e0", "start": 10.0, "end": 40.0 },
+      "light": 1.25, "textures": "gods", "post": ["melt"],
+      "post_params": { "grade": "#fff4e0", "saturation": 1.15, "melt_fade_color": "#fff6e6", "melt_preview": 0.85, "melt_preview_stage": 2 }
+    },
+    "asuras": {
+      "resolution": "native", "fov_deg": 80, "palette": "", "dither": 0.0,
+      "fog": { "color": "#0c0e12", "start": 8.0, "end": 40.0 },
+      "light": 1.1, "textures": "asuras", "post": ["sharpen", "sterile"],
+      "post_params": { "saturation": 0.8, "grade": "#e8f0ff", "sharpen": 0.7, "sterile": 1.0 }
+    },
+    "humans": {
+      "resolution": "native", "fov_deg": 75, "palette": "", "dither": 0.0,
+      "fog": { "color": "#9aa4ac", "start": 18.0, "end": 60.0 },
+      "light": 1.0, "textures": "humans", "post": []
+    }
+  }
+}

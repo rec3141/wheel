@@ -1,0 +1,37 @@
+{
+  "_doc": "Hungry ghosts (preta). Lures sharpen into wall, the archway recedes down a stretching corridor, pickups heal less and shave max health. Exit: Hold a drifting lure for ghosts.exit_hold s without Pursue; the side passage opens. Numbers in data/tuning.json 'ghosts'.",
+  "name": "Hungry Ghosts",
+  "profile": {
+    "resolution": [240, 135], "fov_deg": 75, "palette": "ghosts", "dither": 0.35,
+    "fog": { "color": "#1c2320", "start": 3.0, "end": 22.0 },
+    "light": 0.85,
+    "textures": "ghosts", "post": [], "post_params": { "saturation": 0.6, "grade": "#c8d8c0", "vignette": 0.35 },
+    "movement": { "speed_scale": 0.9 }
+  },
+  "pig": true,
+  "hud": { "health": true, "face": "hungry" },
+  "start_yaw_deg": 0,
+  "level": {
+    "filler_tags": ["ghosts"],
+    "slots": [
+      { "id": "start", "at": [0, 0], "chunk": "gh_start" },
+      { "id": "a", "at": [1, 0] },
+      { "id": "corridor", "at": [2, 0], "chunk": "gh_corridor" },
+      { "id": "reserve", "at": [3, 0], "chunk": "gh_reserve" },
+      { "id": "b", "at": [1, 1] },
+      { "id": "side", "at": [2, 1], "chunk": "gh_side" }
+    ],
+    "links": [["start", "a"], ["a", "corridor"], ["a", "b"], ["corridor", "side"]]
+  },
+  "stretch": { "slot": "corridor", "into": "reserve", "rows": [3, 4], "first_col": 6 },
+  "lures": {
+    "figure":  { "tags": ["figure", "face"], "sprite": "ghost_figure", "wall": true, "sharpens": true },
+    "pickup":  { "tags": ["food", "hoard"], "sprite": "ghost_pickup", "pickup": true },
+    "archway": { "tags": ["passage", "beyond"], "sprite": "ghost_archway", "sharpens": true, "recedes": true },
+    "glint":   { "tags": ["figure", "face"], "sprite": "ghost_glint", "wall": true, "sharpens": true, "replaces": "figure" }
+  },
+  "karma": {
+    "stance:pursue:lure": { "craving": 0.8 },
+    "stance:hold:lure":   { "craving": -0.4, "responsiveness": 0.3 }
+  }
+}

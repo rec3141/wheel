@@ -40,6 +40,12 @@ func _process(_d: float) -> void:
 		parts.append("%s %.0f%%" % [r, o[r] * 100.0])
 	L.append("-- routing (gate %s): %s" % ["open" if gate else "closed", "  ".join(parts)])
 	L.append_array(w.director.debug_lines())
+	L.append_array(w.sentence.debug_lines())
+	L.append_array(w.supply.debug_lines())
+	L.append("merit %.1f" % Game.karma.merit)
 	L.append_array(w.realm.debug_lines())
+	L.append_array(Game.signatures.debug_lines())
 	L.append("ledger %d entries" % Game.ledger.size())
+	if Game.route_log.size() > 0:
+		L.append("last route: " + String(Game.route_log.back()))
 	text = "\n".join(L)

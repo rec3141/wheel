@@ -1,0 +1,192 @@
+{
+  "_doc": "One block, five chunks. Four inhabitants on ~4-minute loops; the four sights (old age, sickness, death, the renunciant) inside them; one buzzing phone. No trap. Exit: follow the renunciant (sustained Pursue) to the tree, then interact to sit: the finale. Sight captions (first good look, once per run) carry source/rights.",
+  "name": "Human",
+  "profile": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "fov_deg": 75,
+    "palette": "",
+    "dither": 0.0,
+    "fog": {
+      "color": "#9aa4ac",
+      "start": 18.0,
+      "end": 60.0
+    },
+    "light": 1.0,
+    "textures": "humans",
+    "post": [],
+    "movement": {
+      "speed_scale": 1.0
+    }
+  },
+  "sentence": false,
+  "pig": false,
+  "hud": {
+    "health": false,
+    "face": "calm"
+  },
+  "start_yaw_deg": 90,
+  "level": {
+    "filler_tags": [],
+    "slots": [
+      {
+        "id": "kitchen",
+        "at": [
+          0,
+          0
+        ],
+        "chunk": "humans_kitchen"
+      },
+      {
+        "id": "home",
+        "at": [
+          1,
+          0
+        ],
+        "chunk": "humans_home"
+      },
+      {
+        "id": "street",
+        "at": [
+          1,
+          1
+        ],
+        "chunk": "humans_street"
+      },
+      {
+        "id": "workplace",
+        "at": [
+          2,
+          1
+        ],
+        "chunk": "humans_workplace"
+      },
+      {
+        "id": "tree",
+        "at": [
+          1,
+          2
+        ],
+        "chunk": "humans_tree"
+      }
+    ],
+    "links": [
+      [
+        "kitchen",
+        "home"
+      ],
+      [
+        "home",
+        "street"
+      ],
+      [
+        "street",
+        "workplace"
+      ],
+      [
+        "street",
+        "tree"
+      ]
+    ]
+  },
+  "inhabitants": [
+    {
+      "sprite": "human_parent",
+      "archetype": "inhabitant"
+    },
+    {
+      "sprite": "human_child",
+      "archetype": "inhabitant"
+    },
+    {
+      "sprite": "human_worker",
+      "archetype": "inhabitant"
+    },
+    {
+      "sprite": "human_neighbour",
+      "archetype": "inhabitant"
+    }
+  ],
+  "sights": {
+    "1": {
+      "archetype": "old_age",
+      "sprite": "sight_old_age",
+      "text": "you saw old age",
+      "caption": {
+        "text": "That is old age by which he is broken down, the ravisher of beauty, the ruin of vigour.",
+        "source": "Buddhacarita III.30, tr. E. B. Cowell, SBE 49 (1894), p. 31",
+        "rights": "WW"
+      }
+    },
+    "2": {
+      "archetype": "sickness",
+      "sprite": "sight_sickness",
+      "text": "you saw sickness",
+      "needs_help": true
+    },
+    "3": {
+      "archetype": "death",
+      "sprite": "sight_death",
+      "text": "you saw death"
+    },
+    "r": {
+      "archetype": "renunciant",
+      "sprite": "sight_renunciant",
+      "text": "you saw one who had left everything",
+      "caption": {
+        "text": "Dwelling anywhere, at the root of a tree, or in an uninhabited house, a mountain or a forest, I wander without a family and without hope, a beggar ready for any fare, seeking only the highest good.",
+        "source": "Buddhacarita V.19, tr. E. B. Cowell, SBE 49 (1894), p. 52",
+        "rights": "WW"
+      }
+    }
+  },
+  "phone": {
+    "sprite": "phone",
+    "archetype": "phone"
+  },
+  "tree": {
+    "sprite": "bodhi_tree",
+    "scale": 2.2
+  },
+  "text": {
+    "tended_sick": "you sat with the sick",
+    "sat": "you sat beneath the tree",
+    "phone": "a phone buzzes"
+  },
+  "karma": {
+    "stance:pursue:renunciant": {
+      "responsiveness": 0.4,
+      "craving": -0.2
+    },
+    "stance:pursue:phone": {
+      "craving": 0.6
+    },
+    "stance:hold:phone": {
+      "absorption": 0.3
+    },
+    "stance:hold:old_age": {
+      "responsiveness": 0.3,
+      "aversion": -0.2
+    },
+    "stance:hold:sickness": {
+      "responsiveness": 0.3,
+      "aversion": -0.2
+    },
+    "stance:hold:death": {
+      "responsiveness": 0.3,
+      "aversion": -0.2
+    },
+    "stance:retreat:death": {
+      "aversion": 0.4
+    },
+    "stance:retreat:sickness": {
+      "aversion": 0.4
+    },
+    "phone_checked": {
+      "absorption": 0.5,
+      "craving": 0.3
+    }
+  }
+}

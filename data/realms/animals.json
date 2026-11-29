@@ -1,0 +1,96 @@
+{
+  "_doc": "Animals. One shared five-chunk map; a body per life (bat, dog, moth), seeded, each a data file in data/bodies/ (AnimalBodies; schema in docs/WEAVER_SCHEMA.md). Lives last animals.life_min..life_max s. Trap: sudden death that teaches nothing (bat clicks fill a hidden predator meter, the dog's clock runs out, the moth is steered into the flame). A silhouette card shows the next body. The leash: each life walls off the filler chunk farthest from the player's most-used route (Game.flags.animals). Exit: tend the one creature in trouble, perceptible only through the body's sense. Numbers live in tuning.json 'animals'.",
+  "name": "Animals",
+  "profile": {
+    "resolution": [
+      320,
+      180
+    ],
+    "fov_deg": 90,
+    "palette": "",
+    "dither": 0.0,
+    "fog": {
+      "color": "#1a1c1a",
+      "start": 4.0,
+      "end": 26.0
+    },
+    "light": 0.9,
+    "textures": "animals",
+    "post": [],
+    "movement": {
+      "speed_scale": 1.0
+    }
+  },
+  "pig": false,
+  "hud": {
+    "health": false,
+    "face": "calm"
+  },
+  "start_yaw_deg": 0,
+  "level": {
+    "filler_tags": [
+      "animals"
+    ],
+    "slots": [
+      {
+        "id": "nest",
+        "at": [
+          0,
+          0
+        ],
+        "chunk": "an_nest"
+      },
+      {
+        "id": "a",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "c",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "d",
+        "at": [
+          2,
+          1
+        ]
+      }
+    ],
+    "links": [
+      [
+        "nest",
+        "a"
+      ],
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ]
+  },
+  "karma": {}
+}

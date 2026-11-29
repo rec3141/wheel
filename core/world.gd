@@ -9,6 +9,9 @@ extends RefCounted
 ## realm -> director. Everything else hears about it on the Bus.
 
 const DT := 1.0 / 60.0
+## Called every tick with (world, input) after perception and stance, before
+## the realm: echo clips and signatures read the raw input here (Game registers).
+static var tick_hooks: Array[Callable] = []
 
 var dt := DT
 var time := 0.0
@@ -25,6 +28,8 @@ var entities: Array = []
 var perception := Perception.new()
 var stance := StanceClassifier.new()
 var director: Director
+var sentence: Sentence           ## karmic term: the passive way out (core/sentence.gd)
+var supply: Supply               ## karma-weighted spawning: the world answers karma (core/supply.gd)
 var fov_scale := 1.0
 var ended := false
 var end_info: Dictionary = {}
@@ -54,6 +59,8 @@ func _init(id: StringName, seed_value: int, ctx: Dictionary = {}) -> void:
 	realm.context = context
 	Bus.emit(&"life_started", {"realm": realm_id, "seed": life_seed, "life": context.get("life", 0)})
 	realm.setup()
+	sentence = Sentence.new(self)
+	supply = Supply.new(self)
 
 ## Remove this life's subscribers from the bus. Call before discarding.
 func teardown() -> void:
@@ -91,10 +98,14 @@ func tick(inp: InputFrame) -> void:
 	perception.update(self)
 	stance.update(self, inp)
 	_track_slot()
+	for h in tick_hooks:
+		h.call(self, inp)
 	if inp.interact_pressed:
 		_try_tend()
 	realm.tick(dt, inp)
 	director.tick(dt)
+	sentence.tick(dt)
+	supply.tick(dt)
 	for e in entities:
 		if not e.alive:
 			Bus.emit(&"despawned", {"id": e.id, "kind": e.kind, "archetype": e.archetype})

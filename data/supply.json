@@ -1,0 +1,24 @@
+{
+  "_doc": "Karma-weighted supply (core/supply.gd). rate = clamp(exp(sum karma coef * blended value + merit coef * min(merit/merit_ref,3) + sum event coef * count this life), min_rate, max_rate); one spawn per `every` seconds at rate 1. A realm JSON 'supply' list overrides its entry here.",
+  "realms": {
+    "hell": [
+      { "id": "potion", "kind": "pickup", "archetype": "health", "sprite": "potion_health", "heal": 20,
+        "every": 25, "start": 0.5, "max_alive": 3, "markers": "o",
+        "karma": { "merit": 0.6, "aversion": -1.5, "responsiveness": 0.8 },
+        "events": { "killed": -0.12, "dissolved": 0.25, "healed": 0.4, "helped": 0.3 },
+        "min_rate": 0.08, "max_rate": 4.0 }
+    ],
+    "asuras": [
+      { "id": "potion", "kind": "pickup", "archetype": "health", "sprite": "potion_health", "heal": 20,
+        "every": 30, "start": 0.3, "max_alive": 2, "markers": "o",
+        "karma": { "merit": 0.6, "comparison": -1.5 },
+        "events": { "killed": -0.15, "helped": 0.4, "spared": 0.4 },
+        "min_rate": 0.08, "max_rate": 4.0 }
+    ],
+    "sandbox": [
+      { "id": "potion", "kind": "pickup", "archetype": "health", "sprite": "potion_health", "heal": 20,
+        "every": 20, "max_alive": 2, "karma": { "merit": 0.6, "aversion": -1.5 },
+        "events": { "killed": -0.2, "dissolved": 0.3 } }
+    ]
+  }
+}

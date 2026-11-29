@@ -1,0 +1,345 @@
+{
+  "_doc": "Audio direction, read by audio/audio_director.gd and audio/music_machine.gd (format: audio/README.md). Assets are names in assets/audio/ (built by tools/audio). Per realm: stems (looping players, one bus each; a sync group starts sample-locked), states (stem gains in dB, unlisted stems silent; fade, per-stem fades, enter one-shots, cue, after [seconds, next], layers / whispers gain, pulse_bpm) and rules (on, match, match_not, from, once, to, quantize 'bar', fade, play, cue, param, op 'silence' | 'echoes'). Global rules run in every realm after the realm's own. sfx_names maps the names realms send in Bus 'sfx' {name} to assets; cue_sounds plays an asset for a captioned cue that has no sfx of its own. Bus 'music' {state, volume?} or {cue} or {param, value} drives the realm directly.",
+  "global": {
+    "rules": [
+      { "on": "life_ended", "match": { "cause": "death" }, "op": "silence", "fade": 0.2 },
+      { "on": "life_presented", "match_not": { "realm": ["bardo", "finale", "sandbox", "practice_breath"] }, "play": [ { "asset": "stinger_rebirth", "bus": "Stingers" }, { "asset": "bowl_home", "bus": "Stingers", "delay": 1.6, "gain_db": -6, "pitch": "home" } ] },
+      { "on": "ledger_write", "match": { "kind": ["tend", "protect", "spared"] }, "play": [ { "asset": "stinger_ledger_merit", "bus": "Stingers", "gain_db": -6 } ], "cue": { "name": "ledger", "text": "a line is written in the ledger" } },
+      { "on": "ledger_write", "match": { "kind": ["demerit", "harm"] }, "play": [ { "asset": "stinger_ledger_demerit", "bus": "Stingers", "gain_db": -6 } ], "cue": { "name": "ledger", "text": "a line is written in the ledger" } },
+      { "on": "ledger_write", "match_not": { "kind": ["tend", "protect", "spared", "demerit", "harm"] }, "play": [ { "asset": "stinger_ledger", "bus": "Stingers", "gain_db": -6 } ], "cue": { "name": "ledger", "text": "a line is written in the ledger" } },
+      { "on": "open_gate", "match_not": { "realm": ["hell"] }, "play": [ { "asset": "stinger_gate_open", "bus": "Stingers", "gain_db": -3 } ] },
+      { "on": "killed", "match_not": { "realm": ["hell"] }, "play": [ { "asset": "sfx_kill", "at": "pos" } ] },
+      { "on": "strike", "match_not": { "realm": ["hell"] }, "play": [ { "asset": "sfx_strike", "at": "entity", "gain_db": -4 } ] },
+      { "on": "dissolving", "match_not": { "realm": ["hell"] }, "play": [ { "asset": "sfx_dissolve", "at": "entity" } ] },
+      { "on": "player_hurt", "play": [ { "asset": "sfx_hurt", "bus": "SFX", "gain_db": -2 } ] },
+      { "on": "tend", "play": [ { "asset": "sfx_tend", "bus": "SFX", "gain_db": -6 } ] },
+      { "on": "door_changed", "match": { "open": true }, "match_not": { "realm": ["asuras"] }, "play": [ { "asset": "sfx_door", "at": "cell" } ] },
+      { "on": "ghost_pickup", "play": [ { "asset": "sfx_pickup", "bus": "SFX", "gain_db": -4 } ] },
+      { "on": "rival_shot", "play": [ { "asset": "sfx_shot_rival", "at": "pos" } ] },
+      { "on": "hud_message", "play": [ { "asset": "ui_message", "bus": "UI", "gain_db": -8 } ] },
+      { "on": "echo_click", "op": "echoes" }
+    ],
+    "sfx_names": {
+      "gunshot": { "asset": "sfx_shot" },
+      "gate_open": { "asset": "stinger_gate_open", "bus": "Stingers" },
+      "gate_slam": { "asset": "stinger_gate_slam", "bus": "Stingers" },
+      "gate_pass": { "asset": "gate_pass" },
+      "demon_die": { "asset": "sfx_kill", "at": "pos" },
+      "demon_howl": { "asset": "demon_howl", "at": "pos", "gain_db": -2 },
+      "demon_kneel": { "asset": "demon_kneel" },
+      "demon_strike": { "asset": "sfx_strike" },
+      "demon_dissolve": { "asset": "sfx_dissolve" },
+      "blow_pass": { "asset": "sfx_whoosh" },
+      "ambush_slam": { "asset": "stinger_gate_slam", "bus": "Stingers", "pitch": 0.8 },
+      "ambush_release": { "asset": "sfx_door" },
+      "messenger_thanks": { "asset": "messenger_thanks", "gain_db": -3 },
+      "asura_gunshot": { "asset": "asura_gunshot" },
+      "asura_rival_shot": { "asset": "" },
+      "asura_door": { "asset": "asura_door" },
+      "bat_click": { "asset": "bat_click", "pitch": "bat" },
+      "owl_strike": { "asset": "owl_strike" },
+      "moth_singe": { "asset": "moth_singe" },
+      "garland_rustle": { "asset": "garland_rustle", "gain_db": -6 },
+      "descend_bell": { "asset": "descend_bell", "bus": "Music" },
+      "decay_tone": { "asset": "decay_tone", "bus": "Music" }
+    },
+    "cue_sounds": {
+      "ghost_eat": { "asset": "ghost_eat" },
+      "whispers_soften": { "asset": "whispers_soften", "bus": "Positional", "gain_db": -4 },
+      "creature_settles": { "asset": "creature_settles" },
+      "asura_bystander_dies": { "asset": "asura_bystander_dies", "bus": "Stingers" },
+      "cough": { "asset": "cough", "gain_db": -6 },
+      "phone_buzz": { "asset": "phone_buzz", "at": "pos" },
+      "breath_in": { "asset": "breath_in", "bus": "UI" },
+      "breath_out": { "asset": "breath_out", "bus": "UI" }
+    },
+    "landmarks": {
+      "unit_size": 3.0, "max_distance": 20.0, "undiscovered_db": -10.0, "discover_fade": 2.0, "height": 1.2,
+      "sounds": {
+        "drip": { "asset": "lm_drip", "caption": "dripping, echoing" },
+        "wind": { "asset": "lm_wind", "caption": "wind through a gap" },
+        "hum_low": { "asset": "lm_hum_low", "caption": "a low electric hum" },
+        "drone": { "asset": "lm_drone", "caption": "a long horn, far off" },
+        "bowl": { "asset": "lm_bowl", "caption": "a bowl singing" },
+        "fire": { "asset": "lm_fire", "caption": "fire crackling" },
+        "pulse": { "asset": "lm_pulse", "caption": "a slow drum, far off" },
+        "water": { "asset": "lm_water", "caption": "water pouring, never filling" },
+        "clock": { "asset": "lm_clock", "caption": "a clock ticking" },
+        "kettle": { "asset": "lm_kettle", "caption": "a kettle coming to the boil" },
+        "leaves": { "asset": "lm_leaves", "caption": "leaves in the wind" },
+        "night_wind": { "asset": "lm_night_wind", "caption": "night wind" },
+        "office_hum": { "asset": "lm_office_hum", "caption": "office hum and air" },
+        "traffic": { "asset": "lm_traffic", "caption": "traffic passing" },
+        "practice_room_tone": { "asset": "lm_practice_room_tone", "caption": "a quiet room" },
+        "bardo_drone": { "asset": "lm_bardo_drone", "caption": "one low voice, held" },
+        "bardo_hush": { "asset": "lm_bardo_hush", "caption": "dark air breathing" }
+      }
+    },
+    "entities": [
+      { "match": { "archetype": ["flame"] }, "body": "moth", "asset": "moth_pull", "unit_size": 2.0, "max_distance": 16.0, "pitch_by_distance": [10.0, 1.0, 1.0, 2.0], "gain_by_distance": [10.0, -12.0, 1.0, 0.0] }
+    ],
+    "steps": { "stride": 1.6, "gain_db": -2.0, "min_speed": 0.8 }
+  },
+  "realms": {
+    "sandbox": {
+      "use": "hell",
+      "rules": [
+        { "on": "stance", "match": { "stance": "hold", "kind": "pursuer" }, "from": ["riff"], "to": "falter" },
+        { "on": "stance", "match": { "prev": "hold", "kind": "pursuer" }, "from": ["falter"], "to": "riff" },
+        { "on": "dissolving", "from": ["riff", "falter"], "to": "cut" },
+        { "on": "music", "match": { "cue": "riff_cut" }, "from": ["riff", "falter"], "to": "cut" }
+      ]
+    },
+    "hell": {
+      "home_pitch": 1.0,
+      "steps": "step_hell",
+      "stems": {
+        "chug": { "asset": "hell_chug", "sync": "hell" },
+        "riff": { "asset": "hell_riff", "sync": "hell" },
+        "drums": { "asset": "hell_drums", "sync": "hell" },
+        "bass": { "asset": "hell_bass", "sync": "hell" },
+        "fire": { "asset": "hell_fire", "bus": "Ambience" },
+        "chant": { "asset": "hell_chant" }
+      },
+      "start": "riff",
+      "states": {
+        "explore": { "stems": { "fire": 0, "chug": -3, "bass": -6 }, "fade": 1.0 },
+        "riff": { "stems": { "fire": -4, "riff": 0, "drums": 0, "bass": -2 }, "fade": 0.15 },
+        "falter": { "stems": { "fire": -6, "bass": -14 }, "fade": 0.0, "fades": { "fire": 0.3, "bass": 0.3 } },
+        "cut": {
+          "stems": { "fire": -12, "chant": -22 }, "fade": 0.0, "fades": { "fire": 0.3, "chant": 2.0 },
+          "enter": [ { "asset": "hell_drilbu", "delay": 0.15, "gain_db": -6 } ],
+          "after": [10.0, "after"]
+        },
+        "after": { "stems": { "fire": -6, "chant": -16, "chug": -16 }, "fade": 3.0 }
+      },
+      "rules": [
+        { "on": "music", "match": { "cue": "riff_falter" }, "to": "falter" },
+        { "on": "music", "match": { "cue": "riff_cut" }, "to": "cut" },
+        { "on": "music", "match": { "cue": ["riff_start", "riff_resume"] }, "to": "riff" }
+      ]
+    },
+    "ghosts": {
+      "home_pitch": 1.1225,
+      "steps": "step_ghosts",
+      "stems": {
+        "hunger": { "asset": "ghosts_hunger" },
+        "thirst": { "asset": "ghosts_thirst", "bus": "Ambience" },
+        "voiced": { "asset": "ghosts_voiced" }
+      },
+      "whispers": {
+        "assets": ["ghosts_whisper_1", "ghosts_whisper_2", "ghosts_whisper_3", "ghosts_whisper_4", "ghosts_whisper_5", "ghosts_whisper_6"],
+        "marker": "w", "auto": 6, "gap": [1.0, 6.0], "unit_size": 1.5, "max_distance": 11.0,
+        "cutoff": 2500.0, "cutoff_near": 8000.0, "near": 2.0, "filter_db": -22.0, "height": 1.3,
+        "cue": { "name": "whisper", "text": "whispering" }
+      },
+      "start": "explore",
+      "states": {
+        "explore": { "stems": { "hunger": 0, "thirst": 0 }, "whispers": 0, "fade": 2.0 },
+        "threat": { "stems": { "hunger": 0, "thirst": -4, "voiced": -6 }, "whispers": 4, "fade": 1.5, "after": [12.0, "explore"] },
+        "reveal": {
+          "stems": { "hunger": -10, "thirst": -8 }, "whispers": -12, "fade": 1.0,
+          "enter": [ { "asset": "ghosts_tingsha" }, { "asset": "ghosts_water", "delay": 1.0, "gain_db": -4 } ],
+          "cue": { "name": "offering", "text": "tingsha; water poured into a bowl" }
+        }
+      },
+      "rules": [
+        { "on": "stance", "match": { "stance": "pursue", "kind": "lure" }, "from": ["explore", "threat"], "to": "threat" },
+        { "on": "side_passage_opened", "to": "reveal" }
+      ]
+    },
+    "animals": {
+      "home_pitch": 0.75,
+      "steps": "step_animals",
+      "stems": {
+        "forest": { "asset": "animals_forest", "bus": "Ambience" },
+        "bat_cave": { "asset": "bat_cave", "bus": "Ambience" },
+        "bat_wings": { "asset": "bat_wings", "bus": "SFX" },
+        "dog_bed": { "asset": "dog_bed", "bus": "Ambience" },
+        "dog_pant": { "asset": "dog_pant", "bus": "SFX" },
+        "moth_flutter": { "asset": "moth_flutter", "bus": "SFX" },
+        "predator": { "asset": "animals_predator" }
+      },
+      "bodies": { "bat": { "state": "bat", "steps": "" }, "dog": { "state": "dog" }, "moth": { "state": "moth", "steps": "" } },
+      "pulse": { "asset": "animals_heart", "param": "fear", "bpm": [50.0, 120.0], "gain_db": [-14.0, -4.0], "min": 0.05, "fear_radius": 12.0 },
+      "start": "forest",
+      "states": {
+        "forest": { "stems": { "forest": 0 }, "fade": 2.0 },
+        "bat": { "stems": { "bat_cave": 0, "bat_wings": -12 }, "fade": 1.0 },
+        "dog": { "stems": { "dog_bed": 0, "dog_pant": -14 }, "fade": 1.0 },
+        "moth": { "stems": { "forest": -6, "moth_flutter": -12 }, "fade": 1.0 },
+        "reveal": {
+          "stems": { "forest": -8, "bat_cave": -10, "dog_bed": -10 }, "fade": 2.0, "pulse_bpm": 50.0,
+          "enter": [ { "asset": "animals_bell", "delay": 4.0 } ]
+        }
+      },
+      "rules": [
+        { "on": "animal_body", "match": { "body": ["bat", "dog", "moth"] }, "to": "{body}" },
+        { "on": "music", "match": { "state": ["bat", "dog", "moth"] }, "to": "{state}" },
+        { "on": "helped", "to": "reveal" },
+        { "on": "animal_death", "op": "silence", "fade": 0.05 }
+      ]
+    },
+    "asuras": {
+      "home_pitch": 0.8909,
+      "steps": "step_asuras",
+      "stems": {
+        "drums_a": { "asset": "asura_drums_a", "sync": "asuras" },
+        "drums_b": { "asset": "asura_drums_b", "sync": "asuras" },
+        "brass": { "asset": "asura_brass", "sync": "asuras" }
+      },
+      "start": "explore",
+      "states": {
+        "explore": { "stems": { "drums_a": -10, "drums_b": -8 }, "fade": 2.0 },
+        "battle": { "stems": { "drums_a": 0, "drums_b": 0, "brass": -2 }, "fade": 0.5 },
+        "surrender": {
+          "stems": { "drums_b": -10 }, "fade": 0.0, "fades": { "drums_b": 0.5 },
+          "enter": [ { "asset": "asura_drop", "bus": "Stingers" } ]
+        },
+        "reveal": {
+          "stems": { "drums_b": -8 }, "fade": 0.1,
+          "enter": [ { "asset": "asura_tree", "delay": 1.0, "gain_db": -6 } ],
+          "cue": { "name": "pulse", "text": "one steady drum, then quiet" },
+          "after": [8.0, "silence"]
+        },
+        "silence": { "stems": {}, "fade": 4.0 }
+      },
+      "rules": [
+        { "on": "music", "match": { "cue": "asura_skirmish" }, "from": ["explore"], "to": "battle", "quantize": "bar" },
+        { "on": "music", "match": { "cue": "asura_drop" }, "from": ["explore", "battle"], "to": "surrender" },
+        { "on": "surrender", "from": ["explore", "battle"], "to": "surrender" },
+        { "on": "rank_up", "from": ["surrender"], "to": "battle", "quantize": "bar" },
+        { "on": "sfx", "match": { "name": "asura_door" }, "to": "reveal", "quantize": "bar" }
+      ]
+    },
+    "gods": {
+      "home_pitch": 1.5,
+      "steps": "step_gods",
+      "stems": {
+        "drone": { "asset": "god_drone" },
+        "sour": { "asset": "god_sour" }
+      },
+      "layers": {
+        "items": [
+          { "asset": "god_bowl_a", "gap": [0.0, 20.0], "pitch": [1.0], "gain_db": -6, "drop_at": 0.8 },
+          { "asset": "god_bowl_b", "gap": [0.0, 20.0], "pitch": [1.0], "gain_db": -8, "drop_at": 0.6 },
+          { "asset": "god_plucks", "gap": [2.0, 20.0], "pitch": [1.0, 1.0, 2.0], "gain_db": -6, "drop_at": 0.4 },
+          { "asset": "god_line", "gap": [4.0, 20.0], "pitch": [1.0, 1.0, 0.5], "gain_db": -8, "drop_at": 0.3 },
+          { "asset": "god_pad", "gap": [0.0, 20.0], "pitch": [1.0], "gain_db": -10, "drop_at": 0.9 },
+          { "asset": "god_silnyen", "gap": [10.0, 30.0], "pitch": [1.0], "gain_db": -20, "drop_at": 0.2 },
+          { "asset": "god_tree", "gap": [20.0, 40.0], "pitch": [1.0], "gain_db": -10, "drop_at": 0.5 }
+        ],
+        "param": "decay", "detune_cents": 25.0, "cutoff": [12000.0, 1500.0]
+      },
+      "param_gain": [ { "stem": "sour", "param": "decay", "db": [-60.0, -10.0] }, { "stem": "drone", "param": "decay", "db": [0.0, -8.0] } ],
+      "start": "bliss",
+      "states": {
+        "bliss": { "stems": { "drone": 0, "sour": 0 }, "layers": 0, "fade": 3.0 },
+        "reveal": {
+          "stems": { "sour": 0 }, "layers": -80, "fade": 3.0,
+          "enter": [ { "asset": "god_reveal", "delay": 2.0 } ],
+          "cue": { "name": "bowl", "text": "one bowl, in the silence" },
+          "after": [20.0, "bliss"]
+        },
+        "fall": { "stems": {}, "layers": -80, "fade": 4.0 }
+      },
+      "rules": [
+        { "on": "light", "param": { "name": "decay", "field": "value", "map": [1.0, 0.0, 0.25, 1.0] } },
+        { "on": "music", "match": { "param": "decay" }, "param": { "name": "decay", "field": "value" } },
+        { "on": "ledger_write", "match": { "kind": "garland" }, "from": ["bliss"], "to": "reveal" },
+        { "on": "music", "match": { "cue": "gods_fade" }, "to": "fall" },
+        { "on": "music", "match": { "cue": "gods_layers" }, "from": ["fall"], "to": "bliss" }
+      ]
+    },
+    "humans": {
+      "home_pitch": 1.3348,
+      "steps": "step_humans",
+      "stems": {
+        "street": { "asset": "human_street", "bus": "Ambience" },
+        "kitchen": { "asset": "human_kitchen", "bus": "Ambience" },
+        "radio": { "asset": "human_radio" },
+        "radio_clear": { "asset": "human_radio_clear" }
+      },
+      "start": "humans",
+      "states": {
+        "humans": { "stems": { "street": 0, "kitchen": -6, "radio": -14 }, "fade": 2.0 },
+        "distraction": { "stems": { "street": 2, "kitchen": -2, "radio": -20 }, "fade": 1.0, "after": [10.0, "humans"] },
+        "practice": {
+          "stems": { "street": -10, "kitchen": -16, "radio_clear": -6 }, "fade": 3.0,
+          "cue": { "name": "radio_chant", "text": "a chant through the wall, clear now" }
+        }
+      },
+      "rules": [
+        { "on": "audio_still", "match": { "seconds": 6.0 }, "from": ["humans", "distraction"], "to": "practice" },
+        { "on": "audio_moving", "from": ["practice"], "to": "humans" },
+        { "on": "phone_checked", "to": "distraction" },
+        { "on": "stance", "match": { "stance": "pursue", "archetype": "phone" }, "to": "distraction" }
+      ]
+    },
+    "bardo": {
+      "home_pitch": 1.0,
+      "steps": "step_bardo",
+      "start_delay": 1.0,
+      "stems": {
+        "chord": { "asset": "bardo_chord" },
+        "dark": { "asset": "bardo_dark", "bus": "Ambience" }
+      },
+      "start": "bardo",
+      "states": {
+        "bardo": { "stems": { "chord": 0, "dark": 0 }, "fade": 3.0 },
+        "bardo_clarity": {
+          "stems": { "chord": -14, "dark": -6 }, "fade": 6.0,
+          "enter": [ { "asset": "bardo_tone_humans", "gain_db": -4 } ]
+        },
+        "resolve": {
+          "stems": { "dark": -12 }, "fade": 6.0,
+          "enter": [ { "asset": "bardo_tone_{realm}", "gain_db": -4 } ],
+          "cue": { "name": "bardo_resolve", "text": "the chord settles on one tone" }
+        },
+        "bardo_fade": { "stems": {}, "fade": 4.0 }
+      },
+      "rules": [
+        { "on": "routed", "to": "resolve" }
+      ]
+    },
+    "practice_breath": {
+      "steps": "",
+      "stems": {
+        "room": { "asset": "lm_practice_room_tone", "bus": "Ambience" },
+        "chant": { "asset": "hell_chant" }
+      },
+      "start": "practice_breath",
+      "states": { "practice_breath": { "stems": { "room": 0, "chant": -10 }, "fade": 3.0 } },
+      "rules": []
+    },
+    "finale": {
+      "home_pitch": 1.0,
+      "steps": "",
+      "stems": {
+        "riff": { "asset": "hell_riff" },
+        "drums_a": { "asset": "asura_drums_a" },
+        "drums_b": { "asset": "asura_drums_b" },
+        "voiced": { "asset": "ghosts_voiced" },
+        "drone": { "asset": "god_drone", "pitch": 0.985 },
+        "daughters": { "asset": "finale_daughters" }
+      },
+      "swap": { "sfx_shot": "god_pluck_*", "sfx_hit": "god_pluck_*", "sfx_kill": "god_pluck_*", "sfx_strike": "god_pluck_*", "sfx_hurt": "god_pluck_*" },
+      "start": "quiet",
+      "states": {
+        "quiet": { "stems": {}, "fade": 1.0 },
+        "mara": { "stems": { "riff": -6, "drums_a": -4, "drums_b": -6, "voiced": -4, "drone": -6, "daughters": -6 }, "fade": 4.0 },
+        "earth": {
+          "stems": {}, "fade": 0.0,
+          "enter": [ { "asset": "finale_earth", "delay": 2.0 }, { "asset": "finale_dungchen", "delay": 6.0 } ]
+        },
+        "dawn": { "stems": {}, "fade": 1.0, "enter": [ { "asset": "finale_drilbu", "gain_db": -4 } ] },
+        "silence": { "stems": {}, "fade": 2.0 }
+      },
+      "rules": [
+        { "on": "weapon_flowered", "play": [ { "asset": "god_pluck_*", "at": "entity", "gain_db": -6 } ] },
+        { "on": "earth_speaks", "play": [ { "asset": "god_pluck_*", "bus": "Music", "gain_db": -12 } ] }
+      ]
+    },
+    "default": { "steps": "step_hell", "stems": {}, "start": "quiet", "states": { "quiet": { "stems": {} } }, "rules": [] }
+  }
+}

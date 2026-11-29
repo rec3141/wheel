@@ -181,3 +181,41 @@ func test_determinism() -> void:
 	check(a.player.pos.is_equal_approx(b.player.pos), "same seed, same input, same result")
 	a.teardown()
 	b.teardown()
+
+func test_sentence_expires_when_idle() -> void:
+	Tuning.set_override("stance.absent_after", 5.0)
+	var w := world(&"sandbox")
+	w.sentence.remaining = 3.0
+	var ended := [""]
+	Bus.subscribe(&"life_ended", func(d): ended[0] = String(d.get("cause", "")))
+	run(w, 4.0, InputFrame.new())
+	eq(ended[0], "expired", "doing nothing serves the sentence")
+	w.teardown()
+
+func test_sentence_extends_when_fed() -> void:
+	var w := world(&"sandbox")
+	var before := w.sentence.remaining
+	Game.karma.push("aversion", 1.0)
+	w.tick(InputFrame.new())
+	check(w.sentence.remaining > before, "feeding the realm's poison extends the term")
+	w.teardown()
+
+func test_supply_answers_karma() -> void:
+	var w := world(&"sandbox")
+	var rule: Dictionary = w.supply.rules[0]
+	var base := w.supply.rate(rule)
+	Game.karma.merit = 20.0
+	check(w.supply.rate(rule) > base, "merit speeds the potions")
+	Game.karma.merit = 0.0
+	for i in range(5):
+		Bus.emit(&"killed", {})
+	check(w.supply.rate(rule) < base, "killing slows them")
+	w.teardown()
+
+func test_supply_spawns_unseen() -> void:
+	var w := world(&"sandbox")
+	var n := [0]
+	Bus.subscribe(&"supply_spawn", func(_d): n[0] += 1)
+	run(w, 30.0, T.alive_still)
+	check(n[0] >= 1, "a potion appears over time")
+	w.teardown()

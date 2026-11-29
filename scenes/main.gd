@@ -3,6 +3,11 @@ extends Node
 ## in _physics_process; draws in _process.
 ##
 ## Command line (after --): --realm <id> to start in a realm, --seed <n>.
+## Render tools (tools/shot.sh): --profile <name> swaps the realm's render
+## profile for a preset (data/render/presets.json, or another realm's id),
+## --flag key=value sets Game.flags[key] (e.g. animals_body=bat),
+## --tune path=value overrides Tuning (e.g. accessibility.reduced_motion=true),
+## --script "look=0.01,move=0:1,20:action,30-90:interact" scripts the input.
 
 var pipeline: Pipeline
 var hud: Hud
@@ -10,12 +15,18 @@ var overlay: DebugOverlay
 var reader: InputReader
 var world: World
 var _over := false
+var _script: InputScript
+var retry_prompt: RetryPrompt
+var audio: AudioDirector
 
 func _ready() -> void:
 	reader = InputReader.new()
 	add_child(reader)
 	pipeline = Pipeline.new()
 	add_child(pipeline)
+	audio = AudioDirector.new()   # audio/: listens on the Bus, reads world + pipeline
+	audio.main = self
+	add_child(audio)
 	var ui := CanvasLayer.new()
 	add_child(ui)
 	hud = Hud.new()
@@ -29,8 +40,34 @@ func _ready() -> void:
 	touch.overlay_toggled.connect(func(): overlay.visible = not overlay.visible)
 	ui.add_child(touch)
 	reader.touch = touch
-	Game.new_run(int(args.get("seed", -1)))
-	start_life(StringName(args.get("realm", Game.start_realm())))
+	retry_prompt = RetryPrompt.new()
+	ui.add_child(retry_prompt)
+	retry_prompt.chosen.connect(_on_retry_choice)
+	ui.add_child(PauseMenu.new())
+	ui.add_child(BodyCard.new())
+	if args.has("shot") and not args.has("overlay"):
+		overlay.visible = false
+	_script = InputScript.parse(String(args.get("script", "")))
+	if args.has("tune"):
+		for kv in String(args["tune"]).split(","):
+			var parts := kv.split("=")
+			if parts.size() == 2:
+				Tuning.set_override(parts[0], str_to_var(parts[1]))
+	# Resume a saved run (at the start of the life it was quit in, same seed)
+	# unless a realm or seed was asked for (or --new 1). Screenshots never save.
+	Game.autosave = not args.has("shot")
+	var first: StringName = &""
+	if Game.autosave and not args.has("realm") and not args.has("seed") and not args.has("new"):
+		first = Game.load_save()
+	if first == &"":
+		Game.new_run(int(args.get("seed", -1)))
+		first = StringName(args.get("realm", Game.start_realm()))
+		if args.has("flag"):
+			for kv in String(args["flag"]).split(","):
+				var parts := kv.split("=")
+				if parts.size() == 2:
+					Game.flags[parts[0]] = parts[1]
+	start_life(first)
 	if args.has("yaw"):
 		world.player.yaw = deg_to_rad(float(args["yaw"]))
 	# Debug: --spawn a,b,c places those sprites in a row in front of the player.
@@ -58,6 +95,8 @@ func start_life(id: StringName) -> void:
 		world.teardown()
 	var ctx := Game.begin_life(id)
 	world = World.new(id, Game.life_seed(), ctx)
+	if _args().has("profile"):
+		world.data["profile"] = RenderPresets.profile(String(_args()["profile"]), world.data.get("profile", {}))
 	pipeline.apply_profile(world.data.get("profile", {}))
 	pipeline.view.setup(world)
 	hud.w = world
@@ -65,17 +104,32 @@ func start_life(id: StringName) -> void:
 	Bus.emit(&"life_presented", {"realm": id})
 
 func _physics_process(dt: float) -> void:
-	if world == null or _over:
+	if world == null or _over or retry_prompt.visible:
 		return
-	world.tick(reader.sample(dt))
+	world.tick(_script.frame(world.tick_count) if _script else reader.sample(dt))
 	if world.ended:
-		var next := Game.after_life(world.end_info)
-		Game.save()
-		if next == &"":
-			_over = true
-			Bus.emit(&"run_over", {})
+		# After a death: return to the same life for merit, or let go.
+		if Game.retry_options(world.end_info).has("return") and _script == null:
+			retry_prompt.open(Game.retry_options(world.end_info), Game.retry_cost(), Game.karma.merit)
 			return
-		start_life(next)
+		_continue(Game.after_life(world.end_info))
+
+func _on_retry_choice(option: String) -> void:
+	if world == null or not world.ended:
+		return
+	var again := Game.retry(world.end_info) if option == "return" else &""
+	if again != &"":
+		start_life(again)
+	else:
+		_continue(Game.after_life(world.end_info))
+
+func _continue(next: StringName) -> void:
+	if next == &"":
+		_over = true
+		Game.clear_save()
+		Bus.emit(&"run_over", {})
+		return
+	start_life(next)
 
 var _frames := 0
 

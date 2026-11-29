@@ -1,0 +1,18 @@
+{
+ "_doc": "Gods: one garden room. p start, o centre of the dance, g the descend point in a niche at the room's edge.",
+ "chunks": {
+  "gods_garden": {
+   "landmark": true,
+   "rows": [
+    "########",
+    "#......#",
+    "##.....#",
+    "#g.p...#",
+    "##...o.#",
+    "#......#",
+    "#......#",
+    "########"
+   ]
+  }
+ }
+}

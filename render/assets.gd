@@ -38,7 +38,7 @@ static func sprite(name: String, level := 0) -> Texture2D:
 	if t == null:
 		t = tex("res://assets/sprites/%s.png" % name)
 	if t == null:
-		t = _fallback_sprite(name)
+		t = _fallback_light(name) if name in ["lamp", "flame"] else _fallback_sprite(name)
 	return t
 
 static func palette(name: String) -> Texture2D:
@@ -79,6 +79,29 @@ static func _fallback_sprite(name: String) -> Texture2D:
 			var head := Vector2((x - 15.5) / 7.0, (y - 9.0) / 7.0).length() < 1.0
 			if dx * dx + dy * dy < 1.0 or head:
 				img.set_pixel(x, y, col)
+	var t := ImageTexture.create_from_image(img)
+	_cache[key] = t
+	return t
+
+## Lights: a hot core with a solid halo (billboards dither alpha, so the
+## halo is opaque and dimmer rather than translucent).
+static func _fallback_light(name: String) -> Texture2D:
+	var key := "fallback_light_" + name
+	if _cache.has(key):
+		return _cache[key]
+	var img := Image.create(24, 32, false, Image.FORMAT_RGBA8)
+	var flame := name == "flame"
+	for y in range(32):
+		for x in range(24):
+			var dx := (x - 11.5) / 11.0
+			var dy := (y - 18.0) / 13.0
+			if flame:
+				dx /= clampf(1.0 - (18.0 - y) / 22.0, 0.15, 1.0) if y < 18 else 1.0
+			var r := sqrt(dx * dx + dy * dy)
+			if r < 1.0:
+				var core := clampf(1.0 - r * 1.6, 0.0, 1.0)
+				var edge := Color(1.0, 0.45, 0.1) if flame else Color(0.95, 0.75, 0.4)
+				img.set_pixel(x, y, edge.lerp(Color(1, 1, 0.92), core))
 	var t := ImageTexture.create_from_image(img)
 	_cache[key] = t
 	return t

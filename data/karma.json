@@ -1,5 +1,5 @@
 {
-  "_doc": "Default karma weights. Keys: stance:<stance>:<archetype>, stance:<stance>:<kind>, stance:<stance>, or an event name (responsive, rigid, tend, route_repeat...). Values push karma keys; each push is capped at karma.max_step. Realm files may add a 'karma' table that overrides these per key.",
+  "_doc": "Default karma weights. Keys: stance:<stance>:<archetype>, stance:<stance>:<kind>, stance:<stance>, or an event name (responsive, rigid, tend, route_repeat...). Values push karma keys; each push is capped at karma.max_step. Realm files may add a 'karma' table that overrides these per key. The 'merit' pseudo-key adds to Karma.merit, an uncapped stock (scaled by karma.merit_scale), spent on retries. 'retry' (Game.retry) pushes the default row and then the realm's own 'retry' row, if any.",
   "default": {
     "stance:retreat:pursuer": { "aversion": 0.6 },
     "stance:attack:pursuer":  { "aversion": 0.4 },
@@ -10,9 +10,15 @@
     "stance:attack:bystander": { "comparison": 0.6, "aversion": 0.3 },
     "stance:ignore:bystander": { "absorption": 0.1 },
     "stance:absent":          { "absorption": 0.3 },
-    "tend":                   { "responsiveness": 0.8, "absorption": -0.3 },
-    "responsive":             { "responsiveness": 1.0 },
+    "tend":                   { "responsiveness": 0.8, "absorption": -0.3, "merit": 0.5 },
+    "helped":                 { "merit": 0.5 },
+    "ledger_write":           { "merit": 0.1 },
+    "responsive":             { "responsiveness": 1.0, "merit": 0.5 },
     "rigid":                  { "repetition": 0.4 },
-    "route_repeat":           { "repetition": 0.8 }
+    "route_repeat":           { "repetition": 0.8 },
+    "retry":                  { "repetition": 0.8 },
+    "killed":                 { "merit": -0.3 },
+    "dissolved":              { "merit": 0.5 },
+    "healed":                 { "merit": 1.0, "aversion": -0.5, "responsiveness": 0.5 }
   }
 }

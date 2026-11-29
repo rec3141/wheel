@@ -9,6 +9,11 @@ extends RefCounted
 var w: World
 var data: Dictionary
 var context: Dictionary
+## HUD hooks, read by ui/hud.gd (never by the sim). screen_tint is a
+## full-screen colour drawn over the world (alpha 0 = none); weapon_sprite
+## names assets/hud/<name>.png drawn at the bottom centre ("" = none).
+var screen_tint := Color(0, 0, 0, 0)
+var weapon_sprite: StringName = &""
 
 func setup() -> void:
 	pass
@@ -21,6 +26,10 @@ func teardown() -> void:
 
 ## Lines for the debug overlay.
 func debug_lines() -> Array:
+	return []
+
+## Lines the HUD shows at the top of the screen (counters and the like).
+func hud_lines() -> Array:
 	return []
 
 ## Spawn one entity per marker of `ch`, built by `factory(pos) -> Entity`.

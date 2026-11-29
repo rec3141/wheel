@@ -1,0 +1,16 @@
+{
+  "id": "moth",
+  "name": "moth",
+  "card": "card_moth",
+  "life": [60, 120],
+  "profile": {
+    "fov_deg": 110, "eye_height": 1.5, "light": 0.22, "dynamic_lights": true,
+    "fog": { "color": "#05060c", "start": 2.0, "end": 18.0 },
+    "post": ["bloom"],
+    "post_params": { "bloom": 1.2, "bloom_threshold": 0.75, "vignette": 0.4 }
+  },
+  "movement": { "speed_scale": 0.8 },
+  "sense": { "type": "lamplight", "radius": 4.0 },
+  "steer": { "type": "light", "strength": 3.0, "max": 2.6, "falloff": 6.0 },
+  "death": { "type": "contact", "with": "flame", "radius": 0.7, "sound": "moth_singe", "text": "a hiss" }
+}

@@ -23,6 +23,8 @@ core/                 pure simulation + persistent state
   router.gd           softmax routing over data/routing.json, human gate
   director.gd         spatial trust budgets, the Pig, the Snake, frustration level
   recorder.gd         semantic log, novel-event detection, route repetition
+  echo.gd             EchoStore (on Game): rolling 10 s buffer, landmark-local clips, echo playback
+  signatures.gd       Signatures (on Game): five habit detectors; frames()/behaviour() play them back exaggerated
 realms/realm.gd       base class; realms/<id>.gd per realm
 render/
   pipeline.gd         SubViewport at realm resolution -> TextureRect + post shader
@@ -41,7 +43,7 @@ tools/shot.sh         headless screenshot via xvfb
 
 ## Tick (60 Hz, World.tick)
 input -> player.apply -> entity.tick -> perception.update -> stance.update (emits `stance`)
--> tend handling -> realm.tick -> director.tick -> despawn -> `second` once per sim second.
+-> World.tick_hooks (Game: echoes, signatures see the raw InputFrame) -> tend handling -> realm.tick -> director.tick -> despawn -> `second` once per sim second.
 
 ## A life
 `Main.start_life(id)` -> `Game.begin_life(id)` returns a context -> `World.new(id, seed, ctx)`

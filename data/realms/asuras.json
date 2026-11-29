@@ -1,0 +1,29 @@
+{
+  "_doc": "Asuras. One arena landmark, two corridors. A rival one kill ahead plays the player's panic-spray signature; the HUD ranks the player's own past lives by kills. Trap: a skirmish (three soldiers, one protected bystander); the last soldier surrenders. Exit: bystander alive and no Attack for asuras.calm_seconds after the surrender. Numbers in data/tuning.json 'asuras'.",
+  "name": "Asuras",
+  "profile": {
+    "resolution": [960, 540], "fov_deg": 80, "palette": "", "dither": 0.0,
+    "fog": { "color": "#0c0e12", "start": 8.0, "end": 40.0 },
+    "light": 1.1,
+    "textures": "asuras", "post": [], "post_params": { "saturation": 1.15, "grade": "#e8f0ff", "vignette": 0.1 },
+    "movement": { "speed_scale": 1.05 }
+  },
+  "pig": false,
+  "hud": { "health": true, "face": "rival" },
+  "start_yaw_deg": 0,
+  "level": {
+    "filler_tags": ["asuras"],
+    "slots": [
+      { "id": "entry", "at": [0, 0], "chunk": "as_entry" },
+      { "id": "arena", "at": [1, 0], "chunk": "as_arena" },
+      { "id": "exit", "at": [2, 0], "chunk": "as_exit" }
+    ],
+    "links": [["entry", "arena"], ["arena", "exit"]]
+  },
+  "karma": {
+    "stance:attack:soldier": { "aversion": 0.3, "comparison": 0.5 },
+    "stance:pursue:soldier": { "comparison": 0.6 },
+    "stance:hold:soldier":   { "comparison": -0.3, "responsiveness": 0.2 },
+    "tend":                  { "responsiveness": 0.8, "comparison": -0.4 }
+  }
+}

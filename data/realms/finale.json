@@ -1,0 +1,181 @@
+{
+  "_doc": "Beneath the tree (Lalitavistara order: army, challenge, earth). The player sits; Mara's army (pursuer and lure sprites from all six realms) comes and throws; every weapon turns to flowers as it reaches the seated one. The challenge: who is your witness? Touch the earth (primary) or wait: the earth rings, the earth rises, and speaks the witness ledger as its testimony, giving and tending first, then firsts. The army flees. The ending image. Then, unmarked, a door back to Hell opens behind; otherwise the run ends. Text entries carry source/rights.",
+  "name": "The Tree",
+  "profile": {
+    "resolution": [
+      640,
+      360
+    ],
+    "fov_deg": 80,
+    "palette": "",
+    "dither": 0.05,
+    "fog": {
+      "color": "#0a0814",
+      "start": 3.0,
+      "end": 16.0
+    },
+    "light": 0.6,
+    "textures": "finale",
+    "post": [],
+    "movement": {
+      "speed_scale": 0.0
+    },
+    "post_params": {
+      "vignette": 0.3
+    }
+  },
+  "sentence": false,
+  "pig": false,
+  "hud": {
+    "health": false,
+    "face": "calm"
+  },
+  "start_yaw_deg": -90,
+  "level": {
+    "filler_tags": [],
+    "slots": [
+      {
+        "id": "tree",
+        "at": [
+          0,
+          0
+        ],
+        "chunk": "finale_tree"
+      }
+    ]
+  },
+  "tree": {
+    "sprite": "bodhi_tree",
+    "scale": 2.6
+  },
+  "star": {
+    "sprite": "morning_star",
+    "tint": "#fff4d8",
+    "scale": 0.5,
+    "height": 2.2
+  },
+  "army": [
+    {
+      "sprite": "demon",
+      "fallback": "demon",
+      "kind": "pursuer",
+      "realm": "hell"
+    },
+    {
+      "sprite": "ghost_figure",
+      "fallback": "lure",
+      "kind": "lure",
+      "realm": "ghosts"
+    },
+    {
+      "sprite": "ghost_archway",
+      "fallback": "lure",
+      "kind": "lure",
+      "realm": "ghosts"
+    },
+    {
+      "sprite": "ghost_pickup",
+      "fallback": "lure",
+      "kind": "lure",
+      "realm": "ghosts"
+    },
+    {
+      "sprite": "animal_predator",
+      "fallback": "demon",
+      "kind": "pursuer",
+      "realm": "animals"
+    },
+    {
+      "sprite": "asura_soldier",
+      "fallback": "demon",
+      "kind": "pursuer",
+      "realm": "asuras"
+    },
+    {
+      "sprite": "asura_rival",
+      "fallback": "demon",
+      "kind": "pursuer",
+      "realm": "asuras"
+    },
+    {
+      "sprite": "god_dancer",
+      "fallback": "lure",
+      "kind": "lure",
+      "realm": "gods"
+    },
+    {
+      "sprite": "god_garland",
+      "fallback": "lure",
+      "kind": "lure",
+      "realm": "gods"
+    },
+    {
+      "sprite": "phone",
+      "fallback": "lure",
+      "kind": "lure",
+      "realm": "humans"
+    }
+  ],
+  "compassionate_kinds": [
+    "tend",
+    "give",
+    "giving",
+    "spare",
+    "protect",
+    "protected",
+    "helped",
+    "compassion"
+  ],
+  "text": {
+    "sit": {
+      "text": "I will not rise from this position on the earth until I have obtained my utmost aim.",
+      "source": "Buddhacarita XII.117, tr. E. B. Cowell, SBE 49 (1894), pp. 136-137",
+      "rights": "WW"
+    },
+    "challenge": {
+      "text": "Who is your witness?",
+      "source": "original (after the Nidanakatha and Lalitavistara challenge)",
+      "rights": "own"
+    },
+    "earth_rings": {
+      "text": "the earth rings like struck bronze",
+      "source": "after Lalitavistara, tr. Foucaux (1884)",
+      "rights": "WW"
+    },
+    "testimony": {
+      "text": "The earth: %s.",
+      "source": "original",
+      "rights": "own"
+    },
+    "empty": {
+      "text": "The earth itself bears witness.",
+      "source": "original",
+      "rights": "own"
+    },
+    "earth_close": {
+      "text": "I am witness to thee of that!",
+      "source": "Nidanakatha, tr. T. W. Rhys Davids, Buddhist Birth Stories (1880), p. 101",
+      "rights": "WW"
+    },
+    "image": {
+      "text": "The morning star rises.",
+      "source": "original",
+      "rights": "own"
+    }
+  },
+  "karma": {},
+  "earth": {
+    "sprite": "earth_witness",
+    "tint": "#c8a070",
+    "scale": 1.4,
+    "distance": 1.8,
+    "depth": 1.8
+  },
+  "missile": {
+    "sprites": [
+      "mara_weapon"
+    ],
+    "flower": "lotus_petals",
+    "flower_tint": "#ff8a8a"
+  }
+}

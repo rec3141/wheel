@@ -10,6 +10,7 @@ var action_pressed := false  ## primary went down this tick
 var interact := false
 var interact_pressed := false
 var sprint := false
+var trigger := 0.0           ## analog primary 0..1 (pad trigger; keys give 0 or 1)
 
 func any_input(deadzone: float) -> bool:
 	return move.length() > deadzone or absf(look) > 1e-5 or action or interact
