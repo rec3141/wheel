@@ -1,0 +1,10 @@
+{
+  "_doc": "Karmic sentences (core/sentence.gd). term = base + per_value * blended(key), clamped to [min, max]; feed/relief are seconds added/removed per 1.0 change in the fast value while in the realm. A realm JSON 'sentence' key overrides (false = none).",
+  "realms": {
+    "hell":    { "key": "aversion",   "base": 75,  "per_value": 300, "feed": 900, "relief": 400, "min": 30, "max": 600, "message": "The karma that made this place is spent." },
+    "ghosts":  { "key": "craving",    "base": 90,  "per_value": 300, "feed": 900, "relief": 400, "min": 30, "max": 600, "message": "The hunger thins, and lets you go." },
+    "animals": { "key": "repetition", "base": 100, "per_value": 200, "feed": 600, "relief": 300, "min": 60, "max": 480, "message": "" },
+    "asuras":  { "key": "comparison", "base": 90,  "per_value": 300, "feed": 900, "relief": 400, "min": 30, "max": 600, "message": "No one is keeping score any more." },
+    "sandbox": { "key": "aversion",   "base": 300, "per_value": 0,   "feed": 600, "relief": 300, "min": 30, "max": 600, "message": "" }
+  }
+}

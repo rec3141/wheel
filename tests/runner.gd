@@ -17,7 +17,13 @@ func _ready() -> void:
 	for fn in files:
 		if not (String(fn).begins_with("test_") and String(fn).ends_with(".gd")):
 			continue
+		if only != "" and not only.contains(":") and not String(fn).contains(only):
+			continue
 		var script: Script = load("res://tests/" + fn)
+		if script == null or not script.can_instantiate():
+			failures += 1
+			printerr("  could not load ", fn)
+			continue
 		var suite = script.new()
 		suite.set("runner", self)
 		for m in suite.get_method_list():
