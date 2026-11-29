@@ -1,5 +1,5 @@
 {
-  "_doc": "Audio direction, read by audio/audio_director.gd and audio/music_machine.gd (format: audio/README.md). Assets are names in assets/audio/ (built by tools/audio). Per realm: stems (looping players, one bus each; a sync group starts sample-locked), states (stem gains in dB, unlisted stems silent; fade, per-stem fades, enter one-shots, cue, after [seconds, next], layers / whispers gain, pulse_bpm) and rules (on, match, match_not, from, once, to, quantize 'bar', fade, play, cue, param, op 'silence' | 'echoes'). Global rules run in every realm after the realm's own. sfx_names maps the names realms send in Bus 'sfx' {name} to assets; cue_sounds plays an asset for a captioned cue that has no sfx of its own. Bus 'music' {state, volume?} or {cue} or {param, value} drives the realm directly.",
+  "_doc": "Audio direction, read by audio/audio_director.gd and audio/music_machine.gd (format: audio/README.md). Assets are names in assets/audio/ (built by tools/audio). Per realm: stems (looping players, one bus each; a sync group starts sample-locked), states (stem gains in dB, unlisted stems silent; fade, per-stem fades, enter one-shots, cue, after [seconds, next], layers / whispers gain, pulse_bpm) and rules (on, match, match_not, from, once, to, quantize 'bar', fade, play, cue, param, op 'silence' | 'echoes'). Global rules run in every realm after the realm's own. sfx_names maps the names realms send in Bus 'sfx' {name} to assets; cue_sounds plays an asset for a captioned cue that has no sfx of its own. Bus 'music' {state, volume?} or {cue} or {param, value} drives the realm directly. fidelity (per realm): the realm's rung on the World bus (crush 0..1 = LOFI bit crush, lowpass_hz, width = stereo pan_pullout with 0 mono, reverb wet, room); cross-faded over global fidelity_fade seconds at each new life.",
   "global": {
     "rules": [
       { "on": "life_ended", "match": { "cause": "death" }, "op": "silence", "fade": 0.2 },
@@ -86,7 +86,9 @@
     "entities": [
       { "match": { "archetype": ["flame"] }, "body": "moth", "asset": "moth_pull", "unit_size": 2.0, "max_distance": 16.0, "pitch_by_distance": [10.0, 1.0, 1.0, 2.0], "gain_by_distance": [10.0, -12.0, 1.0, 0.0] }
     ],
-    "steps": { "stride": 1.6, "gain_db": -2.0, "min_speed": 0.8 }
+    "steps": { "stride": 1.6, "gain_db": -2.0, "min_speed": 0.8 },
+    "fidelity_fade": 4.0,
+    "fidelity_default": { "crush": 0.0, "lowpass_hz": 20000, "width": 1.0, "reverb": 0.0, "room": 0.5 }
   },
   "realms": {
     "sandbox": {
@@ -99,6 +101,7 @@
       ]
     },
     "hell": {
+      "fidelity": {"crush": 0.72, "lowpass_hz": 3000, "width": 0.0, "reverb": 0.0, "room": 0.3},
       "home_pitch": 1.0,
       "steps": "step_hell",
       "stems": {
@@ -130,6 +133,7 @@
       ]
     },
     "ghosts": {
+      "fidelity": {"crush": 0.5, "lowpass_hz": 5000, "width": 0.3, "reverb": 0.06, "room": 0.4},
       "home_pitch": 1.1225,
       "steps": "step_ghosts",
       "stems": {
@@ -159,6 +163,7 @@
       ]
     },
     "animals": {
+      "fidelity": {"crush": 0.3, "lowpass_hz": 8000, "width": 0.6, "reverb": 0.06, "room": 0.4},
       "home_pitch": 0.75,
       "steps": "step_animals",
       "stems": {
@@ -168,16 +173,17 @@
         "dog_bed": { "asset": "dog_bed", "bus": "Ambience" },
         "dog_pant": { "asset": "dog_pant", "bus": "SFX" },
         "moth_flutter": { "asset": "moth_flutter", "bus": "SFX" },
-        "predator": { "asset": "animals_predator" }
+        "predator": { "asset": "animals_predator" },
+        "fm": { "asset": "animals_fm" }
       },
       "bodies": { "bat": { "state": "bat", "steps": "" }, "dog": { "state": "dog" }, "moth": { "state": "moth", "steps": "" } },
       "pulse": { "asset": "animals_heart", "param": "fear", "bpm": [50.0, 120.0], "gain_db": [-14.0, -4.0], "min": 0.05, "fear_radius": 12.0 },
       "start": "forest",
       "states": {
-        "forest": { "stems": { "forest": 0 }, "fade": 2.0 },
-        "bat": { "stems": { "bat_cave": 0, "bat_wings": -12 }, "fade": 1.0 },
-        "dog": { "stems": { "dog_bed": 0, "dog_pant": -14 }, "fade": 1.0 },
-        "moth": { "stems": { "forest": -6, "moth_flutter": -12 }, "fade": 1.0 },
+        "forest": { "stems": { "forest": 0, "fm": -8 }, "fade": 2.0 },
+        "bat": { "stems": { "bat_cave": 0, "bat_wings": -12, "fm": -14 }, "fade": 1.0 },
+        "dog": { "stems": { "dog_bed": 0, "dog_pant": -14, "fm": -10 }, "fade": 1.0 },
+        "moth": { "stems": { "forest": -6, "moth_flutter": -12, "fm": -8 }, "fade": 1.0 },
         "reveal": {
           "stems": { "forest": -8, "bat_cave": -10, "dog_bed": -10 }, "fade": 2.0, "pulse_bpm": 50.0,
           "enter": [ { "asset": "animals_bell", "delay": 4.0 } ]
@@ -191,6 +197,7 @@
       ]
     },
     "asuras": {
+      "fidelity": {"crush": 0.06, "lowpass_hz": 15000, "width": 0.9, "reverb": 0.05, "room": 0.5},
       "home_pitch": 0.8909,
       "steps": "step_asuras",
       "stems": {
@@ -223,6 +230,7 @@
       ]
     },
     "gods": {
+      "fidelity": {"crush": 0.0, "lowpass_hz": 20000, "width": 1.6, "reverb": 0.3, "room": 0.85},
       "home_pitch": 1.5,
       "steps": "step_gods",
       "stems": {
@@ -237,7 +245,8 @@
           { "asset": "god_line", "gap": [4.0, 20.0], "pitch": [1.0, 1.0, 0.5], "gain_db": -8, "drop_at": 0.3 },
           { "asset": "god_pad", "gap": [0.0, 20.0], "pitch": [1.0], "gain_db": -10, "drop_at": 0.9 },
           { "asset": "god_silnyen", "gap": [10.0, 30.0], "pitch": [1.0], "gain_db": -20, "drop_at": 0.2 },
-          { "asset": "god_tree", "gap": [20.0, 40.0], "pitch": [1.0], "gain_db": -10, "drop_at": 0.5 }
+          { "asset": "god_tree", "gap": [20.0, 40.0], "pitch": [1.0], "gain_db": -10, "drop_at": 0.5 },
+          { "asset": "god_choir", "gap": [5.0, 25.0], "pitch": [1.0], "gain_db": -10, "drop_at": 0.7 }
         ],
         "param": ["decay", "melt"], "detune_cents": 25.0, "cutoff": [12000.0, 1500.0]
       },
@@ -263,6 +272,7 @@
       ]
     },
     "humans": {
+      "fidelity": {"crush": 0.0, "lowpass_hz": 20000, "width": 1.0, "reverb": 0.0, "room": 0.5},
       "home_pitch": 1.3348,
       "steps": "step_humans",
       "stems": {
@@ -288,6 +298,7 @@
       ]
     },
     "bardo": {
+      "fidelity": {"crush": 0.15, "lowpass_hz": 11000, "width": 0.8, "reverb": 0.15, "room": 0.8},
       "home_pitch": 1.0,
       "steps": "step_bardo",
       "start_delay": 1.0,
@@ -314,6 +325,7 @@
       ]
     },
     "practice_breath": {
+      "fidelity": {"crush": 0.15, "lowpass_hz": 11000, "width": 0.8, "reverb": 0.15, "room": 0.8},
       "steps": "",
       "stems": {
         "room": { "asset": "lm_practice_room_tone", "bus": "Ambience" },
@@ -324,6 +336,7 @@
       "rules": []
     },
     "finale": {
+      "fidelity": {"crush": 0.0, "lowpass_hz": 20000, "width": 1.6, "reverb": 0.3, "room": 0.85},
       "home_pitch": 1.0,
       "steps": "",
       "stems": {
@@ -351,6 +364,6 @@
         { "on": "earth_speaks", "play": [ { "asset": "god_pluck_*", "bus": "Music", "gain_db": -12 } ] }
       ]
     },
-    "default": { "steps": "step_hell", "stems": {}, "start": "quiet", "states": { "quiet": { "stems": {} } }, "rules": [] }
+    "default": { "fidelity": {"crush": 0.0, "lowpass_hz": 20000, "width": 1.0, "reverb": 0.0, "room": 0.5}, "steps": "step_hell", "stems": {}, "start": "quiet", "states": { "quiet": { "stems": {} } }, "rules": [] }
   }
 }

@@ -201,3 +201,59 @@ func test_config_assets_exist() -> void:
 		var snd := String(Level.library()[id].get("sound", ""))
 		if snd != "":
 			check(g["landmarks"]["sounds"].has(snd), "chunk %s sound '%s' has a loop in audio.json" % [id, snd])
+
+# --- the fidelity ladder --------------------------------------------------
+
+const LADDER := ["hell", "ghosts", "animals", "bardo", "asuras", "humans", "gods", "finale"]
+
+func test_every_realm_has_a_rung() -> void:
+	var cfg := _cfg()
+	var dir := DirAccess.open("res://data/realms")
+	for fn in dir.get_files():
+		if String(fn).ends_with(".json"):
+			var id := String(fn).get_basename()
+			check(MusicMachine.from_config(cfg, StringName(id)).cfg.has("fidelity"), "realm %s has a fidelity entry" % id)
+
+func test_ladder_is_monotonic() -> void:
+	var cfg := _cfg()
+	var prev: Dictionary = {}
+	for r in LADDER:
+		var f: Dictionary = cfg["realms"][r]["fidelity"]
+		if not prev.is_empty():
+			check(float(f["crush"]) <= float(prev["crush"]), "%s crushes no more than the rung below" % r)
+			check(float(f["lowpass_hz"]) >= float(prev["lowpass_hz"]), "%s's low-pass opens" % r)
+			check(float(f["width"]) >= float(prev["width"]), "%s is no narrower" % r)
+		prev = f
+	var hell: Dictionary = cfg["realms"]["hell"]["fidelity"]
+	var gods: Dictionary = cfg["realms"]["gods"]["fidelity"]
+	check(float(hell["crush"]) > 0.5 and float(gods["crush"]) == 0.0, "hell crushed, gods clean")
+	check(float(hell["lowpass_hz"]) <= 4000.0 and float(gods["lowpass_hz"]) >= 18000.0, "hell band-limited, gods full band")
+	check(float(hell["width"]) == 0.0 and float(gods["width"]) > 1.0, "hell mono, gods wide")
+	check(float(gods["reverb"]) > float(hell["reverb"]), "gods have the tail")
+
+func test_ladder_crossfades_and_cut_stays_instant() -> void:
+	var d := AudioDirector.new()
+	runner.add_child(d)
+	var g := world(&"gods", 2)
+	d.begin_life(g)
+	eq(float(d.fidelity["width"]), 1.6, "first life starts on its rung")
+	var wi := AudioServer.get_bus_index("World")
+	check(wi >= 0, "World bus exists")
+	eq(AudioServer.get_bus_send(AudioServer.get_bus_index("Music")), &"World", "music runs through the ladder")
+	eq(AudioServer.get_bus_send(AudioServer.get_bus_index("UI")), &"Master", "UI bypasses it")
+	g.teardown()
+	var h := world(&"hell", 3)
+	d.begin_life(h)
+	d._process(2.0)
+	var mid: float = float(d.fidelity["crush"])
+	check(mid > 0.0 and mid < 0.72, "half way across the rebirth the crush is in between (%.2f)" % mid)
+	d._process(3.0)
+	check(absf(float(d.fidelity["crush"]) - 0.72) < 0.001, "then hell's rung")
+	check(AudioServer.is_bus_effect_enabled(wi, 0), "bit crush on in hell")
+	check(not AudioServer.is_bus_effect_enabled(wi, 3), "no reverb tail in hell, so the cut is dry")
+	var riff: AudioDirector.Stem = d.stems["riff"]
+	check(riff.player.volume_db > -10.0, "riff playing")
+	Bus.emit(&"music", {"cue": "riff_falter", "realm": "hell"})
+	check(riff.player.volume_db <= -79.0, "the cut is still on the same frame on the crushed rung")
+	d.free()
+	h.teardown()

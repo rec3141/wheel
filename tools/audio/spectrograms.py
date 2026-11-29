@@ -35,6 +35,8 @@ VIEWS = {
     "asura_drums_a": (600, 4096, 7.5), "stinger_ledger_merit": (8000, 2048, None), "lm_drip": (4000, 2048, 10.0),
     "sfx_shot": (8000, 1024, None), "ghosts_tingsha": (9000, 4096, None), "stinger_gate_open": (8000, 2048, None),
     "lm_wind": (3000, 4096, 20.0), "hell_fire": (8000, 2048, 8.0),
+    "hell_chug": (11000, 1024, 3.0), "ghosts_hunger": (4000, 4096, 12.0), "animals_fm": (4000, 4096, 12.0),
+    "god_choir": (3000, 8192, None),
 }
 
 
@@ -48,7 +50,7 @@ def load(name):
     if p.suffix == ".wav":
         with wave.open(str(p)) as w:
             return np.frombuffer(w.readframes(w.getnframes()), "<i2") / 32768.0
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-f", "s16le", "-ac", "1", "-"],
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, "<i2") / 32768.0
 

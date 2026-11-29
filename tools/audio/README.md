@@ -14,7 +14,8 @@ python3 tools/audio/spectrograms.py [names]   # PNGs in tools/audio/spectrograms
 
 Needs `numpy`, `scipy`, `pyloudnorm` (`pip install scipy pyloudnorm`) and
 `ffmpeg` with libvorbis. `matplotlib` for spectrograms only. Output:
-`assets/audio/<name>.ogg` (mono Ogg Vorbis, everything) and
+`assets/audio/<name>.ogg` (Ogg Vorbis, everything; mono except the god
+realm and finale, which are 48 kHz stereo) and
 `assets/audio/manifest.json` (per asset: file, loop, rate, frames, seconds,
 measured LUFS and true peak, seam checks, bpm/bars for metric stems, the
 recipe line). The runtime reads the manifest for loop flags and bar lengths.
@@ -38,13 +39,17 @@ expects WAV).
    sound never changes another.
 2. 20 Hz DC block (renders already high-pass at 28 Hz: audio.md section 5).
 3. Gain to the class target (BS.1770 integrated, pyloudnorm; clips shorter
-   than 0.4 s are measured over their whole length), then a look-ahead
+   than 0.4 s are measured over their whole length; mono is measured as dual
+   mono, the way Godot plays it, so mono and stereo rungs sit level), then a look-ahead
    true-peak limiter (4x oversampled, circular for loops) if the peak would
    pass -2 dBTP. The limiter may take at most 4 dB; beyond that loudness is
    given up instead (reported as `limited_db` and a lower `lufs`).
-4. Resample (FFT, circular for loops so they stay seamless): beds and landmark
-   loops 24 kHz, music and whispers 32 kHz, transients 44.1 kHz. Encode Vorbis
-   (q0 beds and landmarks, q2 music, q4 transients; tonal landmark loops q2);
+4. Resample (FFT, circular for loops so they stay seamless) to the asset's
+   rung (the fidelity ladder, below): Hell music 22.05 kHz (its fire bed 16 kHz),
+   ghosts 22.05 kHz, animals / asuras / bardo music 32 kHz, humans 44.1 kHz, gods
+   and finale 48 kHz stereo; other beds and landmark loops 24 kHz, transients
+   44.1 kHz. Encode Vorbis (q0 beds and landmarks, q2 music, q4 transients;
+   tonal landmark loops q2);
    one-shots get a 20 ms silent tail because Vorbis trims the stream end.
 5. Decode the OGG again and re-measure: length (loops must decode to exactly
    their frame count), LUFS, true peak, clipping, and for loops the seam:
@@ -64,15 +69,30 @@ expects WAV).
 | step | -30 | footsteps |
 | ui | -26 | UI, practice breath |
 
-Last build: 157 assets, 7.3 MB. Every asset within 0.5 dB of its target
-except seven peaky transients that hit the 4 dB limiter cap
-(`bat_click` and `bat_echo` -28, `lash` -25, `sfx_hit_wall` -21,
-`moth_crackle`/`asura_clash` about -27, `stinger_gate_slam` -23.5).
-Highest true peak -1.8 dBTP, no clipped samples, every loop seam OK.
-Summed states, decoded and mixed at their data/audio.json gains:
-hell `riff` -24.0 LUFS (the loudest state; target -24), asuras `battle`
--25.5, gods `bliss` -25.9, finale `mara` -26.6, bardo -27.1, ghosts
-`threat` -27.8, humans -30.5, animals `forest` -31.6.
+Last build: 159 assets, 8.4 MB (20 of them 48 kHz stereo). Every asset within
+1 dB of its target except four peaky transients held back by the 4 dB limiter
+cap (`bat_click` -22.8, `bat_echo` -22.0, `asura_clash` -22.9,
+`moth_crackle` -25.4). Highest true peak -1.8 dBTP, no clipped samples,
+every loop seam OK. Summed states as played (decoded, dual-mono for mono
+files, mixed at their data/audio.json gains, before the runtime ladder
+effects): hell `riff` -24.2 LUFS (the loudest; target -24), asuras `battle`
+-25.5, gods `bliss` -25.9 (drone and sour stems; layers come and go on top),
+finale `mara` -26.5, bardo -27.1, ghosts `threat` -27.7, animals `forest`
+-30.6, humans -30.8.
+
+## Fidelity ladder (assets)
+
+Each realm's music is written in the medium of its rung (`ladder.py`), which
+the runtime then crushes, band-limits and widens (audio/README.md):
+
+| Rung | Medium | How |
+|---|---|---|
+| Hell | 3-voice chiptune | 12.5 %/25 % pulse chugs and arpeggiated power chords (`hell_riff`, `hell_chug`), a 50 % square bass, the noise channel (15-bit LFSR, long and short mode) for kick/snare/hats with a 4-bit triangle thump; volumes in 4-bit steps at 60 Hz |
+| Ghosts | tracker | 8-bit single-cycle waves and samples played back nearest-neighbour (`ghosts_hunger`: stomach drone, throat noise, a sparse figure on a sampled bowl) |
+| Animals | 2-op FM | `animals_fm` (bells, ratio 3.5, over an FM pad), `animals_predator` (FM growl with feedback) |
+| Bardo, asuras | sampled-sounding | physical models: nga, dungchen, cymbals, sine chord |
+| Humans | clean | 44.1 kHz, natural |
+| Gods, finale | dense stereo | every layer is stereo at 48 kHz: voices panned across the field, left/right rubbed separately, decorrelated stereo reverb; an extra `god_choir` layer |
 
 ## Loops
 

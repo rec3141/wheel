@@ -60,7 +60,12 @@ SR = 44100
 
 
 def lufs(x, sr=SR):
+    """BS.1770 loudness as the engine plays it: Godot sends a mono stream to
+    both speakers at full level, so mono is measured as dual mono (+3 dB
+    against a one-channel measurement) and sits level with the stereo rung."""
     import pyloudnorm as pyln
+    if x.ndim == 1:
+        x = np.stack([x, x], axis=1)
     dur = len(x) / sr
     block = 0.4 if dur > 0.401 else dur * 0.98
     m = pyln.Meter(sr, block_size=block)
@@ -71,7 +76,7 @@ def lufs(x, sr=SR):
 
 def true_peak_db(x):
     from scipy.signal import resample_poly
-    y = resample_poly(x, 4, 1)
+    y = resample_poly(x, 4, 1, axis=0)
     return 20 * np.log10(max(np.max(np.abs(y)), np.max(np.abs(x))) + 1e-12)
 
 
@@ -82,13 +87,15 @@ def limit(x, ceiling_db, loop):
     from scipy.ndimage import minimum_filter1d, uniform_filter1d
     from scipy.signal import resample_poly
     c = 10 ** (ceiling_db / 20)
-    y4 = np.abs(resample_poly(x, 4, 1))[:4 * len(x)]
-    pk = np.maximum(np.abs(x), y4.reshape(-1, 4).max(axis=1))
+    y4 = np.abs(resample_poly(x, 4, 1, axis=0))[:4 * len(x)]
+    if x.ndim == 2:                       # stereo: one gain for both channels
+        y4 = y4.max(axis=1)
+    pk = np.maximum(np.abs(x) if x.ndim == 1 else np.abs(x).max(axis=1), y4.reshape(-1, 4).max(axis=1))
     need = np.minimum(1.0, c / np.maximum(pk, 1e-12))
     r = int(0.02 * SR)
     mode = "wrap" if loop else "nearest"
     g = uniform_filter1d(minimum_filter1d(need, 2 * r + 1, mode=mode), 2 * r + 1, mode=mode)
-    return x * g
+    return x * (g if x.ndim == 1 else g[:, None])
 
 
 def seam_ratio(x, ref=None):
@@ -139,28 +146,29 @@ def resample(x, sr, loop):
     from scipy.signal import resample as fft_resample, resample_poly
     from math import gcd
     if loop:
-        return fft_resample(x, int(round(len(x) * sr / SR)))
+        return fft_resample(x, int(round(len(x) * sr / SR)), axis=0)
     g = gcd(sr, SR)
-    return resample_poly(x, sr // g, SR // g)
+    return resample_poly(x, sr // g, SR // g, axis=0)
 
 
 def write_wav(path, x, sr=SR):
-    pcm = np.clip(np.round(x * 32767), -32768, 32767).astype("<i2")
+    pcm = np.clip(np.round(x * 32767), -32768, 32767).astype("<i2")  # (n,) or (n, 2): C order interleaves
     with wave.open(str(path), "wb") as w:
-        w.setnchannels(1)
+        w.setnchannels(1 if x.ndim == 1 else x.shape[1])
         w.setsampwidth(2)
         w.setframerate(sr)
         w.writeframes(pcm.tobytes())
     return pcm.astype(np.float64) / 32768.0
 
 
-def encode_ogg(wav, ogg, q=4):
+def encode_ogg(wav, ogg, q=4, ch=1):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-fflags", "+bitexact", "-i", str(wav),
                     "-map_metadata", "-1", "-c:a", "libvorbis", "-q:a", str(q),
                     "-flags:a", "+bitexact", "-fflags", "+bitexact", str(ogg)], check=True)
-    out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ogg), "-f", "s16le", "-ac", "1", "-"],
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ogg), "-f", "s16le", "-ac", str(ch), "-"],
                          check=True, capture_output=True).stdout
-    return np.frombuffer(out, dtype="<i2").astype(np.float64) / 32768.0
+    y = np.frombuffer(out, dtype="<i2").astype(np.float64) / 32768.0
+    return y if ch == 1 else y.reshape(-1, ch)
 
 
 def build_one(name, use_ogg=True):
@@ -172,7 +180,9 @@ def build_one(name, use_ogg=True):
     if not np.all(np.isfinite(x)) or np.max(np.abs(x)) == 0:
         raise RuntimeError(f"{name}: silent or non-finite render")
     loop = spec["loop"]
-    x = hp(x, 20.0, 1) if loop else padded(lambda z: hp(z, 20.0, 1), x)
+    def dc(z):
+        return hp(z, 20.0, 1) if loop else padded(lambda q: hp(q, 20.0, 1), z)
+    x = dc(x) if x.ndim == 1 else np.stack([dc(x[:, 0]), dc(x[:, 1])], axis=1)
     x = x / np.max(np.abs(x))
     cat = spec["cat"]
     target = TARGETS[cat]
@@ -196,12 +206,12 @@ def build_one(name, use_ogg=True):
     if true_peak_db(x) > ceiling:
         x = x * 10 ** ((ceiling - true_peak_db(x) - 0.05) / 20)
     entry = {"name": name, "class": cat, "loop": loop, "target_lufs": target}
-    sr = RATES.get(cat, SR) if ogg else SR
+    sr = spec["meta"].get("rate", RATES.get(cat, SR)) if ogg else SR
     x = resample(x, sr, loop)
     if not loop:
         # Vorbis may trim a few ms at the end of a stream; give one-shots a
         # silent tail so nothing audible is lost.
-        x = np.concatenate([x, np.zeros(int(0.02 * sr))])
+        x = np.concatenate([x, np.zeros((int(0.02 * sr),) + x.shape[1:])])
     if true_peak_db(x) > ceiling:
         x = x * 10 ** ((ceiling - true_peak_db(x) - 0.05) / 20)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -209,7 +219,7 @@ def build_one(name, use_ogg=True):
         wav_tmp = Path(td) / f"{name}.wav"
         written = write_wav(wav_tmp, x, sr)
         if ogg:
-            dec = encode_ogg(wav_tmp, OUT / f"{name}.ogg", spec["meta"].get("q", QUALITY.get(cat, 4)))
+            dec = encode_ogg(wav_tmp, OUT / f"{name}.ogg", spec["meta"].get("q", QUALITY.get(cat, 4)), 1 if x.ndim == 1 else 2)
             (OUT / f"{name}.wav").unlink(missing_ok=True)
             (OUT / f"{name}.wav.import").unlink(missing_ok=True)
             entry["file"] = f"{name}.ogg"
@@ -222,6 +232,7 @@ def build_one(name, use_ogg=True):
             entry["file"] = f"{name}.wav"
             final = written
     entry["rate"] = sr
+    entry["channels"] = 1 if x.ndim == 1 else 2
     entry["frames"] = int(len(written))
     entry["seconds"] = round(len(written) / sr, 4)
     entry["lufs"] = round(lufs(final, sr), 2)
@@ -231,11 +242,12 @@ def build_one(name, use_ogg=True):
     if loop:
         bars = spec["meta"].get("bars")
         ref = (len(final) // bars) * (bars // 2) if bars else None
-        ratio, seam_db = seam_ratio(final, ref)
+        mono = final if final.ndim == 1 else final.mean(axis=1)
+        ratio, seam_db = seam_ratio(mono, ref)
         entry["seam_ratio"] = round(ratio, 2)
         entry["seam_hf_dbfs"] = round(seam_db, 1)
-        entry["seam_jump"] = round(jump_ratio(final, ref), 2)
-        entry["seam_ok"] = bool((ratio <= 4 or seam_db < -60) and (entry["seam_jump"] <= 1.5 or abs(final[0] - final[-1]) < 0.01))
+        entry["seam_jump"] = round(jump_ratio(mono, ref), 2)
+        entry["seam_ok"] = bool((ratio <= 4 or seam_db < -60) and (entry["seam_jump"] <= 1.5 or abs(mono[0] - mono[-1]) < 0.01))
     entry.update(spec["meta"])
     doc = (spec["fn"].__doc__ or "").strip().split("\n\n")[0]
     entry["doc"] = " ".join(doc.split())

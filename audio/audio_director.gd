@@ -96,6 +96,14 @@ var _buffering := false
 var _whisper_level_db := 0.0
 var _warned: Dictionary = {}
 var _hold_until := -1.0          ## start_delay: state changes wait until then
+## The fidelity ladder: current values on the World bus, and the cross-fade
+## between the last realm's rung and this one's (data/audio.json "fidelity").
+const FID_KEYS := ["crush", "lowpass_hz", "width", "reverb", "room"]
+var fidelity: Dictionary = {}
+var _fid_from: Dictionary = {}
+var _fid_to: Dictionary = {}
+var _fid_t := 1.0
+var _fid_dur := 4.0
 
 func _ready() -> void:
 	config = JsonUtil.load_dict(CONFIG_PATH)
@@ -128,8 +136,20 @@ func _exit_tree() -> void:
 # ---------------------------------------------------------------------------
 
 func _ensure_buses() -> void:
+	# The fidelity ladder lives on "World": everything but UI passes through it.
+	# Created first, because a bus may only send to a bus left of it.
+	var wi := _bus("World", "Master")
+	if AudioServer.get_bus_effect_count(wi) == 0:
+		var crush := AudioEffectDistortion.new()
+		crush.mode = AudioEffectDistortion.MODE_LOFI
+		AudioServer.add_bus_effect(wi, crush)                       # 0: bit crush
+		AudioServer.add_bus_effect(wi, AudioEffectLowPassFilter.new())  # 1: band limit
+		AudioServer.add_bus_effect(wi, AudioEffectStereoEnhance.new())  # 2: width
+		var verb := AudioEffectReverb.new()
+		verb.dry = 1.0
+		AudioServer.add_bus_effect(wi, verb)                         # 3: tail
 	for b in BUSES:
-		_bus(b, "Master")
+		_bus(b, "Master" if b == "UI" else "World")
 	if AudioServer.get_bus_effect_count(0) == 0:
 		var mono := AudioEffectStereoEnhance.new()
 		mono.pan_pullout = 0.0
@@ -173,6 +193,47 @@ func apply_options() -> void:
 		var i := AudioServer.get_bus_index(b)
 		AudioServer.set_bus_effect_enabled(i, 0, bool(Tuning.v("audio.reduce_high_freq", false)))
 		AudioServer.set_bus_effect_enabled(i, 1, reduced)
+
+## The rung for a realm config: its "fidelity" over the global default.
+func fidelity_for(rc: Dictionary) -> Dictionary:
+	var f: Dictionary = config.get("global", {}).get("fidelity_default", {}).duplicate()
+	f.merge(rc.get("fidelity", {}), true)
+	var out := {}
+	var neutral := {"crush": 0.0, "lowpass_hz": 20000.0, "width": 1.0, "reverb": 0.0, "room": 0.5}
+	for k in FID_KEYS:
+		out[k] = float(f.get(k, neutral[k]))
+	return out
+
+## Move the World bus to rung `f` over `fade` seconds (0 = now). The first
+## life starts on its rung; later lives cross-fade across the rebirth.
+func set_fidelity(f: Dictionary, fade: float) -> void:
+	if fidelity.is_empty() or fade <= 0.0:
+		_fid_t = 1.0
+		_apply_fidelity(f)
+		return
+	_fid_from = fidelity.duplicate()
+	_fid_to = f.duplicate()
+	_fid_dur = fade
+	_fid_t = 0.0
+
+func _apply_fidelity(f: Dictionary) -> void:
+	fidelity = f.duplicate()
+	var wi := AudioServer.get_bus_index("World")
+	if wi < 0 or AudioServer.get_bus_effect_count(wi) < 4:
+		return
+	var crush := AudioServer.get_bus_effect(wi, 0) as AudioEffectDistortion
+	crush.drive = clampf(float(f["crush"]), 0.0, 1.0)
+	AudioServer.set_bus_effect_enabled(wi, 0, crush.drive > 0.01)
+	var lpf := AudioServer.get_bus_effect(wi, 1) as AudioEffectLowPassFilter
+	lpf.cutoff_hz = float(f["lowpass_hz"])
+	AudioServer.set_bus_effect_enabled(wi, 1, lpf.cutoff_hz < 19000.0)
+	var width := AudioServer.get_bus_effect(wi, 2) as AudioEffectStereoEnhance
+	width.pan_pullout = float(f["width"])
+	AudioServer.set_bus_effect_enabled(wi, 2, absf(width.pan_pullout - 1.0) > 0.01)
+	var verb := AudioServer.get_bus_effect(wi, 3) as AudioEffectReverb
+	verb.wet = clampf(float(f["reverb"]), 0.0, 1.0)
+	verb.room_size = clampf(float(f["room"]), 0.0, 1.0)
+	AudioServer.set_bus_effect_enabled(wi, 3, verb.wet > 0.01)
 
 func _music_base_db() -> float:
 	var v := Tuning.f("audio.music_db", 0.0)
@@ -220,6 +281,7 @@ func begin_life(world: World) -> void:
 	rng.seed = hash([world.life_seed, "audio"])
 	machine = MusicMachine.from_config(config, world.realm_id)
 	realm_cfg = machine.cfg
+	set_fidelity(fidelity_for(realm_cfg), float(config.get("global", {}).get("fidelity_fade", 4.0)))
 	params = {}
 	_silenced = false
 	_pulse_bpm_fixed = -1.0
@@ -781,6 +843,16 @@ func _setup_layers() -> void:
 
 func _process(delta: float) -> void:
 	_clock += delta
+	if _fid_t < 1.0:
+		_fid_t = minf(1.0, _fid_t + delta / maxf(_fid_dur, 0.001))
+		var e := _fid_t * _fid_t * (3.0 - 2.0 * _fid_t)
+		var f := {}
+		for k in FID_KEYS:
+			var a: float = float(_fid_from[k])
+			var b: float = float(_fid_to[k])
+			# the cutoff moves in octaves, everything else linearly
+			f[k] = a * pow(b / a, e) if k == "lowpass_hz" else lerpf(a, b, e)
+		_apply_fidelity(f)
 	for st in stems.values():
 		(st as Stem).step(delta)
 	for st in _old.duplicate():

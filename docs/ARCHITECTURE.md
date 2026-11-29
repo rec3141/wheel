@@ -109,3 +109,24 @@ the post pass. Reduced motion scales every effect's motion/flash part to ~30%; t
 data/render/presets.json. Animal bodies: data/bodies/*.json via realms/animal_bodies.gd
 (schema: docs/WEAVER_SCHEMA.md). Screenshot tools: tools/shot.sh (--profile, --flag, --tune,
 --script, --flash, --swap; see the header of tools/shot.sh and scenes/main.gd).
+
+## Audio fidelity ladder
+The sound climbs the realms with the image. Each realm in data/audio.json has a `fidelity` rung,
+applied by audio/audio_director.gd on the `World` bus (every bus but UI passes through it):
+bit crush (AudioEffectDistortion LOFI), low-pass, stereo width (StereoEnhance; 0 = mono) and a
+reverb tail. It cross-fades over `fidelity_fade` (4 s) at each new life, so a rebirth is heard
+sharpening as it is seen. The music is also written for its rung (tools/audio/ladder.py):
+
+| Realm | Render | Music medium | Asset rate | Crush | Low-pass | Width | Reverb |
+|---|---|---|---|---|---|---|---|
+| hell | 160x90 | 3-voice chiptune (pulse, square, noise) | 22.05 kHz mono | 0.72 | 3 kHz | 0 (mono) | 0 |
+| ghosts | 240x135 | tracker, 8-bit samples | 22.05 kHz mono | 0.5 | 5 kHz | 0.3 | 0.06 |
+| animals | 320x180 | 2-op FM | 32 kHz mono | 0.3 | 8 kHz | 0.6 | 0.06 |
+| bardo | 480x270 | soft sines, sampled-sounding | 32 kHz mono | 0.15 | 11 kHz | 0.8 | 0.15 |
+| asuras | 640x360 | sampled-sounding (physical models) | 32 kHz mono | 0.06 | 15 kHz | 0.9 | 0.05 |
+| humans | native | clean, natural | 44.1 kHz mono | 0 | open | 1.0 | 0 |
+| gods, finale | supersampled | dense layered stereo | 48 kHz stereo | 0 | open | 1.6 | 0.3 |
+
+The Hell riff cut is a player volume change and stays on the same frame at any rung; Hell has no
+reverb tail, so the cut is dry. tests/test_audio.gd checks that the ladder is monotonic. Details:
+audio/README.md.

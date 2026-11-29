@@ -102,25 +102,6 @@ def _hell_steps():
             yield (b * 16 + i) * HELL_S16, step, b, i
 
 
-def _hell_guitar(rng, muted_only):
-    buf = np.zeros(HELL_L + n_of(2.0))
-    for t0, step, b, i in _hell_steps():
-        if step == "m":
-            note = karplus_strong(B1, HELL_S16 * 1.05, rng, loop_gain=0.965, brightness=0.5, pick_lp_hz=1800)
-            note *= np.exp(-np.arange(len(note)) / SR / 0.06)
-        elif step in "PTF" and not muted_only:
-            length = HELL_S16 * (3.8 if step == "P" else 2.0)
-            root = B1 * (1.0595 if step == "F" else 1.0)
-            ratios = (1.0, 1.4142, 2.0) if step == "T" else (1.0, 1.4983, 2.0)
-            note = sum(karplus_strong(root * r, length, rng, loop_gain=0.996, brightness=0.35, pick_lp_hz=5000)
-                       for r in ratios)
-        else:
-            continue
-        place(buf, note, t0)
-    g = wrap(buf, HELL_L)
-    return rumble_block(amp_sim(g))
-
-
 @sound("hell_riff", "stem", loop=True, **HELL_META)
 def hell_riff(rng):
     """Full riff: palm-muted chugs, power chords, tritone stabs (2.12)."""
@@ -131,40 +112,6 @@ def hell_riff(rng):
 def hell_chug(rng):
     """Explore1 stem: the muted chugs only, same timeline as hell_riff."""
     return _hell_guitar(rng, muted_only=True)
-
-
-@sound("hell_drums", "stem", loop=True, **HELL_META)
-def hell_drums(rng):
-    """Kick on every chug and power chord, snare on 2 and 4, a 60 Hz nga hit
-    on the downbeat of bars 1 and 5 (the ritual drum under the metal)."""
-    buf = np.zeros(HELL_L + n_of(1.0))
-    for t0, step, b, i in _hell_steps():
-        if step in "mP":
-            place(buf, kick(0.3, rng), t0, 0.9)
-        if i in (4, 12):
-            place(buf, snare(0.3, rng), t0, 0.6)
-        if i in (2, 6, 10, 14):
-            hat = padded(lambda z: bp(z, 6000, 12000), white(n_of(0.06), rng)) * np.exp(-np.arange(n_of(0.06)) / SR / 0.012)
-            place(buf, hat, t0, 0.12)
-        if i == 0 and b in (0, 4):
-            place(buf, ins.nga(rng, f0=60.0, dur=1.5), t0, 0.7)
-    return rumble_block(wrap(buf, HELL_L))
-
-
-@sound("hell_bass", "stem", loop=True, **HELL_META)
-def hell_bass(rng):
-    """Sub/bass stem: a B1 sine with saturation (B0 is too low for speakers),
-    following the root rhythm so it can stay under the chugs."""
-    buf = np.zeros(HELL_L + n_of(1.0))
-    for t0, step, b, i in _hell_steps():
-        if step == ".":
-            continue
-        f = B1 * (1.0595 if step == "F" else 1.0)
-        d = HELL_S16 * (0.95 if step == "m" else 1.9)
-        t = t_axis(d)
-        x = np.tanh(2.5 * np.sin(2 * np.pi * f * t)) * env_adsr(len(t), 0.004, 0.05, 0.8, 0.02)
-        place(buf, x, t0)
-    return lp(rumble_block(wrap(buf, HELL_L)), 900)
 
 
 @sound("hell_fire", "bed", loop=True)
@@ -196,19 +143,6 @@ def hell_guardian(rng):
 # ===========================================================================
 # HUNGRY GHOSTS (3.2)
 # ===========================================================================
-
-@sound("ghosts_hunger", "stem", loop=True)
-def ghosts_hunger(rng):
-    """Stomach drone: 40 Hz pair beating at 0.3 Hz with h2/h3 so it reads on
-    small speakers, plus a 'narrow throat' band (Q~6) of breathy noise."""
-    L = 30.0
-    sub = tone_loop([(40.0, 1.0), (40.0 + 1 / 3.0, 0.9)], L, rng,
-                    harmonics=((1, 1.0), (2, db(-8)), (3, db(-14))))
-    n = n_of(L)
-    throat = bp(white(n, rng), 300 / 1.08, 300 * 1.08, 3) * (0.6 + 0.4 * loop_lfo(n, 0.2, rng))
-    throat2 = bp(white(n, rng), 760 / 1.08, 760 * 1.08, 3) * (0.5 + 0.5 * loop_lfo(n, 0.13, rng))
-    return rumble_block(0.6 * norm(sub) + 0.25 * norm(throat) + 0.12 * norm(throat2))
-
 
 def _whisper_one(rng, dur, reverse=False):
     sy = ins.syllables(rng, dur, phrase=(4, 8), gap=(9.0, 9.0), lead=0.15)
@@ -320,18 +254,6 @@ def animals_heart(rng):
     place(out, ins.nga(rng, f0=55.0, dur=0.8, t60=0.5, center=0.8, stick=False), 0.0, 1.0)
     place(out, ins.nga(rng, f0=60.0, dur=0.7, t60=0.4, center=0.8, stick=False), 0.12, 0.6)
     return lp(rumble_block(out), 600)
-
-
-@sound("animals_predator", "stem", loop=True)
-def animals_predator(rng):
-    """Threat: a low growl (75 Hz pulse train, formants 400/1100 Hz, heavy
-    jitter) breathing in and out."""
-    def r(d):
-        n = n_of(d)
-        g = ins.growl(rng, d, 72.0)
-        breath = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(n) / SR / 3.2)) ** 2
-        return g * breath
-    return rumble_block(drone_loop(r, 12.8, 1.5))
 
 
 @sound("animals_bell", "music1")
@@ -566,115 +488,11 @@ def asura_tree(rng):
     return _tree(rng, pure=False)
 
 
-@sound("god_tree", "music1")
-def god_tree(rng):
-    return _tree(rng, pure=True)
-
-
 # ===========================================================================
 # GODS (3.5): layered loops that pass for generative
 # ===========================================================================
 
 GOD_SET = [55.0 * k for k in range(6, 13)]        # 330 ... 660 Hz
-
-
-@sound("god_drone", "stem", loop=True)
-def god_drone(rng):
-    """Layer 1: chant drone without articulation, f0 55 Hz, F2 on h10. 41 s."""
-    return rumble_block(drone_loop(lambda d: ins.chant(d, rng, f0=55.0, voices=3, detune=0.003), 41.0, 3.0))
-
-
-@sound("god_bowl_a", "music1", layer=True)
-def god_bowl_a(rng):
-    """Layer 2: rubbed bowl at 330 Hz (h6), 23 s, fades in and out."""
-    return ins.rubbed_bowl(23.0, rng, f0=330.0, split=2.6, attack=4.0, release=6.0)
-
-
-@sound("god_bowl_b", "music1", layer=True)
-def god_bowl_b(rng):
-    """Layer 2b: rubbed bowl at 440 Hz (h8), 29 s."""
-    return ins.rubbed_bowl(29.0, rng, f0=440.0, split=3.1, attack=5.0, release=7.0)
-
-
-@sound("god_plucks", "music1", layer=True)
-def god_plucks(rng):
-    """Layer 3: struck bowl and bell plucks in the just pitch set, 17 s."""
-    out = np.zeros(n_of(17.0))
-    t = rng.uniform(0.0, 0.5)
-    while t < 11.0:
-        f = rng.choice(GOD_SET)
-        x = bell_strike(f, 6.0, rng, amps=(1.0, 0.35, 0.15, 0.06, 0.03), t60s=(6, 3, 1.5, 0.9, 0.5))
-        place(out, x, t, rng.uniform(0.4, 1.0))
-        t += rng.choice((1.5, 2.25, 3.0))
-    return fade_edges(out, 0.0, 1.5)
-
-
-@sound("god_line", "music1", layer=True)
-def god_line(rng):
-    """Layer 4: a soft gyaling-like line without ornaments, 31 s."""
-    ratios = [k / 6 for k in range(6, 13)]
-    out = np.zeros(n_of(31.0))
-    t = 1.0
-    while t < 24.0:
-        phrase = [(float(rng.choice(ratios)), float(rng.choice((0.75, 1.5, 2.25))))
-                  for _ in range(rng.integers(3, 7))]
-        x = lp(ins.gyaling(phrase, rng, f0=330.0, ornaments=False, pair=True, bright=0.6), 3000)
-        place(out, x, t)
-        t += sum(d for _, d in phrase) + rng.uniform(1.5, 3.0)
-    out = reverb(out, 4.0, rng, mix=0.35)[:len(out)]
-    return fade_edges(out, 0.0, 2.0)
-
-
-@sound("god_pad", "music1", layer=True)
-def god_pad(rng):
-    """Layer 5: high shimmering pad, three detuned sines (660, 825, 990 Hz =
-    h12, h15, h18) through a slow tremolo, 37 s."""
-    d = 37.0
-    t = t_axis(d)
-    x = np.zeros(len(t))
-    for f in (660.0, 825.0, 990.0):
-        for det in (-0.6, 0.0, 0.7):
-            x += np.sin(2 * np.pi * (f + det) * t + rng.uniform(0, 6.28))
-    x *= 0.7 + 0.3 * np.sin(2 * np.pi * 0.21 * t)
-    return x * env_adsr(len(t), 8.0, 0.1, 1.0, 10.0)
-
-
-@sound("god_silnyen", "music1", layer=True)
-def god_silnyen(rng):
-    """Layer 6: an occasional silnyen roll (size 0.65, accelerating) at -20 dB."""
-    out = np.zeros(n_of(7.0))
-    t, gap, lv = 0.2, 0.42, 1.0
-    while gap > 0.03:
-        place(out, cymbal_stroke(2.5, rng, size=0.65, amp=lv), t)
-        t += gap
-        gap *= 0.8
-        lv *= 0.88
-    return fade_edges(out, 0.0, 1.0)
-
-
-@sound("god_sour", "stem", loop=True)
-def god_sour(rng):
-    """The decline: the bardo chord's minor second (A3 against B-flat3)
-    entering under the bliss as merit runs out."""
-    L = 13.0
-    return tone_loop([(220.0, 1.0), (233.08, 0.9), (55.0, 0.5), (58.27, 0.45)], L, rng,
-                     harmonics=((1, 1.0), (2, db(-12)), (3, db(-18))))
-
-
-@sound("god_reveal", "music1")
-def god_reveal(rng):
-    """Reveal: one plain rubbed bowl in the decayed silence."""
-    return ins.rubbed_bowl(12.0, rng, f0=330.0, split=1.8, attack=2.5, release=5.0)
-
-
-for _i, _f in enumerate((330.0, 440.0, 495.0, 550.0, 660.0), 1):
-    def _mkp(f=_f):
-        def render(rng):
-            """A soft struck-bowl pluck in the god pitch set (flowers in the
-            finale replace weapon impacts with these)."""
-            return bell_strike(f, 4.0, rng, amps=(1.0, 0.3, 0.12, 0.05, 0.02), t60s=(4, 2, 1, 0.6, 0.4))
-        return render
-    sound(f"god_pluck_{_i}", "music1")(_mkp())
 
 
 # ===========================================================================
@@ -842,51 +660,6 @@ for _k in ("hell", "ghosts", "animals", "asuras", "gods", "humans"):
 # ===========================================================================
 # FINALE (3.8)
 # ===========================================================================
-
-@sound("finale_daughters", "stem", loop=True)
-def finale_daughters(rng):
-    """Mara's daughters: the god loops made seductive, bowl plucks plus a
-    sweet gyaling line, 23 s."""
-    L = 23.0
-    n = n_of(L)
-    buf = np.zeros(n + n_of(6.0))
-    t = 0.4
-    while t < L:
-        place(buf, bell_strike(float(rng.choice(GOD_SET)), 5.0, rng, amps=(1, .3, .12, .05, .02), t60s=(4, 2, 1, .6, .4)), t, 0.5)
-        t += rng.choice((0.75, 1.5))
-    line = ins.gyaling([(1.0, 1.5), (5 / 4, 1.5), (4 / 3, 3.0), (5 / 4, 1.5), (1.0, 3.0), (3 / 2, 3.0), (4 / 3, 6.0)],
-                       rng, f0=440.0, ornaments=True, bright=0.7)
-    place(buf, 0.6 * norm(lp(line, 3500)) * np.max(np.abs(buf)), 2.0)
-    return reverb(wrap(buf, n), 3.0, rng, mix=0.3, circular=True)
-
-
-@sound("finale_earth", "music1")
-def finale_earth(rng):
-    """Earth-touching: a deep earth roar (sub swell 30-50 Hz with a little h2
-    so it reads on small speakers), no transient."""
-    d = 7.0
-    n = n_of(d)
-    x = bp(brown(n, rng), 30, 50, 3)
-    x = x + 0.3 * bp(brown(n, rng), 60, 110, 3)
-    return rumble_block(x * env_adsr(n, 3.0, 0.5, 1.0, 3.0))
-
-
-@sound("finale_dungchen", "music1")
-def finale_dungchen(rng):
-    """One dungchen pair, harmonic 1 then 2."""
-    d = 9.0
-    n = n_of(d)
-    t = np.arange(n) / SR
-    part = 1 + 0.5 * (1 + np.tanh((t - 4.5) / 0.03))
-    return rumble_block(ins.dungchen(d, rng, partial=part, env=env_adsr(n, 1.2, 0.6, 0.85, 1.5)))
-
-
-@sound("finale_drilbu", "music1")
-def finale_drilbu(rng):
-    """A single drilbu strike decaying into true silence."""
-    return bell_strike(1250.0, 14.0, rng, amps=(1.0, 0.45, 0.25, 0.1, 0.05),
-                       t60s=(11.0, 5.0, 2.5, 1.2, 0.6), split_hz=(3.0, 5.0, 7.0, 9.0, 11.0), mallet_ms=1.5)
-
 
 # ===========================================================================
 # STINGERS (4.3)
@@ -1637,3 +1410,352 @@ def ghost_given(rng):
         e = np.clip((t - t0) / 1.0, 0, 1) ** 2
         x += (1.0 / k) * e * (np.sin(2 * np.pi * 220.0 * k * t) + 0.8 * np.sin(2 * np.pi * (220.0 * k + 1.5) * t))
     return fade_edges(x * env_adsr(n, 0.3, 0.2, 1.0, 1.5), 0.0, 0.2)
+
+
+# ===========================================================================
+# THE FIDELITY LADDER: each realm's music written in the medium of its rung
+# (ladder.py). Hell is a 3-voice chiptune, the hungry ghosts a tracker,
+# animals FM, asuras/bardo sampled-sounding, humans clean, gods and finale
+# dense 48 kHz stereo. Rates per rung are set at the end of this file.
+# ===========================================================================
+
+import ladder as lad  # noqa: E402
+
+B2 = B1 * 2
+
+
+def _chip_note(kind, dur, root):
+    """One step of the Hell riff on the APU. m: palm-muted pulse (12.5 %
+    duty, 4-bit volume falling 15 -> 0 in six frames); P: power chord as a
+    root/fifth/octave arpeggio on the 25 % pulse; T: the tritone arpeggio."""
+    n = n_of(dur)
+    if kind == "m":
+        return lad.pulse(np.full(n, root), 0.125) * lad.frame_env(n, [15, 12, 9, 6, 3, 1, 0])
+    ratios = (1.0, 1.4142, 2.0) if kind == "T" else (1.0, 1.4983, 2.0)
+    f = lad.arpeggio(n, [root * r for r in ratios])
+    return lad.pulse(f, 0.25) * lad.frame_env(n, lad.decay_levels(15, 2, 4))
+
+
+def _hell_guitar(rng, muted_only):
+    buf = np.zeros(HELL_L + n_of(1.0))
+    for t0, step, b, i in _hell_steps():
+        root = B2 * (1.0595 if step == "F" else 1.0)
+        if step == "m":
+            place(buf, _chip_note("m", HELL_S16 * 1.0, root), t0)
+        elif step in "PTF" and not muted_only:
+            place(buf, _chip_note("T" if step == "T" else "P", HELL_S16 * (3.8 if step == "P" else 2.0), root), t0)
+    return wrap(buf, HELL_L)
+
+
+@sound("hell_riff", "stem", loop=True, **HELL_META)
+def hell_riff(rng):
+    """Hell riff as chiptune (2.12 pattern, 168 BPM, B): pulse-wave chugs and
+    arpeggiated power chords and tritone stabs, 4-bit volume steps."""
+    return _hell_guitar(rng, muted_only=False)
+
+
+@sound("hell_chug", "stem", loop=True, **HELL_META)
+def hell_chug(rng):
+    """Explore/falter stem: the riff's muted pulse chugs only."""
+    return _hell_guitar(rng, muted_only=True)
+
+
+@sound("hell_drums", "stem", loop=True, **HELL_META)
+def hell_drums(rng):
+    """The noise channel: kick = low-clocked LFSR burst over a triangle drop,
+    snare on 2 and 4 = long-mode noise, hats = short-mode (metallic) noise;
+    a slow triangle 'nga' on bars 1 and 5."""
+    buf = np.zeros(HELL_L + n_of(1.5))
+    for t0, step, b, i in _hell_steps():
+        if step in "mP":
+            n = n_of(0.12)
+            f = 50 + 100 * np.exp(-np.arange(n) / SR / 0.02)
+            k = 0.8 * lad.triangle(f) * lad.frame_env(n, [15, 13, 10, 7, 4, 2, 0])
+            k += 0.5 * lad.noise(n, 1500.0) * lad.frame_env(n, [12, 6, 0])
+            place(buf, k, t0)
+        if i in (4, 12):
+            n = n_of(0.2)
+            place(buf, 0.7 * lad.noise(n, 9000.0) * lad.frame_env(n, lad.decay_levels(14, 1, 0)), t0)
+        if i in (2, 6, 10, 14):
+            n = n_of(0.05)
+            place(buf, 0.25 * lad.noise(n, 18000.0, short=True) * lad.frame_env(n, [10, 5, 2, 0]), t0)
+        if i == 0 and b in (0, 4):
+            n = n_of(1.2)
+            place(buf, 0.5 * lad.triangle(np.full(n, 60.0)) * lad.frame_env(n, lad.decay_levels(15, 4, 0)), t0)
+    return rumble_block(wrap(buf, HELL_L))
+
+
+@sound("hell_bass", "stem", loop=True, **HELL_META)
+def hell_bass(rng):
+    """The square channel: a 50 % square on B1 following the root rhythm."""
+    buf = np.zeros(HELL_L + n_of(1.0))
+    for t0, step, b, i in _hell_steps():
+        if step == ".":
+            continue
+        f = B1 * (1.0595 if step == "F" else 1.0)
+        n = n_of(HELL_S16 * (0.95 if step == "m" else 1.9))
+        place(buf, lad.pulse(np.full(n, f), 0.5) * lad.frame_env(n, [12, 11, 10, 9, 8, 7, 6, 5, 4]), t0)
+    return lp(rumble_block(wrap(buf, HELL_L)), 4000)
+
+
+@sound("ghosts_hunger", "stem", loop=True)
+def ghosts_hunger(rng):
+    """Hunger as a tracker module: an 8-bit single-cycle 'stomach' wave looped
+    at 40 Hz and 80.3 Hz (slow beating) with a breathing volume column, an
+    8-bit narrow-throat noise loop, and a sparse figure on a sampled bowl
+    (8-bit, nearest-neighbour pitched) in E-flat minor, every few seconds."""
+    L = 30.0
+    n = n_of(L)
+    t = np.arange(n) / SR
+    wave = lad.single_cycle([(1, 1.0), (2, 0.6), (3, 0.5), (5, 0.25), (6, 0.15)], size=128)
+    drone = lad.play_sample(wave, SR / 128, 40.0, L, loop_start=0)
+    drone2 = lad.play_sample(wave, SR / 128, qf(80.3, L), L, loop_start=0)
+    breath = lad.tracker_volume(0.6 + 0.4 * np.sin(2 * np.pi * t / 7.5) ** 2)
+    throat = lad.bits8(bp(white(n, rng), 280, 320, 3)) * lad.tracker_volume(0.5 + 0.5 * loop_lfo(n, 0.2, rng))
+    bowl = lad.bits8(bell_strike(311.13, 2.0, rng, amps=(1.0, 0.4, 0.2, 0.1, 0.05), t60s=(2, 1, 0.6, 0.4, 0.3))[::4])
+    fig = np.zeros(n)
+    notes = [311.13, 369.99, 415.30, 466.16, 415.30, 311.13]
+    for k, tt in enumerate(np.arange(1.0, L, 5.0)):
+        x = lad.play_sample(bowl, 311.13 * 4, notes[k % len(notes)], 2.0)   # bowl was decimated x4
+        place(fig, x, tt, circular=True)
+    out = 0.5 * drone + 0.28 * drone2
+    out = out * breath + 0.18 * throat + 0.12 * fig
+    return rumble_block(lad.bits8(out))
+
+
+@sound("animals_predator", "stem", loop=True)
+def animals_predator(rng):
+    """Threat as FM: a 2-operator growl (carrier 72 Hz, ratio 1, feedback),
+    the index breathing 1 -> 5, plus a sub operator an octave down."""
+    L = 12.8
+    n = n_of(L)
+    t = np.arange(n) / SR
+    breath = 0.5 + 0.5 * np.sin(2 * np.pi * t / 3.2)
+    f = qf(72.0, L) * (1 + 0.02 * np.sin(2 * np.pi * qf(5.0, L) * t))
+    g = lad.fm(f, 1.0, 1.0 + 4.0 * breath, feedback=0.8) * (0.3 + 0.7 * breath ** 2)
+    sub = lad.fm(np.full(n, qf(36.0, L)), 2.0, 0.8) * 0.4 * (0.3 + 0.7 * breath)
+    return rumble_block(g + sub)
+
+
+@sound("animals_fm", "stem", loop=True)
+def animals_fm(rng):
+    """The animal realm's music on an FM chip: sparse 2-op bells (ratio 3.5)
+    in a pentatonic over a soft FM pad (ratio 1, low index), 32 s."""
+    L = 32.0
+    n = n_of(L)
+    out = np.zeros(n)
+    penta = [220.0, 247.5, 275.0, 330.0, 366.7, 440.0, 495.0]
+    for tt in np.arange(0.5, L, 2.0):
+        if rng.random() < 0.7:
+            f = float(rng.choice(penta))
+            place(out, 0.5 * lad.fm_note(f, 3.0, 3.5, 3.0, 0.25, 0.9), tt + rng.choice((0.0, 0.5)), circular=True)
+    t = np.arange(n) / SR
+    for f in (110.0, 165.0):
+        out += 0.15 * lad.fm(np.full(n, qf(f, L)), 1.0, 0.6 + 0.3 * np.sin(2 * np.pi * t / L)) * (0.6 + 0.4 * np.sin(2 * np.pi * 2 * t / L))
+    return out
+
+
+# ----- gods and finale: 48 kHz stereo ---------------------------------------
+
+def _st_bowl(rng, f0, dur, split, attack, release):
+    return lad.st(ins.rubbed_bowl(dur, rng, f0=f0, split=split, attack=attack, release=release),
+                  ins.rubbed_bowl(dur, rng, f0=f0 * 1.0007, split=split * 1.1, attack=attack, release=release))
+
+
+@sound("god_drone", "stem", loop=True)
+def god_drone(rng):
+    """Layer 1, wide: three unarticulated chant voices on 55 Hz (F2 on h10)
+    panned left, centre, right, and a voice an octave up, 41 s."""
+    L, X = 41.0, 3.0
+    out = np.zeros((n_of(L), 2))
+    for p, f0, g in ((-0.8, 55.0, 1.0), (0.0, 55.0 * 1.003, 0.9), (0.8, 55.0 * 0.997, 1.0), (0.35, 110.0, 0.35)):
+        v = drone_loop(lambda d: ins.chant(d, rng, f0=f0, voices=1), L, X)
+        out += lad.pan(g * v, p)
+    return np.stack([rumble_block(out[:, 0]), rumble_block(out[:, 1])], axis=1)
+
+
+@sound("god_bowl_a", "music1", layer=True)
+def god_bowl_a(rng):
+    """Layer 2: rubbed bowl at 330 Hz, left and right rubbed separately, 23 s."""
+    return lad.st_reverb(_st_bowl(rng, 330.0, 23.0, 2.6, 4.0, 6.0), 3.5, rng, 0.25)[:n_of(23.0)]
+
+
+@sound("god_bowl_b", "music1", layer=True)
+def god_bowl_b(rng):
+    """Layer 2b: rubbed bowl at 440 Hz, stereo, 29 s."""
+    return lad.st_reverb(_st_bowl(rng, 440.0, 29.0, 3.1, 5.0, 7.0), 3.5, rng, 0.25)[:n_of(29.0)]
+
+
+@sound("god_plucks", "music1", layer=True)
+def god_plucks(rng):
+    """Layer 3: struck bowl and bell plucks in the just pitch set, each placed
+    somewhere in the stereo field, in a wide hall, 17 s."""
+    out = np.zeros((n_of(17.0), 2))
+    t = rng.uniform(0.0, 0.5)
+    while t < 11.0:
+        x = bell_strike(float(rng.choice(GOD_SET)), 6.0, rng, amps=(1.0, 0.35, 0.15, 0.06, 0.03), t60s=(6, 3, 1.5, 0.9, 0.5))
+        lad.st_place(out, x, t, rng.uniform(-0.9, 0.9), rng.uniform(0.4, 1.0))
+        t += rng.choice((1.5, 2.25, 3.0))
+    return fade_edges_st(lad.st_reverb(out, 3.5, rng, 0.35)[:len(out)], 1.5)
+
+
+def fade_edges_st(x2, fout):
+    return np.stack([fade_edges(x2[:, 0], 0.0, fout), fade_edges(x2[:, 1], 0.0, fout)], axis=1)
+
+
+@sound("god_line", "music1", layer=True)
+def god_line(rng):
+    """Layer 4: a soft gyaling-like line without ornaments; the pair of
+    players sit left and right, 31 s."""
+    ratios = [k / 6 for k in range(6, 13)]
+    out = np.zeros((n_of(31.0), 2))
+    t = 1.0
+    while t < 24.0:
+        phrase = [(float(rng.choice(ratios)), float(rng.choice((0.75, 1.5, 2.25)))) for _ in range(rng.integers(3, 7))]
+        for p, cents in ((-0.6, 0.0), (0.6, 6.0)):
+            x = lp(ins.gyaling(phrase, rng, f0=330.0 * 2 ** (cents / 1200), ornaments=False, pair=False, bright=0.6), 3500)
+            lad.st_place(out, x, t + (0.0 if p < 0 else 0.03), p)
+        t += sum(d for _, d in phrase) + rng.uniform(1.5, 3.0)
+    return fade_edges_st(lad.st_reverb(out, 4.0, rng, 0.35)[:len(out)], 2.0)
+
+
+@sound("god_pad", "music1", layer=True)
+def god_pad(rng):
+    """Layer 5: high shimmering pad (660, 825, 990 Hz) with different
+    detunes left and right (that difference is the width), 37 s."""
+    d = 37.0
+    t = t_axis(d)
+    chans = []
+    for side in (0, 1):
+        x = np.zeros(len(t))
+        for f in (660.0, 825.0, 990.0):
+            for det in ((-0.6, 0.4) if side == 0 else (0.7, -0.3)):
+                x += np.sin(2 * np.pi * (f + det) * t + rng.uniform(0, 6.28))
+        x *= 0.7 + 0.3 * np.sin(2 * np.pi * 0.21 * t + side * np.pi / 2)
+        chans.append(x * env_adsr(len(t), 8.0, 0.1, 1.0, 10.0))
+    return lad.st(*chans)
+
+
+@sound("god_silnyen", "music1", layer=True)
+def god_silnyen(rng):
+    """Layer 6: an occasional silnyen roll, the two plates panned apart."""
+    out = np.zeros((n_of(7.0), 2))
+    t, gap, lv = 0.2, 0.42, 1.0
+    while gap > 0.03:
+        lad.st_place(out, cymbal_stroke(2.5, rng, size=0.65, amp=lv), t, -0.4)
+        lad.st_place(out, cymbal_stroke(2.5, rng, size=0.66, amp=lv * 0.8), t + 0.004, 0.4)
+        t += gap
+        gap *= 0.8
+        lv *= 0.88
+    return fade_edges_st(out, 1.0)
+
+
+@sound("god_choir", "music1", layer=True)
+def god_choir(rng):
+    """Layer 7 (the densest rung only): a high unworded choir, four voices on
+    110 Hz spread wide, swelling in and out, 19 s. Vowels only."""
+    d = 19.0
+    out = np.zeros((n_of(d), 2))
+    for p, f0 in ((-0.9, 110.0), (-0.3, 110.0 * 1.004), (0.3, 165.0), (0.9, 110.0 * 0.996)):
+        v = ins.chant(d, rng, f0=f0, voices=1, f2_path=lambda tc: 8 + 2 * (np.sin(2 * np.pi * tc / 9.5) > 0))
+        out += lad.pan(v * env_adsr(n_of(d), 5.0, 0.5, 1.0, 6.0), p)
+    return lad.st_reverb(out, 4.5, rng, 0.35)[:len(out)]
+
+
+@sound("god_sour", "stem", loop=True)
+def god_sour(rng):
+    """The decline: the bardo chord's minor second under the bliss, the two
+    tones on opposite sides so the beating swims across the field."""
+    L = 13.0
+    h = ((1, 1.0), (2, db(-12)), (3, db(-18)))
+    return lad.st(tone_loop([(220.0, 1.0), (55.0, 0.5)], L, rng, h), tone_loop([(233.08, 0.9), (58.27, 0.45)], L, rng, h))
+
+
+@sound("god_reveal", "music1")
+def god_reveal(rng):
+    """Reveal: one plain rubbed bowl in the decayed silence (stereo)."""
+    return _st_bowl(rng, 330.0, 12.0, 1.8, 2.5, 5.0)
+
+
+@sound("god_tree", "music1")
+def god_tree(rng):
+    """The wish-fulfilling tree motif, pure, in a wide hall."""
+    return lad.st_reverb(lad.pan(_tree(rng, pure=True), 0.0), 3.0, rng, 0.35)
+
+
+for _i, _f in enumerate((330.0, 440.0, 495.0, 550.0, 660.0), 1):
+    def _mkp(f=_f, i=_i):
+        def render(rng):
+            """A soft struck-bowl pluck in the god pitch set (flowers in the
+            finale replace weapon impacts with these), stereo."""
+            x = bell_strike(f, 4.0, rng, amps=(1.0, 0.3, 0.12, 0.05, 0.02), t60s=(4, 2, 1, 0.6, 0.4))
+            return lad.st_reverb(lad.pan(x, (i - 3) * 0.3), 2.5, rng, 0.3)
+        return render
+    sound(f"god_pluck_{_i}", "music1")(_mkp())
+
+
+@sound("finale_daughters", "stem", loop=True)
+def finale_daughters(rng):
+    """Mara's daughters: the god loops made seductive, bowl plucks across the
+    field plus a sweet gyaling line, 23 s, stereo."""
+    L = 23.0
+    n = n_of(L)
+    buf = np.zeros((n + n_of(6.0), 2))
+    t = 0.4
+    while t < L:
+        x = bell_strike(float(rng.choice(GOD_SET)), 5.0, rng, amps=(1, .3, .12, .05, .02), t60s=(4, 2, 1, .6, .4))
+        lad.st_place(buf, x, t, rng.uniform(-0.8, 0.8), 0.5)
+        t += rng.choice((0.75, 1.5))
+    line = ins.gyaling([(1.0, 1.5), (5 / 4, 1.5), (4 / 3, 3.0), (5 / 4, 1.5), (1.0, 3.0), (3 / 2, 3.0), (4 / 3, 6.0)],
+                       rng, f0=440.0, ornaments=True, bright=0.7)
+    lad.st_place(buf, 0.6 * norm(lp(line, 3500)) * np.max(np.abs(buf)), 2.0, 0.15)
+    return lad.st_reverb(lad.st_wrap(buf, n), 3.0, rng, 0.3, circular=True)
+
+
+@sound("finale_earth", "music1")
+def finale_earth(rng):
+    """Earth-touching: a deep earth roar (30-50 Hz swell, a little 60-110 Hz
+    so small speakers hear it), decorrelated left and right, no transient."""
+    d = 7.0
+    n = n_of(d)
+    env = env_adsr(n, 3.0, 0.5, 1.0, 3.0)
+    ch = [rumble_block((bp(brown(n, rng), 30, 50, 3) + 0.3 * bp(brown(n, rng), 60, 110, 3)) * env) for _ in range(2)]
+    return lad.st(*ch)
+
+
+@sound("finale_dungchen", "music1")
+def finale_dungchen(rng):
+    """One dungchen pair, harmonic 1 then 2: one horn left, one right."""
+    d = 9.0
+    n = n_of(d)
+    t = np.arange(n) / SR
+    part = 1 + 0.5 * (1 + np.tanh((t - 4.5) / 0.03))
+    env = env_adsr(n, 1.2, 0.6, 0.85, 1.5)
+    a = ins.dungchen(d, rng, f0=58.27, partial=part, detune=0.0, env=env)
+    b = ins.dungchen(d, rng, f0=58.27 + 0.8, partial=part, detune=0.0, env=env)
+    return lad.st_reverb(lad.pan(a, -0.6) + lad.pan(0.85 * b, 0.6), 3.0, rng, 0.25)[:n]
+
+
+@sound("finale_drilbu", "music1")
+def finale_drilbu(rng):
+    """A single drilbu strike decaying into true silence; left and right hear
+    different mode phases and splits, so the ring is wide."""
+    kw = dict(amps=(1.0, 0.45, 0.25, 0.1, 0.05), t60s=(11.0, 5.0, 2.5, 1.2, 0.6), mallet_ms=1.5)
+    mid = bell_strike(1250.0, 14.0, rng, split_hz=(3.0, 5.0, 7.0, 9.0, 11.0), **kw)
+    side = bell_strike(1250.0, 14.0, rng, split_hz=(3.4, 5.5, 7.6, 9.5, 11.8), **kw)
+    return lad.st(mid + 0.45 * side, mid - 0.45 * side)   # mid/side: wide, and sums safely to mono
+
+
+# ----- the rung of every music asset: output rate (and stereo above) --------
+
+RUNG_RATE = [("hell_fire", 16000), ("hell_", 22050), ("ghosts_", 22050), ("whispers_soften", 22050),
+             ("human_", 44100), ("god_", 48000), ("finale_", 48000)]
+for _name, _spec in REGISTRY.items():
+    if _spec["cat"] not in ("stem", "bed", "music1", "whisper"):
+        continue
+    for _pre, _rate in RUNG_RATE:
+        if _name.startswith(_pre):
+            _spec["meta"].setdefault("rate", _rate)
+            break
+    if _name.startswith(("god_", "finale_")):
+        _spec["meta"].setdefault("q", 2)

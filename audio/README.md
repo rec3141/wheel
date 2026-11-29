@@ -8,8 +8,8 @@ Data: `data/audio.json`. Options: `data/tuning.json` "audio". Assets:
 
 ## Buses (created in code, `_ensure_buses`)
 
-`Master` (mono downmix option, limiter) <- `Music`, `Stingers`, `Ambience`,
-`Positional`, `SFX`, `UI`. Every stem gets its own bus `<realm>.<stem>`
+`Master` (mono downmix option, limiter) <- `UI`, and `World` (the fidelity
+ladder, below) <- `Music`, `Stingers`, `Ambience`, `Positional`, `SFX`. Every stem gets its own bus `<realm>.<stem>`
 (sending to `Music`, or to the bus its data names, e.g. `Ambience`); the god
 layers share `gods.layers` with a low-pass that follows decay. Stingers duck
 `Music` by `audio.duck_db` and release over `audio.duck_release`.
@@ -48,6 +48,39 @@ and `audio_moving` (the player stopping and starting) feed the machine only
 Events a new World emits while it is being built (its realm's `setup()`)
 arrive before Main presents it; the director buffers everything from
 `life_started` to `life_presented` and replays it to the new life's machine.
+
+## Fidelity ladder
+
+Fidelity climbs with the realms, as the render resolution does. Every bus
+except UI sends to `World`, which carries four effects set from the realm's
+`fidelity` in data/audio.json:
+
+| Key | Effect on `World` | Hell -> gods |
+|---|---|---|
+| `crush` 0..1 | AudioEffectDistortion `MODE_LOFI` drive (0.72 is about 6 bits; off at 0) | 0.72 -> 0 |
+| `lowpass_hz` | AudioEffectLowPassFilter (off at 19 kHz and above) | 3 kHz -> open |
+| `width` | AudioEffectStereoEnhance `pan_pullout` (0 is mono, 1 neutral, 1.6 wide) | 0 -> 1.6 |
+| `reverb`, `room` | AudioEffectReverb wet and room size (off below 0.01) | 0 -> 0.3 |
+
+Rungs: hell 0.72 / 3 kHz / 0 / 0; ghosts 0.5 / 5 kHz / 0.3; animals 0.3 / 8 kHz
+/ 0.6; bardo (and the breath practice) 0.15 / 11 kHz / 0.8 / 0.15; asuras
+0.06 / 15 kHz / 0.9; humans clean and neutral; gods and finale clean, width 1.6,
+reverb 0.3 in a large room. `begin_life` cross-fades from the current rung to
+the new one over `global.fidelity_fade` (4 s, smoothstep; the cutoff moves in
+octaves); the first life starts on its rung. The assets are composed for their
+rung too (tools/audio/ladder.py and tools/audio/README.md): Hell is a
+3-voice chiptune at 22.05 kHz, the ghosts a tracker with 8-bit samples, the
+animals 2-op FM, asuras and bardo sampled-sounding at 32 kHz, humans clean at
+44.1 kHz, gods and finale dense 48 kHz stereo. Assets are mastered as the
+engine plays them (mono as dual mono), so the rungs sit level with each other.
+
+The cut is unaffected: it is a player volume change before the bus chain, and
+Hell's rung has no reverb, so nothing rings on after it. A Movie Maker probe on
+the Hell rung (sandbox, `--audio-probe 150`) puts the last audible sample at
+2.4947 s, the same mix block as without the ladder. `tests/test_audio.gd`
+checks that every realm has a rung, that the ladder is monotonic (crush down,
+cutoff and width up from hell to gods), the cross-fade, and the same-frame cut
+on the crushed rung.
 
 ## Positional audio
 
