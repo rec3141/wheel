@@ -135,6 +135,6 @@
     "target_trail_min_cells": 10, "target_trail_step": 0.4,
     "min_slots": 2, "route_fraction": 0.5
   },
-  "retry": { "base_cost": 1.0, "_cost": "base_cost * fib(tries+2): 1,2,3,5,8,13...", "arm_seconds": 0.6 },
+  "retry": { "base_cost": 1.0, "_cost": "base_cost * fib(tries+1): 1,1,2,3,5,8...", "arm_seconds": 0.6 },
   "text": { "worldwide": false, "_doc": "true = use alt lines for quotes whose translation is public domain only in the US" }
 }

@@ -189,9 +189,10 @@ func test_retry_spends_merit_and_sinks_karma() -> void:
 	eq(ctx2["life"], ctx["life"], "same life number")
 	eq(Game.life_seed(), seed_value, "same seed")
 	var cost2 := Game.retry_cost()
-	check(cost2 > cost1, "a second retry costs more")
+	eq(cost2, cost1, "the second retry costs the same (Fibonacci 1, 1, ...)")
 	Game.retry(death)
-	check(absf(Game.karma.merit - (5.0 - cost1 - cost2)) < 1e-6, "the second retry spends the higher cost")
+	check(absf(Game.karma.merit - (5.0 - cost1 - cost2)) < 1e-6, "the second retry spends its cost")
+	check(Game.retry_cost() > cost2, "the third retry costs more")
 
 func test_retry_needs_merit() -> void:
 	Game.begin_life(&"sandbox")

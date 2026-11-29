@@ -124,9 +124,9 @@ func after_life(info: Dictionary) -> StringName:
 ## never in the bardo or a practice) the player may return to the same life
 ## instead of letting go, for merit. The cost grows with each consecutive
 ## try: retry.base_cost times the Fibonacci number for this try
-## (1, 2, 3, 5, 8, 13...: the sequence from its second 1, so each try costs more).
+## (1, 1, 2, 3, 5, 8, 13...: the second try costs the same as the first, a small mercy).
 func retry_cost() -> float:
-	return Tuning.f("retry.base_cost", 1.0) * fib(retry_tries + 2)
+	return Tuning.f("retry.base_cost", 1.0) * fib(retry_tries + 1)
 
 static func fib(n: int) -> int:
 	var a := 0
