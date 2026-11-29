@@ -28,11 +28,16 @@ core/                 pure simulation + persistent state
 realms/realm.gd       base class; realms/<id>.gd per realm
 realms/realm_text.gd  RealmText: on-screen lines from data, with source/rights (US-only lines swap to alt)
 render/
-  pipeline.gd         SubViewport at realm resolution -> TextureRect + post shader
+  pipeline.gd         world SubViewport (profile res or "native") -> post SubViewport (ping-pong only
+                      for the melt) -> safety limiter -> native nearest upscale; rebirth cross-fade
+  safety*.gdshader    always-on limiter: 16x9 regions, max luma step/frame, flash rate cap, brightness cap
+  scent.gdshader      dog scent ribbons (entity.state.trail)
+  presets.gd          data/render/presets.json: reference profile per realm and body (--profile)
   world_view.gd       meshes per slot, billboards per entity, camera
   world.gdshader      walls/floors: unlit texture + fog + shimmer
   billboard.gdshader  Y-billboard sprites, dithered alpha
-  post.gdshader       palette quantise + dither + realm effects
+  post.gdshader       one pass: echo (bat, depth-encoded world), sharpen, bloom, dichromat, grade,
+                      vignette, sterile HUD, melt feedback, palette + dither, cross-fade, flash
   assets.gd           texture/sprite/palette loading with generated fallbacks
 ui/hud.gd             crosshair, health, face, messages, cue captions
 ui/debug_overlay.gd   F1: stances, karma, routing odds, director, realm lines
@@ -88,3 +93,14 @@ Landmarks (`"landmark": true`) never change; filler is drawn by tag and can be r
   `Game.retry_cost()` merit (`Karma.merit`, earned via the "merit" pseudo-key in karma tables) or
   Let go. `Game.retry()` replays the same life and seed, emits `retry`, pushes the "retry" rows.
   The prompt is skipped when Return is unaffordable (Let go is then the only choice).
+
+## Render profiles
+A realm's `profile` (and an animal body's, merged over it) drives render/: `resolution` ([w, h] or
+"native"), `palette`, `dither`, `fog`, `light`, `fov_deg`, `eye_height`, `dynamic_lights`,
+`post` (effects: echo, dichromat, scent, bloom, melt, sharpen, sterile, fisheye, vignette) and
+`post_params` (defaults in tuning.json "render"). A profile with no post, palette or dither skips
+the post pass. Reduced motion scales every effect's motion/flash part to ~30%; the safety limiter
+(tuning "safety") always runs last; the UI is drawn above it. Reference profiles:
+data/render/presets.json. Animal bodies: data/bodies/*.json via realms/animal_bodies.gd
+(schema: docs/WEAVER_SCHEMA.md). Screenshot tools: tools/shot.sh (--profile, --flag, --tune,
+--script, --flash, --swap; see the header of tools/shot.sh and scenes/main.gd).

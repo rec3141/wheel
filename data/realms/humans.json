@@ -2,10 +2,7 @@
   "_doc": "One block, five chunks. Four inhabitants on ~4-minute loops; the four sights (old age, sickness, death, the renunciant) inside them; one buzzing phone. No trap. Exit: follow the renunciant (sustained Pursue) to the tree, then interact to sit: the finale. Sight captions (first good look, once per run) carry source/rights.",
   "name": "Human",
   "profile": {
-    "resolution": [
-      1280,
-      720
-    ],
+    "resolution": "native",
     "fov_deg": 75,
     "palette": "",
     "dither": 0.0,

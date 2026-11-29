@@ -127,14 +127,34 @@
   },
   "animals": {
     "life_min": 60.0, "life_max": 120.0, "card_seconds": 5.0, "exit_delay": 1.5,
-    "click_meter": 0.07, "meter_decay": 0.004, "echo_reveal_range": 22.0,
-    "dog_reveal": 3.5, "moth_reveal": 4.0,
+    "_bodies": "per-body numbers (sense, steer, death) live in data/bodies/*.json; these are fallbacks",
+    "echo_reveal_range": 22.0,
     "lamp_light": 1.2, "flame_light": 3.0, "max_lamps": 3,
-    "steer": 3.0, "steer_max": 2.6, "steer_falloff": 6.0, "flame_radius": 0.7,
+    "steer": 3.0, "steer_max": 2.6, "steer_falloff": 6.0,
     "wanderers": 3, "wanderer_speed": 1.1, "trail_sample": 0.25, "trail_points": 120,
     "target_trail_min_cells": 10, "target_trail_step": 0.4,
     "min_slots": 2, "route_fraction": 0.5
   },
   "retry": { "base_cost": 1.0, "_cost": "base_cost * fib(tries+1): 1,1,2,3,5,8...", "arm_seconds": 0.6 },
-  "text": { "worldwide": false, "_doc": "true = use alt lines for quotes whose translation is public domain only in the US" }
+  "text": { "worldwide": false, "_doc": "true = use alt lines for quotes whose translation is public domain only in the US" },
+  "weaver": {
+    "_doc": "The Weaver (docs/WEAVER.md): optional BYOK agent. Off by default. Player settings (ui/weaver_settings.gd) start from these defaults.",
+    "enabled": false, "mock": false, "model": "claude-opus-5-5",
+    "models": ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"],
+    "fallback_models": ["claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-fable-5-2"],
+    "api_url": "https://api.anthropic.com/v1/messages", "api_version": "2026-10-21",
+    "fallback_beta": "server-side-fallback-2026-07-01",
+    "effort_live": "low", "effort_author": "high",
+    "max_tokens_live": 4000, "max_tokens_author": 16000,
+    "timeout_live": 90.0, "timeout_author": 600.0,
+    "max_retries": 3, "backoff_base": 2.0, "backoff_max": 30.0,
+    "interventions_per_life": 3, "requests_per_life": 4, "variants_per_session": 2,
+    "sync_interval": 45.0, "first_request_after": 20.0, "min_request_gap": 15.0, "min_gap_seconds": 20.0,
+    "stale_seconds": 40.0,
+    "trust_cost": { "place_salient": 0.5, "replay_echo": 0.4, "text": 0.2, "emphasise": 0.2, "bleed": 0.0 },
+    "variant_chance": 0.5, "variant_min_visits": 1,
+    "unseen_min_cells": 4, "unseen_max_cells": 9, "near_cells": 2,
+    "max_pursuers": 12, "gate_radius": 1.0, "light_drift": 0.4,
+    "sent_log": 12, "digest_events": 16, "digest_ledger": 6, "digest_lives": 8
+  }
 }

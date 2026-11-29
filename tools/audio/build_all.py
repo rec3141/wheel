@@ -111,7 +111,7 @@ def seam_ratio(x, ref=None):
     if ref is not None:
         _, base = window_energy(ref)
         return float(seam / (base + 1e-12)), seam_db
-    base = max(np.median(e), np.percentile(e, 95) * 0.25) + 1e-12
+    base = max(np.median(e), np.percentile(e, 99) * 0.25) + 1e-12
     return float(seam / base), seam_db
 
 
@@ -123,11 +123,11 @@ def jump_ratio(x, ref=None):
     return float(abs(x[0] - x[-1]) / (base + 1e-12))
 
 
-# Output sample rate and Vorbis quality per class: music, beds and loops have
-# nothing above ~12 kHz worth the bits, so they ship at 32 kHz; transients
-# (sfx, stingers, UI, steps) keep 44.1 kHz.
-RATES = {"bed": 32000, "landmark": 32000, "stem": 32000, "whisper": 32000, "music1": 32000}
-QUALITY = {"bed": 3, "landmark": 3}
+# Output sample rate and Vorbis quality per class (all mono). Beds and
+# landmark loops have nothing above ~10 kHz worth the bits (24 kHz); music
+# ships at 32 kHz; transients (sfx, stingers, UI, steps) keep 44.1 kHz.
+RATES = {"bed": 24000, "landmark": 24000, "stem": 32000, "whisper": 32000, "music1": 32000}
+QUALITY = {"bed": 0, "landmark": 0, "stem": 2, "music1": 2, "whisper": 2}
 
 
 def resample(x, sr, loop):
@@ -197,6 +197,10 @@ def build_one(name, use_ogg=True):
     entry = {"name": name, "class": cat, "loop": loop, "target_lufs": target}
     sr = RATES.get(cat, SR) if ogg else SR
     x = resample(x, sr, loop)
+    if not loop:
+        # Vorbis may trim a few ms at the end of a stream; give one-shots a
+        # silent tail so nothing audible is lost.
+        x = np.concatenate([x, np.zeros(int(0.02 * sr))])
     if true_peak_db(x) > ceiling:
         x = x * 10 ** ((ceiling - true_peak_db(x) - 0.05) / 20)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -209,7 +213,8 @@ def build_one(name, use_ogg=True):
             (OUT / f"{name}.wav.import").unlink(missing_ok=True)
             entry["file"] = f"{name}.ogg"
             final = dec
-            entry["decoded_len_ok"] = bool(len(dec) == len(written))
+            want = len(written) if loop else len(written) - int(0.02 * sr)
+            entry["decoded_len_ok"] = bool(len(dec) == len(written) if loop else len(dec) >= want)
         else:
             shutil.copyfile(wav_tmp, OUT / f"{name}.wav")
             (OUT / f"{name}.ogg").unlink(missing_ok=True)

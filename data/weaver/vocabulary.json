@@ -1,0 +1,93 @@
+{
+  "_doc": "The Weaver's fixed vocabulary (docs/WEAVER_SCHEMA.md). Everything the model may name comes from these lists; weaver/schema.gd validates against them and builds the tool enums from them, so the tool definitions stay byte-identical between calls (prompt cache). Changing this file changes the cached prefix.",
+  "variant_realms": ["hell", "ghosts", "asuras"],
+  "layouts": {
+    "line": {
+      "slots": [["start", 0, 0], ["a", 1, 0], ["mid", 2, 0], ["exit", 3, 0]],
+      "links": [["start", "a"], ["a", "mid"], ["mid", "exit"]]
+    },
+    "loop": {
+      "slots": [["start", 0, 0], ["a", 1, 0], ["b", 2, 0], ["mid", 0, 1], ["c", 1, 1], ["exit", 2, 1]],
+      "links": [["start", "a"], ["a", "b"], ["b", "exit"], ["a", "c"], ["c", "exit"], ["c", "mid"]]
+    },
+    "tee": {
+      "slots": [["start", 1, 0], ["a", 1, 1], ["mid", 0, 1], ["b", 2, 1], ["exit", 2, 2]],
+      "links": [["start", "a"], ["a", "mid"], ["a", "b"], ["b", "exit"]]
+    },
+    "bend": {
+      "slots": [["start", 0, 0], ["a", 0, 1], ["mid", 1, 1], ["b", 2, 1], ["exit", 2, 2]],
+      "links": [["start", "a"], ["a", "mid"], ["mid", "b"], ["b", "exit"]]
+    }
+  },
+  "chunks": {
+    "start": ["lm_start", "hell_start", "as_entry", "gh_start"],
+    "exit": ["lm_gate", "hell_gate", "as_exit", "gh_side"],
+    "middle": ["none", "lm_dead_end", "lm_arena", "hell_dead_end", "as_arena"]
+  },
+  "filler_tags": ["any", "hell", "ghosts", "animals"],
+  "palettes": ["none", "hell", "ghosts", "animals", "asuras", "gods", "humans", "bardo", "thangka"],
+  "textures": ["hell", "hell_cold", "ghosts", "animals", "asuras", "gods", "humans", "grey", "bardo"],
+  "resolutions": { "low": [160, 90], "mid": [320, 180], "high": [480, 270] },
+  "markers": ["m", "b", "l", "o", "x"],
+  "kits": {
+    "pursuer": {
+      "archetypes": ["warden", "fury", "life_cutter", "projection", "demon", "hunter", "mara_army", "soldier", "predator"],
+      "sprites": ["demon", "demon_face", "warden_bird", "warden_ox", "warden_tiger", "mara_boar", "mara_tiger", "asura_soldier", "animal_predator"]
+    },
+    "bystander": {
+      "archetypes": ["messenger", "sufferer", "creature", "inhabitant", "protected", "traveller", "hungry_ghost"],
+      "sprites": ["bystander", "bystander_1", "messenger_infant", "messenger_elder", "messenger_sick", "messenger_punished", "messenger_corpse", "animal_trapped", "animal_creature", "asura_protected", "hungry_ghost", "human_child", "human_neighbour", "human_parent", "human_worker"]
+    },
+    "lure": {
+      "archetypes": ["figure", "archway", "glint", "pickup", "phone", "light"],
+      "sprites": ["lure", "ghost_figure", "ghost_archway", "ghost_glint", "ghost_pickup", "phone", "light_warm", "flame"]
+    },
+    "light": {
+      "archetypes": ["light"],
+      "sprites": ["light_white", "light_warm", "light_blue", "light_green", "light_red", "light_yellow", "lamp"]
+    }
+  },
+  "forbidden": ["buddha", "sage", "muni", "bodhisattva", "avalokiteshvara", "avalokitesvara", "tara", "manjushri", "mahakala", "palden", "lhamo", "yamantaka", "vajrabhairava", "yama", "dharmaraja", "protector", "heruka", "deity", "guru", "lama", "monk", "nun", "renunciant", "hungry_ghost", "preta", "ghost", "earth_witness", "bodhi"],
+  "banned_words": ["punish", "sentenc", "deserv", "damn", "sinner", "evil", "mantra", "om mani", "padme", "http", "www."],
+  "traps": {
+    "multiply_on_kill": { "amount": [1, 3], "doc": "every kill spawns `amount` more pursuers in cells the player cannot see" },
+    "snake": { "amount": [3, 12], "doc": "retreating spawns a hunter behind the player; `amount` = cooldown seconds" },
+    "lure_drain": { "amount": [0.02, 0.2], "doc": "each Pursue on a lure takes `amount` of maximum health" },
+    "shifting": { "amount": [0, 0], "doc": "unseen filler rooms re-roll (the Pig); amount 0" }
+  },
+  "exits": {
+    "hold_pursuer": { "seconds": [0.5, 3.0], "needs": "pursuer", "doc": "Hold on a pursuer for `seconds` dissolves it and opens the gate" },
+    "tend": { "seconds": [0, 0], "needs": "bystander_in_need", "doc": "Tend a bystander in need; the gate opens" },
+    "hold_lure": { "seconds": [2.0, 8.0], "needs": "lure", "doc": "Hold on a lure for `seconds` without Pursue; the gate opens" },
+    "reach": { "seconds": [0, 0], "needs": "", "doc": "the gate stands open; walk through" }
+  },
+  "karma_events": ["killed", "helped", "dissolved", "tend", "gate_opened"],
+  "intervention_kinds": ["place_salient", "replay_echo", "text", "emphasise", "bleed"],
+  "positions": ["ahead_unseen", "landmark", "behind_unseen", "near_player"],
+  "echo_sources": ["none", "clip", "signature"],
+  "signatures": ["none", "panic_spray", "corner_peek", "fire_cadence"],
+  "text_where": ["none", "wall", "whisper"],
+  "targets": ["none", "nearest_lure", "nearest_pursuer", "nearest_bystander"],
+  "quotes": [
+    { "id": 1, "text": "Look upon the world as a bubble, look upon it as a mirage.", "source": "Dhammapada 170, tr. Max Mueller (1881)" },
+    { "id": 2, "text": "The thirst of a thoughtless man grows like a creeper.", "source": "Dhammapada 334, tr. Max Mueller (1881)" },
+    { "id": 3, "text": "Hatred does not cease by hatred at any time.", "source": "Dhammapada 5, tr. Max Mueller (1881)" },
+    { "id": 4, "text": "There is no fire like passion.", "source": "Dhammapada 202, tr. Max Mueller (1881)" },
+    { "id": 5, "text": "When he is well on his way to escape, the door shuts.", "source": "MN 130, tr. Chalmers (1927)" },
+    { "id": 6, "text": "Hunger is the worst of diseases.", "source": "Dhammapada 203, tr. Max Mueller (1881)" },
+    { "id": 7, "text": "Let us live happily then, not hating those who hate us!", "source": "Dhammapada 197, tr. Max Mueller (1881)" },
+    { "id": 8, "text": "You yourself must make an effort.", "source": "Dhammapada 276, tr. Max Mueller (1881)" },
+    { "id": 9, "text": "Earnestness is the path of immortality.", "source": "Dhammapada 21, tr. Max Mueller (1881)" },
+    { "id": 10, "text": "In mindfulness he takes in breath.", "source": "MN 118, tr. Chalmers (1927)" }
+  ],
+  "limits": {
+    "id": 40, "name": 32, "entry_text": 80, "text": 60, "reason": 160,
+    "spawns": 8, "spawn_total": 14, "karma_rows": 8, "sprites": 3,
+    "sprite_w": 24, "sprite_h": 32, "sprite_colors": 8
+  },
+  "ranges": {
+    "fog_start": [1.0, 20.0], "fog_end": [6.0, 60.0], "dither": [0.0, 1.0], "light": [0.4, 1.4],
+    "speed_scale": [0.6, 1.4], "count": [1, 4], "speed": [1.0, 4.0], "damage": [0.0, 20.0],
+    "hold_seconds": [0.5, 3.0], "weight": [-0.8, 0.8], "lifetime": [5.0, 60.0]
+  }
+}
