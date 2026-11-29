@@ -65,6 +65,11 @@ All images below exist under `assets/`, built by `tools/art/` (see its README); 
   bardo `bardo_white_light`, `bardo_smoky_light`, `mandala`, `light_<blue|white|yellow|red|green>`, `dull_<realm>`, `light_warm`;
   finale `morning_star`, `earth_witness`, `lotus_petals`, `mara_weapon`, `mara_boar`, `mara_tiger`, `flower`; practice `breath_ring`;
   messengers for any realm: `sage_<hell|ghosts|animals|asuras|gods|humans>` (the six munis, never enemies)
+- resolution ladder, done (tools/art README): Hell's sets and sprites are cut to 32 px; `humans` surfaces are 256 px with ~128 px figures;
+  `gods` and `finale` surfaces are 512 px with 256-384 px sprites; `face_serene` is painted at 56 px. High-resolution copies of the
+  sprites the finale borrows: `demon_hd`, `ghost_figure_hd`, `ghost_archway_hd`, `ghost_pickup_hd`, `animal_predator_hd`, `asura_soldier_hd`,
+  `asura_rival_hd`, `phone_hd` (the plain names stay pixel-sized for their own realms; data/realms/finale.json should name the `_hd` ones,
+  keeping the plain name as `fallback`)
 - hud, done: faces `calm`, `hurt`, `dead`, `hungry`, `rival`, `serene` (+ spare `angry`, `afraid`, `craving`, `bliss`, `sad`, `left`, `right`, `focus`), 28x28 for exact 2x;
   weapons `gun_raised`, `gun_lowered`, `gun_fire`, `asura_gun`, `asura_gun_fire` (64x64)
 

@@ -6,8 +6,9 @@ these scripts. Nothing is hand-painted, so change the code and rebuild:
     python3 tools/art/build_all.py                 # everything (a few seconds)
     python3 tools/art/build_all.py textures hud    # some stages only
 
-Stages: `palettes textures sprites realm_sprites faces hud contact`. Needs Python 3.10+, Pillow and
-numpy. The output is deterministic: every random choice uses a fixed seed, so two runs give
+Stages, in order: `palettes textures sprites realm_sprites faces textures_hd sprites_hd crude hud contact`.
+Needs Python 3.10+, Pillow, numpy and scipy (distance fields for wet shading). A full build takes
+about 90 s. The output is deterministic: every random choice uses a fixed seed, so two runs give
 byte-identical PNGs. After a rebuild run `$GODOT --headless --path . --import`.
 
 The art direction is `docs/research/visual.md`: flat mineral colours, gold line work, indigo
@@ -24,7 +25,26 @@ pupils. Asset names come from `docs/ASSETS.md` and the realm code.
 | `realm_sprites.py` | the sprites each realm script names (hell messengers, hungry-ghost lures with steps, animals, asura fighters, apsaras and the wilting garland, the humans and the four sights, mandala, bodhi tree, finale figures) |
 | `faces.py` | `assets/hud/face_<mood>.png`, 28x28 (the HUD draws them at exactly 2x) |
 | `hud.py` | first-person weapons `assets/hud/{gun_raised,gun_lowered,gun_fire,asura_gun,asura_gun_fire}.png`, 64x64 |
+| `hd.py` | the high-resolution painting toolkit: a supersampled premultiplied canvas reduced with Lanczos (anti-aliased edges), distance-field wet shading, ink and gold strokes, ribbons, ruyi clouds, flame tongues, and a colour bleed into transparent pixels so mipmaps never fringe |
+| `textures_hd.py` | the upper ladder's surfaces: `humans` at 256 px (clean modern illustration), `gods` and `finale` at 512 px (thangka: gold roof tiles, brocade, lotus medallions, pearl garlands, cloud scrolls, heart-leaf canopy) |
+| `sprites_hd.py` | the upper ladder's sprites: humans at about 128 px; gods and finale at 256-384 px (apsaras, garland and its wilt steps, the descent, bodhi tree, earth witness, morning star, petals, Mara's weapons); `<name>_hd` copies of what the finale borrows (`demon_hd`, `ghost_figure_hd`, `ghost_archway_hd`, `ghost_pickup_hd`, `animal_predator_hd`, `asura_soldier_hd`, `asura_rival_hd`, `phone_hd`); a painted `face_serene` |
+| `crude.py` | the bottom rung: Hell's sets cut to 32x32 and its sprites to about 32 px, snapped to the `hell` palette |
 | `contact.py` | `docs/screens/art_contact_sheet.png`: everything at 4x |
+
+## The resolution ladder
+
+The art climbs with the realms, the same way the render resolution does:
+
+| Realm | Internal resolution | Surfaces | Sprites | Look |
+|---|---|---|---|---|
+| Hell | 160x90 | 32 px | about 32 px | crude, palette-snapped |
+| Ghosts, animals | 240x135, 320x180 | 64 px | 48 px | pixel thangka |
+| Bardo | 480x270 | 64 px | 48 px | dark and soft |
+| Asuras | 640x360 | 64 px | 48 px | crisp pixel art |
+| Humans | native, smooth filter | 256 px | about 128 px | clean modern illustration |
+| Gods, finale | native x2, smooth filter | 512 px | 256-384 px | museum thangka |
+
+See `docs/screens/ladder_strip.png` and `ladder_detail.png`. The whole set is about 3 MB.
 
 ## Conventions the code relies on
 

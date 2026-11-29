@@ -17,6 +17,14 @@ def _font():
         return ImageFont.load_default()
 
 
+def fit(im, box=256):
+    """Small pixel art at 4x (nearest); large ladder art reduced to fit a 256 px box."""
+    if max(im.size) * S <= box * 1.01 or max(im.size) <= 64:
+        return im.resize((im.width * S, im.height * S), Image.NEAREST)
+    k = box / max(im.size)
+    return im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+
+
 def build():
     font = _font()
     blocks = []  # (title, [(label, image)])
@@ -28,12 +36,12 @@ def build():
         for f in sorted(d.glob("*.png"), key=lambda p: ["wall", "floor", "ceil", "door"].index(p.stem)
                         if p.stem in ("wall", "floor", "ceil", "door") else 9):
             im = Image.open(f).convert("RGB")
-            items.append((f"{d.name}/{f.stem}", im.resize((im.width * S, im.height * S), Image.NEAREST)))
+            items.append((f"{d.name}/{f.stem} {im.width}px", fit(im)))
         blocks.append((f"textures: {d.name}", items))
     spr = []
     for f in sorted((ASSETS / "sprites").glob("*.png")):
         im = Image.open(f).convert("RGBA")
-        spr.append((f.stem, im.resize((im.width * S, im.height * S), Image.NEAREST)))
+        spr.append((f.stem, fit(im)))
     blocks.append(("sprites", spr))
     faces = []
     for f in sorted((ASSETS / "hud").glob("*.png")):

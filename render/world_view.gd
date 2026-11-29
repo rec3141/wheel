@@ -111,6 +111,13 @@ static func smooth_variant(base: Shader) -> Shader:
 		_smooth_shaders[base.resource_path] = s
 	return _smooth_shaders[base.resource_path]
 
+## In smooth (high) realms prefer a painted `<name>_hd` sprite when one exists,
+## so borrowed sprites (the finale's army) climb the ladder too.
+func _sprite_tex(name: String, level: int) -> Texture2D:
+	if smooth() and level == 0 and Assets.tex("res://assets/sprites/%s_hd.png" % name) != null:
+		return Assets.tex("res://assets/sprites/%s_hd.png" % name)
+	return Assets.sprite(name, level)
+
 func _tex(t: Texture2D) -> Texture2D:
 	return Assets.mipmapped(t) if smooth() else t
 
@@ -277,7 +284,7 @@ func sync(delta: float) -> void:
 			mi = _sprite_node(e)
 			_sprites[e.id] = mi
 		mi.visible = not e.hidden
-		var tex := _tex(Assets.sprite(String(e.sprite), e.sprite_level))
+		var tex := _tex(_sprite_tex(String(e.sprite), e.sprite_level))
 		var m: ShaderMaterial = mi.material_override
 		m.set_shader_parameter("albedo", tex)
 		m.set_shader_parameter("tint", e.tint)
