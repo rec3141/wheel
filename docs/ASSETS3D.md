@@ -162,6 +162,8 @@ Tuning: `data/tuning.json` section `assets3d` (budgets, glass and water defaults
 
 ## AI-generated 3D (provider-agnostic)
 
+Work order for a GPU agent running TRELLIS.2: [`docs/assets3d/TRELLIS_REQUESTS.md`](assets3d/TRELLIS_REQUESTS.md).
+
 Any text-to-3D or image-to-3D service (or a local model) works if it can export **GLB**.
 
 1. Generate. Keep the prompt and any reference image you used (references must be ours or CC0).
