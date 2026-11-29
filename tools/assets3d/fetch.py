@@ -27,6 +27,7 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glb  # noqa: E402
+import hdr  # noqa: E402
 import lockfile  # noqa: E402
 import net  # noqa: E402
 import sources  # noqa: E402
@@ -312,6 +313,9 @@ def hash_entry_files(aid, e):
                 if md5 and net.md5_file(tmp) != md5:
                     raise sources.Refused("%s: %s md5 does not match the source listing" % (aid, it["path"]))
                 it["sha256"], it["size"] = sha, size
+                if it.get("role") == "sky" and r == max(e["files"], key=sources.res_key):
+                    sun = hdr.sun(tmp)   # direction of the sun in the HDRI, for a matching light
+                    e.setdefault("params", {})["sun"] = sun
                 os.remove(tmp)
 
 

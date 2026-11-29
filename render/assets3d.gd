@@ -135,8 +135,9 @@ static func texture(path: String) -> Texture2D:
 		return _tex_cache[path]
 	var t: Texture2D = null
 	if ResourceLoader.exists(path):
-		t = load(path) as Texture2D
-	elif FileAccess.file_exists(path):
+		t = ResourceLoader.load(path, "Texture2D", ResourceLoader.CACHE_MODE_REUSE) as Texture2D
+	if t == null and FileAccess.file_exists(path):
+		push_warning("[assets3d] %s is not imported yet; run godot --headless --path . --import" % path)
 		var img := Image.load_from_file(path)
 		if img != null and not img.is_empty():
 			if not img.is_compressed():
@@ -369,7 +370,8 @@ static func _sky_params(id: String, opts: Dictionary) -> Dictionary:
 	return p
 
 ## Environment lit by an HDRI: sky background, ambient and reflections from the sky, filmic
-## tonemap. opts: energy, exposure, ambient_energy, tonemap ("filmic"|"aces"|"agx"|"linear").
+## tonemap. opts (over the lock's params, e.g. a per-HDRI exposure): energy, exposure,
+## ambient_energy, tonemap ("filmic"|"aces"|"linear"), sky_yaw_deg (turns the sky about +Y).
 static func environment(id: String, opts := {}) -> Environment:
 	opts = _sky_params(id, opts)
 	var env := Environment.new()
@@ -382,9 +384,35 @@ static func environment(id: String, opts := {}) -> Environment:
 		"aces": Environment.TONE_MAPPER_ACES}
 	env.tonemap_mode = tm.get(str(opts.get("tonemap", "filmic")), Environment.TONE_MAPPER_FILMIC)
 	env.tonemap_exposure = float(opts.get("exposure", Tuning.f("assets3d.exposure", 1.0)))
+	env.sky_rotation = Vector3(0.0, deg_to_rad(float(opts.get("sky_yaw_deg", 0.0))), 0.0)
 	if env.sky.has_meta("assets3d_fallback"):
 		env.set_meta("assets3d_fallback", true)
 	return env
+
+## Direction towards the sun of an HDRI (found by fetch.py, lock params.sun), turned by the
+## same sky_yaw_deg given to environment(). Vector3.ZERO when the sky has no distinct sun.
+static func sun_direction(id: String, sky_yaw_deg := 0.0) -> Vector3:
+	var p := _sky_params(id, {})
+	var sun = p.get("sun")
+	if not (sun is Dictionary) or not (sun.get("dir") is Array):
+		return Vector3.ZERO
+	var d: Array = sun["dir"]
+	# Environment.sky_rotation turns the visible sky by +yaw about +Y (the shader samples with its inverse)
+	return Basis(Vector3.UP, deg_to_rad(sky_yaw_deg)) * Vector3(float(d[0]), float(d[1]), float(d[2])).normalized()
+
+## A DirectionalLight3D aligned with the HDRI's sun (for shadows; the sky still lights the
+## scene). Null when the sky has no distinct sun. opts: sky_yaw_deg, energy, shadows (bool).
+static func sun_light(id: String, opts := {}) -> DirectionalLight3D:
+	var d := sun_direction(id, float(opts.get("sky_yaw_deg", 0.0)))
+	if d == Vector3.ZERO:
+		return null
+	var l := DirectionalLight3D.new()
+	l.name = "Sun"
+	var up := Vector3.UP if absf(d.y) < 0.99 else Vector3.FORWARD
+	l.basis = Basis.looking_at(-d, up)
+	l.light_energy = float(opts.get("energy", Tuning.f("assets3d.sun_energy", 1.0)))
+	l.shadow_enabled = bool(opts.get("shadows", true))
+	return l
 
 # ------------------------------------------------------------------ models
 
@@ -404,7 +432,7 @@ static func _find_model(dir: String, part: String) -> String:
 
 static func _load_scene(path: String) -> Node3D:
 	if ResourceLoader.exists(path):
-		var ps := load(path) as PackedScene
+		var ps := ResourceLoader.load(path, "PackedScene") as PackedScene
 		if ps != null:
 			return ps.instantiate() as Node3D
 	if FileAccess.file_exists(path):   # fetched but not imported: load glTF at runtime

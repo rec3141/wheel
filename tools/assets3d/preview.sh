@@ -8,7 +8,7 @@ out="$(realpath -m "${1:-assets3d_preview.png}")"; width="${2:-960}"
 tmp="$(mktemp -d)"
 hdris=$(python3 -c "import json;a=json.load(open('assets3d.lock.json'))['assets'];print(' '.join(sorted(k for k,v in a.items() if v['kind']=='hdri')))")
 for h in $hdris; do
-  xvfb-run -a -s "-screen 0 1200x500x24" "$GODOT" --path . --rendering-driver "${WHEEL_DRIVER:-vulkan}" \
+  xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --path . --rendering-driver "${WHEEL_DRIVER:-vulkan}" \
     --resolution 1200x500 --fixed-fps 60 res://tools/assets3d/preview.tscn -- --hdri "$h" --out "$tmp/$h.png" \
     2>&1 | grep -E "ERROR|saved" | grep -v ALSA | head -20 || true
 done

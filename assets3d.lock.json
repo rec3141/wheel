@@ -1071,7 +1071,21 @@
    "realms": [
     "gods",
     "humans"
-   ]
+   ],
+   "params": {
+    "exposure": 1.0,
+    "sun": {
+     "dir": [
+      -0.3831,
+      0.7612,
+      0.5233
+     ],
+     "elevation_deg": 49.57,
+     "azimuth_deg": -143.79,
+     "peak": 119398.7,
+     "median": 0.0935
+    }
+   }
   },
   "sky_golden": {
    "source": "polyhaven",
@@ -1119,7 +1133,21 @@
    "realms": [
     "gods",
     "humans"
-   ]
+   ],
+   "params": {
+    "exposure": 0.8,
+    "sun": {
+     "dir": [
+      -0.5875,
+      0.1041,
+      0.8025
+     ],
+     "elevation_deg": 5.98,
+     "azimuth_deg": -143.79,
+     "peak": 44740.3,
+     "median": 0.3916
+    }
+   }
   },
   "sky_overcast": {
    "source": "polyhaven",
@@ -1166,7 +1194,10 @@
    "realms": [
     "gods",
     "humans"
-   ]
+   ],
+   "params": {
+    "exposure": 0.55
+   }
   },
   "water_ripples": {
    "source": "procedural",

@@ -44,6 +44,17 @@ jobs:
           mkdir -p $T
           unzip -j -o t.tpz templates/web_nothreads_release.zip templates/version.txt -d $T
           rm t.tpz
+      # 3D assets (docs/ASSETS3D.md): binaries are never committed. Fetch the web tier
+      # (1k textures, lossy in the pck) from assets3d.lock.json, cached on the lock's hash;
+      # every file is sha256-verified, and a restored cache only downloads what changed.
+      - name: Cache 3D assets
+        uses: actions/cache@v4
+        with:
+          path: assets3d
+          key: assets3d-web-${{ hashFiles('assets3d.lock.json') }}
+          restore-keys: assets3d-web-
+      - name: Fetch 3D assets (web tier)
+        run: python3 tools/assets3d/fetch.py --tier web
       - name: Export
         run: |
           G=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64
