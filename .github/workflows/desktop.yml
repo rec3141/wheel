@@ -1,0 +1,54 @@
+name: Desktop builds
+
+# Linux, Windows and macOS builds of the full game (Forward+), uploaded as
+# workflow artifacts on every push. macOS builds are unsigned: right-click > Open.
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.3
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Godot and desktop templates
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-desktop
+      - name: Install Godot and desktop templates
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          base=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
+          curl -sSL -o g.zip $base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip && unzip -q g.zip && rm g.zip
+          curl -sSL -o t.tpz $base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          T=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p $T
+          unzip -j -o t.tpz templates/linux_release.x86_64 templates/windows_release_x86_64.exe templates/macos.zip templates/version.txt -d $T
+          rm t.tpz
+      - name: Fetch 3D assets (if the lock exists)
+        run: |
+          if [ -f assets3d.lock.json ] && [ -f tools/assets3d/fetch.py ]; then python3 tools/assets3d/fetch.py; fi
+      - name: Export
+        run: |
+          G=~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64
+          $G --headless --path . --import || true
+          mkdir -p build/linux build/windows build/macos
+          $G --headless --path . --export-release Linux build/linux/wheel.x86_64
+          $G --headless --path . --export-release Windows build/windows/wheel.exe
+          $G --headless --path . --export-release macOS build/macos/wheel.zip
+          ls -la build/*
+      - uses: actions/upload-artifact@v4
+        with: { name: wheel-linux, path: build/linux }
+      - uses: actions/upload-artifact@v4
+        with: { name: wheel-windows, path: build/windows }
+      - uses: actions/upload-artifact@v4
+        with: { name: wheel-macos, path: build/macos }

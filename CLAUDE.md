@@ -1,6 +1,7 @@
 # Wheel — working notes for agents
 
-Godot 4.3, GDScript, GL Compatibility renderer. Design: `docs/technical_design_sketch.md`.
+Godot 4.3, GDScript. Renderer: Forward+ on desktop (Vulkan), GL Compatibility on web.
+Design: `docs/technical_design_sketch.md`. Fidelity ladder and the 3D plan: `docs/FIDELITY.md`.
 Architecture: `docs/ARCHITECTURE.md`. Events: `docs/EVENTS.md`. Asset names: `docs/ASSETS.md`.
 Research briefs (art, texts, audio): `docs/research/`.
 
@@ -9,6 +10,7 @@ Research briefs (art, texts, audio): `docs/research/`.
 - After adding or renaming a `class_name`, refresh the class cache: `$GODOT --headless --path . --import`.
 - Tests: `$GODOT --headless --path . res://tests/runner.tscn` (exit code = failures).
   One suite or test: `WHEEL_TEST=test_hell.gd $GODOT --headless --path . res://tests/runner.tscn`.
+- Screenshots use Vulkan via lavapipe (software; slow but faithful). `WHEEL_DRIVER=opengl3` for the old path.
 - Screenshot without a display: `GODOT=$GODOT tools/shot.sh <realm> <out.png> [yaw_deg] [frames] [seed]`.
   Extra args go after `--` to the game: `--realm`, `--seed`, `--yaw`, `--spawn demon,lure` (sprites in a row in front of you).
   Look at the screenshots: the Read tool shows images.

@@ -17,7 +17,7 @@ filter='ERROR|error'
 yawarg=(--yaw "$yaw"); [ "$yaw" = "-" ] && yawarg=()
 # Under load xvfb sometimes hands back a blank (all clear-grey) frame: retry.
 for attempt in 1 2 3 4; do
-  xvfb-run -a -s "-screen 0 ${res}x24" "$GODOT" --path . --rendering-driver opengl3 --resolution "$res" --fixed-fps 60 -- \
+  xvfb-run -a -s "-screen 0 ${res}x24" "$GODOT" --path . --rendering-driver ${WHEEL_DRIVER:-vulkan} --resolution "$res" --fixed-fps 60 -- \
     --realm "$realm" --shot "$out" --frames "$frames" "${yawarg[@]}" --seed "$seed" "$@" 2>&1 | grep -E "$filter" | grep -v ALSA | head -40 || true
   python3 - "$out" <<'PY' && break
 import sys
