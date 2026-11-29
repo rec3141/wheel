@@ -1,0 +1,1198 @@
+{
+ "version": 1,
+ "assets": {
+  "asphalt": {
+   "source": "polyhaven",
+   "source_id": "asphalt_02",
+   "kind": "material",
+   "title": "Asphalt 02",
+   "page": "https://polyhaven.com/a/asphalt_02",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://polyhaven.com/license says CC0 (checked 2026-11-29)",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "attribution": "Asphalt 02 by Rob Tuytel, Poly Haven (CC0)",
+   "files": {
+    "1k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+       "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+       "size": 731707
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+       "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+       "size": 1240122
+      },
+      {
+       "path": "arm.jpg",
+       "role": "orm",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_arm_1k.jpg",
+       "sha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf",
+       "size": 296770
+      }
+     ]
+    },
+    "2k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_diff_2k.jpg",
+       "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c",
+       "size": 3075676
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+       "sha256": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21",
+       "size": 4943950
+      },
+      {
+       "path": "arm.jpg",
+       "role": "orm",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_arm_2k.jpg",
+       "sha256": "ed70e88640e4ed51cf1c3e57cb20db26983599b20b867c2526439e3a2c849fea",
+       "size": 1299186
+      }
+     ]
+    }
+   },
+   "params": {
+    "tile_m": 3.0
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "humans"
+   ],
+   "fallback": {
+    "albedo": "#3a3a3a",
+    "roughness": 0.9,
+    "metallic": 0.0
+   }
+  },
+  "concrete": {
+   "source": "polyhaven",
+   "source_id": "concrete_floor_02",
+   "kind": "material",
+   "title": "Concrete Floor 02",
+   "page": "https://polyhaven.com/a/concrete_floor_02",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://polyhaven.com/license says CC0 (checked 2026-11-29)",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "attribution": "Concrete Floor 02 by Rob Tuytel, Poly Haven (CC0)",
+   "files": {
+    "1k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg",
+       "sha256": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+       "size": 776097
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg",
+       "sha256": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+       "size": 192757
+      },
+      {
+       "path": "arm.jpg",
+       "role": "orm",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_arm_1k.jpg",
+       "sha256": "01d80e4cb4eb4605902d1c1362da1c309fdba5907039acddd9226d893bbd8946",
+       "size": 146483
+      }
+     ]
+    },
+    "2k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_diff_2k.jpg",
+       "sha256": "b08a20dcb306d08ee7f4a05ec216b19b7fd37e95745998ec5f81ecedaac1f0e9",
+       "size": 3310792
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_nor_gl_2k.jpg",
+       "sha256": "ce12d18f283f884f4be6f6c110f81582376049caada1e226958659d3d5fbaae1",
+       "size": 935810
+      },
+      {
+       "path": "arm.jpg",
+       "role": "orm",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_arm_2k.jpg",
+       "sha256": "bea1da529cfaf1dba9d127b8ae89793530d261f199409cdebb23abf750306c74",
+       "size": 702807
+      }
+     ]
+    }
+   },
+   "params": {
+    "tile_m": 2.0
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "humans"
+   ],
+   "fallback": {
+    "albedo": "#8c8a85",
+    "roughness": 0.8,
+    "metallic": 0.0
+   }
+  },
+  "foliage_ground": {
+   "source": "ambientcg",
+   "source_id": "Grass004",
+   "kind": "material",
+   "title": "Grass 004",
+   "page": "https://ambientcg.com/a/Grass004",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://docs.ambientcg.com/license/ says CC0 (checked 2026-11-29)",
+   "authors": [
+    "ambientCG (Lennart Demes)"
+   ],
+   "attribution": "Grass 004 from ambientCG.com (CC0)",
+   "files": {
+    "1k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Grass004_1K-JPG.zip",
+      "name": "Grass004_1K-JPG.zip",
+      "size": 11003149,
+      "sha256": "4b63495f459db8481f4d5144e4e9069345c81cf898cc71f2216f5dd3bb344469"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Grass004_1K-JPG_Color.jpg",
+       "sha256": "9e1c60da44b34a9738b1256ba827541f097dc583521b1d281e61b5f4b4217bc5",
+       "size": 1985561
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Grass004_1K-JPG_NormalGL.jpg",
+       "sha256": "8014a81d896a5c589b60612a769bc39eb1213e48d96f6146f485ea36e9e9610f",
+       "size": 2339612
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Grass004_1K-JPG_Roughness.jpg",
+       "sha256": "706580983860f942e141acdd68c4128dd683be50fcc5d85b7c67a9a3a8c7bac0",
+       "size": 851664
+      },
+      {
+       "path": "ao.jpg",
+       "role": "ao",
+       "member": "Grass004_1K-JPG_AmbientOcclusion.jpg",
+       "sha256": "04dde15209751196f5d0fc84507e6e2fbd7876a766ba3ab158e061dd9b756b95",
+       "size": 904824
+      }
+     ]
+    },
+    "2k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Grass004_2K-JPG.zip",
+      "name": "Grass004_2K-JPG.zip",
+      "size": 39900302,
+      "sha256": "d7d3f08e8bb1e59aed0c3dbb85ea0b46d5308481f89b6a3fd62c0ec9e862245b"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Grass004_2K-JPG_Color.jpg",
+       "sha256": "735b141c8f1972e70a45879424f1238fea9f887324173097785f4ac36e67e9a3",
+       "size": 7644307
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Grass004_2K-JPG_NormalGL.jpg",
+       "sha256": "15ccad231764049d6581a52076d02bb6b627df77895cb0508e4017d8a4877fef",
+       "size": 10015079
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Grass004_2K-JPG_Roughness.jpg",
+       "sha256": "c449fdf1e779eb7be5a19c1d58ee28cc155ed0523a141b151f3cbc843c4ae2e3",
+       "size": 3413801
+      },
+      {
+       "path": "ao.jpg",
+       "role": "ao",
+       "member": "Grass004_2K-JPG_AmbientOcclusion.jpg",
+       "sha256": "0f9180993db4c7b9479ad2a4b65763d90e8668fb7e800baff68cac1883a9dff5",
+       "size": 3659925
+      }
+     ]
+    }
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "humans",
+    "gods"
+   ],
+   "fallback": {
+    "albedo": "#4a6b2a",
+    "roughness": 0.9,
+    "metallic": 0.0
+   }
+  },
+  "glass_smudged": {
+   "source": "ambientcg",
+   "source_id": "Smear001",
+   "kind": "material",
+   "title": "Smear 001",
+   "page": "https://ambientcg.com/a/Smear001",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://docs.ambientcg.com/license/ says CC0 (checked 2026-11-29)",
+   "authors": [
+    "ambientCG (Lennart Demes)"
+   ],
+   "attribution": "Smear 001 from ambientCG.com (CC0)",
+   "files": {
+    "1k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Smear001_1K-JPG.zip",
+      "name": "Smear001_1K-JPG.zip",
+      "size": 3310922,
+      "sha256": "ed505926162830f5974abe32898c20b56acc4eae4fc115e6a53cc162feafe61e"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Smear001_1K-JPG_Color.jpg",
+       "sha256": "e01d2ebc47bcd02184241f8507f3aaa9815aa5d686ca0e63b7dd8c828c787384",
+       "size": 211968
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Smear001_1K-JPG_NormalGL.jpg",
+       "sha256": "5ebae0ce14632ea1d5bae40c3c18ea21a3e26e9e37714a72621b9099e1c568e0",
+       "size": 753133
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Smear001_1K-JPG_Roughness.jpg",
+       "sha256": "98917cb19b47d064779d56e56986f8ad0b99d988a27d17d6d6cb415d9d939c62",
+       "size": 300971
+      }
+     ]
+    },
+    "2k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Smear001_2K-JPG.zip",
+      "name": "Smear001_2K-JPG.zip",
+      "size": 9374729,
+      "sha256": "363660e2144a6355adbbbcd115623ad691ae2cc365fbe71b3319d3d3d9993538"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Smear001_2K-JPG_Color.jpg",
+       "sha256": "6dc0d93dcb3f2b07cdd35c6c4b471b7727f2849ebffc9fd24ed578bd607a2ca1",
+       "size": 732117
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Smear001_2K-JPG_NormalGL.jpg",
+       "sha256": "713ea1d08718d3054b1a7b476b11ad82cb3a9da16f9bb89131d78b7a450742e3",
+       "size": 3147541
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Smear001_2K-JPG_Roughness.jpg",
+       "sha256": "0c20895698815cf580f4c2517d2bd15f8be99400fa8d083ec5324bf8e2ed7cc6",
+       "size": 1062724
+      }
+     ]
+    }
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "humans",
+    "gods"
+   ],
+   "params": {
+    "glass": true
+   },
+   "fallback": {
+    "albedo": "#dfe9ee",
+    "roughness": 0.05,
+    "metallic": 0.0
+   }
+  },
+  "gold_leaf": {
+   "source": "ambientcg",
+   "source_id": "Foil002",
+   "kind": "material",
+   "title": "Foil 002",
+   "page": "https://ambientcg.com/a/Foil002",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://docs.ambientcg.com/license/ says CC0 (checked 2026-11-29)",
+   "authors": [
+    "ambientCG (Lennart Demes)"
+   ],
+   "attribution": "Foil 002 from ambientCG.com (CC0)",
+   "files": {
+    "1k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Foil002_1K-JPG.zip",
+      "name": "Foil002_1K-JPG.zip",
+      "size": 7319381,
+      "sha256": "83703716bef962f671657a524fec12f80a2769d484015956bf74a49d7e30041d"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Foil002_1K-JPG_Color.jpg",
+       "sha256": "d6ba0d226769de2c3064e4b47f5f69eb99f22433b9a1072f3365d52436ed023b",
+       "size": 521639
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Foil002_1K-JPG_NormalGL.jpg",
+       "sha256": "1b55bbc52a2035baac7e30abbb26d541d6015d0b0071027931d9e0cd4eb37e09",
+       "size": 1978656
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Foil002_1K-JPG_Roughness.jpg",
+       "sha256": "f3812aa95fa9833dd13ddc99f3d24c5c8728c011e9c9d5993e590377bbfc8c61",
+       "size": 383427
+      },
+      {
+       "path": "metallic.jpg",
+       "role": "metallic",
+       "member": "Foil002_1K-JPG_Metalness.jpg",
+       "sha256": "bf330263a3129b164e9890e47144565a44be1e000910a8930260a91537175175",
+       "size": 5229
+      },
+      {
+       "path": "ao.jpg",
+       "role": "ao",
+       "member": "Foil002_1K-JPG_AmbientOcclusion.jpg",
+       "sha256": "e2965fd2f161bf555ebb8a6739eaa62eda7e2e4f80ed8eeff9a590283934d623",
+       "size": 456046
+      }
+     ]
+    },
+    "2k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Foil002_2K-JPG.zip",
+      "name": "Foil002_2K-JPG.zip",
+      "size": 22779219,
+      "sha256": "5c5c9f814908d97e8d55bc555908a4eafffb9d748b70c8615fb9fb2e55a2e4d2"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Foil002_2K-JPG_Color.jpg",
+       "sha256": "c07698332c4e86832bceb411a15c430e19815507fff9e2afe96574c375acd9cc",
+       "size": 2406539
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Foil002_2K-JPG_NormalGL.jpg",
+       "sha256": "2a5774b5cabcf935a899b0ad67f7f2832e9c6b96eadec42e26e7c57c8804331e",
+       "size": 7142919
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Foil002_2K-JPG_Roughness.jpg",
+       "sha256": "24916674173424e93bd1f9e04036e275806fa886ef48edcbbb769dad2e00ce4a",
+       "size": 1730429
+      },
+      {
+       "path": "metallic.jpg",
+       "role": "metallic",
+       "member": "Foil002_2K-JPG_Metalness.jpg",
+       "sha256": "2d3b41ac420be7e1351df1e683cc48cdd289915aa7ada8a525c13f36b70381a5",
+       "size": 17517
+      },
+      {
+       "path": "ao.jpg",
+       "role": "ao",
+       "member": "Foil002_2K-JPG_AmbientOcclusion.jpg",
+       "sha256": "4b6e16d7c3d7f7487d4f684765d99ea3e477d03e1ff85a584f08be30afdd3b56",
+       "size": 1564904
+      }
+     ]
+    }
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "gods"
+   ],
+   "fallback": {
+    "albedo": "#d4a94a",
+    "roughness": 0.3,
+    "metallic": 1.0
+   }
+  },
+  "gold_metal": {
+   "source": "ambientcg",
+   "source_id": "Metal048A",
+   "kind": "material",
+   "title": "Metal 048 A",
+   "page": "https://ambientcg.com/a/Metal048A",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://docs.ambientcg.com/license/ says CC0 (checked 2026-11-29)",
+   "authors": [
+    "ambientCG (Lennart Demes)"
+   ],
+   "attribution": "Metal 048 A from ambientCG.com (CC0)",
+   "files": {
+    "1k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Metal048A_1K-JPG.zip",
+      "name": "Metal048A_1K-JPG.zip",
+      "size": 2595307,
+      "sha256": "3915edefd3c8daaa3deb8be4070af19ff5663977ec01dbc677f1fa9bd3c07e5d"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Metal048A_1K-JPG_Color.jpg",
+       "sha256": "4e0e8652610853900104071d08bc0b25c833bf5ad2f5512d1b8bb4657b7af424",
+       "size": 553378
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Metal048A_1K-JPG_NormalGL.jpg",
+       "sha256": "34f076458a2fb64db75b3088c3ec011eccf46f390126cf43c7b6af97da20e4a6",
+       "size": 314189
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Metal048A_1K-JPG_Roughness.jpg",
+       "sha256": "88eb1a5dfb1737755e46c9d83a0280a6b9bd5d6db3cb8258ee7592e908828e1d",
+       "size": 122269
+      },
+      {
+       "path": "metallic.jpg",
+       "role": "metallic",
+       "member": "Metal048A_1K-JPG_Metalness.jpg",
+       "sha256": "df8dc61f61f73683f741161c7f8d96ba84d01de62a481e844ed2aad6794f9f50",
+       "size": 6631
+      }
+     ]
+    },
+    "2k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Metal048A_2K-JPG.zip",
+      "name": "Metal048A_2K-JPG.zip",
+      "size": 6440847,
+      "sha256": "9de59c0c606592aa8ae13f35bf298cd9ff24efa08f72852e499208139cead1ec"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Metal048A_2K-JPG_Color.jpg",
+       "sha256": "04091139f43a4d59ecfbf8606b748f35b61493c0b3c6172fa73e9db8f1d1c490",
+       "size": 2540321
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Metal048A_2K-JPG_NormalGL.jpg",
+       "sha256": "ae1865ba7fa35527fb41915ba7dfd0b47c5d6432bc1b09b1d3daec544ae70961",
+       "size": 1157375
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Metal048A_2K-JPG_Roughness.jpg",
+       "sha256": "db1f3aba87724dc4de89dea1072c250f4b4c4637e9cc33627b5555bca931c2ec",
+       "size": 349602
+      },
+      {
+       "path": "metallic.jpg",
+       "role": "metallic",
+       "member": "Metal048A_2K-JPG_Metalness.jpg",
+       "sha256": "86928dad393b8084db75fa77356ae91c8fd23889c33763789f9dec900266a4f5",
+       "size": 23766
+      }
+     ]
+    }
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "gods",
+    "humans"
+   ],
+   "fallback": {
+    "albedo": "#e0b45a",
+    "roughness": 0.2,
+    "metallic": 1.0
+   }
+  },
+  "lacquered_wood": {
+   "source": "polyhaven",
+   "source_id": "lacquered_cherry_wood",
+   "kind": "material",
+   "title": "Lacquered Cherry Wood",
+   "page": "https://polyhaven.com/a/lacquered_cherry_wood",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://polyhaven.com/license says CC0 (checked 2026-11-29)",
+   "authors": [
+    "Jenelle van Heerden",
+    "Rico Cilliers"
+   ],
+   "attribution": "Lacquered Cherry Wood by Jenelle van Heerden, Rico Cilliers, Poly Haven (CC0)",
+   "files": {
+    "1k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/lacquered_cherry_wood/lacquered_cherry_wood_diff_1k.jpg",
+       "sha256": "781a173cfbe1b11a00d2f73a7736b7db6f908e47bbad8eaaf9d59c36490ab857",
+       "size": 618034
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/lacquered_cherry_wood/lacquered_cherry_wood_nor_gl_1k.jpg",
+       "sha256": "69ff5072f14469c391b5af28185cb3835b85858eff57e2d2902e1fbc9d882b68",
+       "size": 66478
+      },
+      {
+       "path": "arm.jpg",
+       "role": "orm",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/lacquered_cherry_wood/lacquered_cherry_wood_arm_1k.jpg",
+       "sha256": "cc1f03fa9bcb47a7e75b4c40f2e5bef234e0c34d436638a2b5c1991475918503",
+       "size": 633310
+      }
+     ]
+    },
+    "2k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_diff_2k.jpg",
+       "sha256": "15728956eae2ae99a4d23e69f94f9690a063477e253c92d04c7109b7702332b8",
+       "size": 2694321
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_nor_gl_2k.jpg",
+       "sha256": "82464d2d317e36ef59c1d1007c5c104868b83a869318dc0a1f0f3d21f65332a5",
+       "size": 667293
+      },
+      {
+       "path": "arm.jpg",
+       "role": "orm",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_arm_2k.jpg",
+       "sha256": "e6110a56a9df252e1d3593862185cff1afd0071ba8014509a6f9c9fa8e056a0b",
+       "size": 2878924
+      }
+     ]
+    }
+   },
+   "params": {
+    "tile_m": 1.0
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "gods",
+    "humans"
+   ],
+   "fallback": {
+    "albedo": "#5a2416",
+    "roughness": 0.2,
+    "metallic": 0.0
+   }
+  },
+  "lapis_tile": {
+   "source": "ambientcg",
+   "source_id": "Tiles135A",
+   "kind": "material",
+   "title": "Tiles 135 A",
+   "page": "https://ambientcg.com/a/Tiles135A",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://docs.ambientcg.com/license/ says CC0 (checked 2026-11-29)",
+   "authors": [
+    "ambientCG (Lennart Demes)"
+   ],
+   "attribution": "Tiles 135 A from ambientCG.com (CC0)",
+   "files": {
+    "1k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Tiles135A_1K-JPG.zip",
+      "name": "Tiles135A_1K-JPG.zip",
+      "size": 4648122,
+      "sha256": "8ce371b4dff9b8f2395edf718e9881d2afb0e05b9b5b4ae8ab8c8bdaf1e13ada"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Tiles135A_1K-JPG_Color.jpg",
+       "sha256": "f518c7476e51f9237eb995d00fda7f6e3eea1d8df201bdb6f42b858e6c21a46f",
+       "size": 429549
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Tiles135A_1K-JPG_NormalGL.jpg",
+       "sha256": "684a74add3d96899121e82b0598a802eb1bf2a9f47cd655fb014ffd2a206b778",
+       "size": 891411
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Tiles135A_1K-JPG_Roughness.jpg",
+       "sha256": "15a4103590d05ed6eb2658966a5c79cbba063aa0e9daf8920627fa09b5ff2651",
+       "size": 529967
+      },
+      {
+       "path": "ao.jpg",
+       "role": "ao",
+       "member": "Tiles135A_1K-JPG_AmbientOcclusion.jpg",
+       "sha256": "955b09beb958fbbce187ebf40390d7da571c17cfa5163ba42ec1c334e380913e",
+       "size": 182253
+      }
+     ]
+    },
+    "2k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Tiles135A_2K-JPG.zip",
+      "name": "Tiles135A_2K-JPG.zip",
+      "size": 12784236,
+      "sha256": "d6307293bce4573d4fa00cb1866ed2874b4e8b0bb6f53f29ae9841c71de0f9ba"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Tiles135A_2K-JPG_Color.jpg",
+       "sha256": "395e5ba38d37c4ffc13f703622c4cb8ecda3713fa410dc3798a0ee8ee0e3ff17",
+       "size": 1231878
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Tiles135A_2K-JPG_NormalGL.jpg",
+       "sha256": "79c44e12e685e558a3ef55feec15294bfb34441bbc894d60e39e18ba2597cf77",
+       "size": 3376963
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Tiles135A_2K-JPG_Roughness.jpg",
+       "sha256": "87143d830266a6793ee683430f3f9ad83261e1a43ee260561d3324904f0ea879",
+       "size": 1832601
+      },
+      {
+       "path": "ao.jpg",
+       "role": "ao",
+       "member": "Tiles135A_2K-JPG_AmbientOcclusion.jpg",
+       "sha256": "a67c659661a353f988f5c28ce18e774e473fb3b2dd26b40fd79708a5eb2b7f56",
+       "size": 586184
+      }
+     ]
+    }
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "gods"
+   ],
+   "fallback": {
+    "albedo": "#1f3f8f",
+    "roughness": 0.25,
+    "metallic": 0.0
+   }
+  },
+  "marble_polished": {
+   "source": "ambientcg",
+   "source_id": "Marble012",
+   "kind": "material",
+   "title": "Marble 012",
+   "page": "https://ambientcg.com/a/Marble012",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://docs.ambientcg.com/license/ says CC0 (checked 2026-11-29)",
+   "authors": [
+    "ambientCG (Lennart Demes)"
+   ],
+   "attribution": "Marble 012 from ambientCG.com (CC0)",
+   "files": {
+    "1k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Marble012_1K-JPG.zip",
+      "name": "Marble012_1K-JPG.zip",
+      "size": 4672904,
+      "sha256": "b04384c6d49ce73baeb70db7ea4abfe9948fc9b74b9fd92c3766970662bf2c43"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Marble012_1K-JPG_Color.jpg",
+       "sha256": "a34b55c889c6b3819d2c351b6409bfd0baf0a0a55b073441850627dfebcdcd1e",
+       "size": 1220876
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Marble012_1K-JPG_NormalGL.jpg",
+       "sha256": "2e9a56525ffbb7e80854b19985a5c921f91192698ea337f4834192479ba0063b",
+       "size": 342955
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Marble012_1K-JPG_Roughness.jpg",
+       "sha256": "f7afd636d6cca0b470549959c514976186df58ac1013016b6c3919910a6d3a04",
+       "size": 535814
+      }
+     ]
+    },
+    "2k": {
+     "archive": {
+      "url": "https://ambientcg.com/get?file=Marble012_2K-JPG.zip",
+      "name": "Marble012_2K-JPG.zip",
+      "size": 14792073,
+      "sha256": "585c73d1e2dc8747074ef4fa4027795e3556fbe0fa43362c90c90b633f6956db"
+     },
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "member": "Marble012_2K-JPG_Color.jpg",
+       "sha256": "1e1ef2d556dcda237181590b4a7543a66ea49223ccf2d455000e05f37e8a8ec5",
+       "size": 5139092
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "member": "Marble012_2K-JPG_NormalGL.jpg",
+       "sha256": "0e295859c9e55ba2dd147aed37a674aba90decaf91d3622d5aa8386441020649",
+       "size": 1418258
+      },
+      {
+       "path": "roughness.jpg",
+       "role": "roughness",
+       "member": "Marble012_2K-JPG_Roughness.jpg",
+       "sha256": "d4a906a9739f30f386914a8b8393e64100f340851dc50328e5b91e24fa95ce7a",
+       "size": 2166701
+      }
+     ]
+    }
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "gods"
+   ],
+   "fallback": {
+    "albedo": "#e9e6df",
+    "roughness": 0.12,
+    "metallic": 0.0
+   }
+  },
+  "plaster_painted": {
+   "source": "polyhaven",
+   "source_id": "painted_plaster_wall",
+   "kind": "material",
+   "title": "Painted Plaster Wall",
+   "page": "https://polyhaven.com/a/painted_plaster_wall",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://polyhaven.com/license says CC0 (checked 2026-11-29)",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "attribution": "Painted Plaster Wall by Amal Kumar, Poly Haven (CC0)",
+   "files": {
+    "1k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
+       "sha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c",
+       "size": 686726
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg",
+       "sha256": "8eb01647d126eb5341e2c325821ad48c8ca11349dbef53447c95422c5d91cc9d",
+       "size": 900461
+      },
+      {
+       "path": "arm.jpg",
+       "role": "orm",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_arm_1k.jpg",
+       "sha256": "2f13ed444e3e8f13087bca0890969d30795ed074bcfb11737d1ad6f5f0b53992",
+       "size": 511105
+      }
+     ]
+    },
+    "2k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_diff_2k.jpg",
+       "sha256": "6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be",
+       "size": 3132937
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_nor_gl_2k.jpg",
+       "sha256": "2d601a46ed5ce2af866741c53cafa3cba472620c272e633b6484d4de16a80eb1",
+       "size": 4048392
+      },
+      {
+       "path": "arm.jpg",
+       "role": "orm",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_arm_2k.jpg",
+       "sha256": "8d6a2e391e87130aabb1dc6fea23e6ebcc80aca6559a0aa82e57b75729055be5",
+       "size": 2159906
+      }
+     ]
+    }
+   },
+   "params": {
+    "tile_m": 2.0
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "humans",
+    "gods"
+   ],
+   "fallback": {
+    "albedo": "#d8d2c6",
+    "roughness": 0.85,
+    "metallic": 0.0
+   }
+  },
+  "silk_satin": {
+   "source": "polyhaven",
+   "source_id": "crepe_satin",
+   "kind": "material",
+   "title": "Crepe Satin",
+   "page": "https://polyhaven.com/a/crepe_satin",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://polyhaven.com/license says CC0 (checked 2026-11-29)",
+   "authors": [
+    "colormass",
+    "Rico Cilliers"
+   ],
+   "attribution": "Crepe Satin by colormass, Rico Cilliers, Poly Haven (CC0)",
+   "files": {
+    "1k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/crepe_satin/crepe_satin_diff_1k.jpg",
+       "sha256": "403b5af633cb194117bcd63b3158497507290ee3fd7b7092fb5638d05426bb86",
+       "size": 604348
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/crepe_satin/crepe_satin_nor_gl_1k.jpg",
+       "sha256": "a60130ba163d1742644793ccce3332efc6b5c76e051fcb4805d57fdf98a0359f",
+       "size": 696153
+      },
+      {
+       "path": "arm.jpg",
+       "role": "orm",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/crepe_satin/crepe_satin_arm_1k.jpg",
+       "sha256": "f8d75146da91115c75f41d9c8cb4c736c5d72b7fd02bdf82f7d26794dd76e4cc",
+       "size": 885141
+      }
+     ]
+    },
+    "2k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "albedo.jpg",
+       "role": "albedo",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/crepe_satin/crepe_satin_diff_2k.jpg",
+       "sha256": "f835aa033c55d192391c26be643c54edca8e88ee4c5b05387a0de355b220628d",
+       "size": 3179570
+      },
+      {
+       "path": "normal.jpg",
+       "role": "normal",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/crepe_satin/crepe_satin_nor_gl_2k.jpg",
+       "sha256": "e1c02b7ce403e2ed494972abd91370222db88e27949eb1c5ad38a1ebf9c580f1",
+       "size": 3644711
+      },
+      {
+       "path": "arm.jpg",
+       "role": "orm",
+       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/crepe_satin/crepe_satin_arm_2k.jpg",
+       "sha256": "4047b06377db0cdeb8e5e55ad5dde52eef4f90574d5920cbf36b5d51b70c5d67",
+       "size": 4529943
+      }
+     ]
+    }
+   },
+   "params": {
+    "tile_m": 0.263
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "gods"
+   ],
+   "fallback": {
+    "albedo": "#c9a46a",
+    "roughness": 0.35,
+    "metallic": 0.0
+   }
+  },
+  "sky_clear": {
+   "source": "polyhaven",
+   "source_id": "qwantani_noon_puresky",
+   "kind": "hdri",
+   "title": "Qwantani Noon (Pure Sky)",
+   "page": "https://polyhaven.com/a/qwantani_noon_puresky",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://polyhaven.com/license says CC0 (checked 2026-11-29)",
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ],
+   "attribution": "Qwantani Noon (Pure Sky) by Greg Zaal, Jarod Guest, Poly Haven (CC0)",
+   "files": {
+    "1k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "sky.hdr",
+       "role": "sky",
+       "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/qwantani_noon_puresky_1k.hdr",
+       "sha256": "7b51637c363377f25bcd1df8ab679127353de7f7ee0622b046f392e822e2ec76",
+       "size": 1089069
+      }
+     ]
+    },
+    "2k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "sky.hdr",
+       "role": "sky",
+       "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_noon_puresky_2k.hdr",
+       "sha256": "d070d48c8e802c92027b0f7b1965b5bd820b0d25afca225503abfec67e00ad07",
+       "size": 4184949
+      }
+     ]
+    }
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "gods",
+    "humans"
+   ]
+  },
+  "sky_golden": {
+   "source": "polyhaven",
+   "source_id": "qwantani_sunset_puresky",
+   "kind": "hdri",
+   "title": "Qwantani Sunset (Pure Sky)",
+   "page": "https://polyhaven.com/a/qwantani_sunset_puresky",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://polyhaven.com/license says CC0 (checked 2026-11-29)",
+   "authors": [
+    "Greg Zaal",
+    "Jarod Guest"
+   ],
+   "attribution": "Qwantani Sunset (Pure Sky) by Greg Zaal, Jarod Guest, Poly Haven (CC0)",
+   "files": {
+    "1k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "sky.hdr",
+       "role": "sky",
+       "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/qwantani_sunset_puresky_1k.hdr",
+       "sha256": "e90f2130848de0364b76d2b3da7a72ce31bbb95d66bd86d5b4f85f0626421b8d",
+       "size": 1061624
+      }
+     ]
+    },
+    "2k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "sky.hdr",
+       "role": "sky",
+       "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_sunset_puresky_2k.hdr",
+       "sha256": "d66e08231e9c09ca40c6d035214ae8efb638782745c82addbb2a063fa32cabef",
+       "size": 4171959
+      }
+     ]
+    }
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "gods",
+    "humans"
+   ]
+  },
+  "sky_overcast": {
+   "source": "polyhaven",
+   "source_id": "kloofendal_overcast_puresky",
+   "kind": "hdri",
+   "title": "Kloofendal Overcast (Pure Sky)",
+   "page": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+   "licence": "CC0-1.0",
+   "licence_seen": "https://polyhaven.com/license says CC0 (checked 2026-11-29)",
+   "authors": [
+    "Greg Zaal"
+   ],
+   "attribution": "Kloofendal Overcast (Pure Sky) by Greg Zaal, Poly Haven (CC0)",
+   "files": {
+    "1k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "sky.hdr",
+       "role": "sky",
+       "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_overcast_puresky_1k.hdr",
+       "sha256": "5f98aa01d43a49cd899299751a978b3e5559a76300198b5dd2d9c68ecc4ad130",
+       "size": 1174053
+      }
+     ]
+    },
+    "2k": {
+     "archive": null,
+     "items": [
+      {
+       "path": "sky.hdr",
+       "role": "sky",
+       "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_overcast_puresky_2k.hdr",
+       "sha256": "312b1b04b7f10057a4f1418abc59d1166c8933cc93fc72051502edaf8d6b2fcd",
+       "size": 4335717
+      }
+     ]
+    }
+   },
+   "res": {
+    "desktop": "2k",
+    "web": "1k"
+   },
+   "realms": [
+    "gods",
+    "humans"
+   ]
+  },
+  "water_ripples": {
+   "source": "procedural",
+   "source_id": "water_ripples",
+   "kind": "material",
+   "title": "water_ripples",
+   "licence": "CC0-1.0",
+   "licence_seen": "made in-house at runtime by render/assets3d.gd (no external files)",
+   "authors": [
+    "Wheel"
+   ],
+   "attribution": "procedural (water_ripples), Wheel",
+   "res": {},
+   "files": {},
+   "realms": [
+    "gods",
+    "humans"
+   ],
+   "params": {
+    "water": true
+   },
+   "fallback": {
+    "albedo": "#1d4a55",
+    "roughness": 0.03,
+    "metallic": 0.0
+   }
+  }
+ }
+}

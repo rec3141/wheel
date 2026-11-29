@@ -157,5 +157,13 @@
     "max_pursuers": 12, "gate_radius": 1.0, "light_drift": 0.4,
     "sent_log": 12, "digest_events": 16, "digest_ledger": 6, "digest_lives": 8
   },
-  "dev": { "enabled": true, "_doc": "dev menu (F2/` or touch DEV): realm skip, karma, merit, god mode. Turn off for a release build." }
+  "dev": { "enabled": true, "_doc": "dev menu (F2/` or touch DEV): realm skip, karma, merit, god mode. Turn off for a release build." },
+  "assets3d": {
+    "_doc": "render/assets3d.gd + tools/assets3d (docs/ASSETS3D.md). Budgets for AI-generated models; loader defaults.",
+    "tri_budget": 50000, "max_texture": 2048, "normal_strength": 1.0, "height_scale": 2.0,
+    "sky_energy": 1.0, "exposure": 1.0,
+    "glass_alpha": 0.15, "glass_roughness": 0.15, "glass_normal_strength": 0.15, "glass_refraction": 0.02,
+    "water_alpha": 0.85, "water_normal_strength": 0.6, "water_refraction": 0.03,
+    "water_noise_size": 512, "water_noise_frequency": 0.02, "water_bump": 6.0
+  }
 }
