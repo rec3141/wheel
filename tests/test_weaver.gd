@@ -261,7 +261,7 @@ func test_generated_runs_to_exit_by_tend() -> void:
 	var b: Entity = need[0]
 	var g := w.level.grid
 	for c in g.reachable_set(g.cell_of(b.pos), true):
-		if g.center(c).distance_to(b.pos) > 1.0 and g.center(c).distance_to(b.pos) < 2.0 and g.line_of_sight(g.center(c), b.pos):
+		if g.center(c).distance_to(b.pos) > 1.0 and g.center(c).distance_to(b.pos) < 2.2 and g.line_of_sight(g.center(c), b.pos):
 			w.player.pos = g.center(c)
 			break
 	face(w, b)
@@ -357,7 +357,7 @@ func test_mock_author_flow() -> void:
 	eq(sent["body"]["output_config"]["effort"], "high", "authoring effort")
 	eq(sent["result"]["status"], "ok", "result recorded for the viewer")
 	wv.request_author(["animals"])
-	check(AnimalBodies.has("hare"), "mock body registered with AnimalBodies")
+	check(AnimalBodies.ids().any(func(i): return String(i).begins_with("hare")), "mock body registered with AnimalBodies")
 	wv.request_author(["humans"])
 	eq(_log("weaver_dropped").size(), 1, "no realm to author for: no_op, dropped quietly")
 	check(wv.stats["cache_read_input_tokens"] > 0, "cache reads tracked")

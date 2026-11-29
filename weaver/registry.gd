@@ -94,7 +94,7 @@ func dry_run(spec: Dictionary) -> Array:
 		return ["layout: the start room has no player marker"]
 	if gates.is_empty():
 		return ["missing exit: the exit room has no gate marker"]
-	var reach := level.grid.reachable_set(level.grid.cell_of(starts[0]), true)
+	var reach := level.grid.reachable_set(level.grid.cell_of(starts[0]), false)   # closed doors block
 	for g in gates:
 		if not reach.has(level.grid.cell_of(g)):
 			return ["layout: the gate is not reachable from the start"]

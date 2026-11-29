@@ -19,6 +19,8 @@ var _script: InputScript
 var retry_prompt: RetryPrompt
 var audio: AudioDirector
 var dev_menu: DevMenu
+var weaver: Weaver
+var weaver_settings: WeaverSettings
 
 func _ready() -> void:
 	reader = InputReader.new()
@@ -53,6 +55,19 @@ func _ready() -> void:
 	touch.dev_enabled = dev_menu.enabled
 	touch.dev_toggled.connect(func(): dev_menu.toggle(); touch.visible = not dev_menu.visible)
 	dev_menu.closed.connect(func(): touch.visible = DisplayServer.is_touchscreen_available() or args.has("touch"))
+	# The Weaver (weaver/weaver.gd): optional BYOK agent; F9, pause menu W, or touch WEAVER.
+	weaver = Weaver.new()
+	add_child(weaver)
+	weaver_settings = WeaverSettings.new()
+	weaver_settings.weaver = weaver
+	ui.add_child(weaver_settings)
+	touch.weaver_toggled.connect(weaver_settings.toggle)
+	if args.has("weaver_ui"):
+		if String(args["weaver_ui"]) == "demo":   # screenshots: mock on, one mock request (not saved)
+			weaver.settings["enabled"] = true
+			weaver.settings["mock"] = true
+			weaver.request_author.call_deferred(["hell"])
+		weaver_settings.open.call_deferred(not args.has("shot"))
 	if args.has("shot") and not args.has("overlay"):
 		overlay.visible = false
 	_script = InputScript.parse(String(args.get("script", "")))

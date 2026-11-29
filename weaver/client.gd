@@ -85,7 +85,8 @@ static func parse_response(code: int, headers: PackedStringArray, text: String) 
 	var ra := _header(headers, "retry-after")
 	if ra != "" and ra.is_valid_float():
 		r["retry_after"] = float(ra)
-	var parsed = JSON.parse_string(text) if text != "" else null
+	var json := JSON.new()
+	var parsed = json.data if text != "" and json.parse(text) == OK else null
 	if code != 200:
 		var msg := ""
 		if parsed is Dictionary and parsed.get("error") is Dictionary:

@@ -45,5 +45,5 @@ func exit_to(next_realm: StringName = &"", extra: Dictionary = {}) -> void:
 	var info := {"cause": "exit"}
 	if next_realm != &"":
 		info["next"] = next_realm
-	info.merge(extra)
+	info.merge(extra, true)   # extra may override cause (e.g. "secret_door")
 	w.end_life(info)

@@ -33,7 +33,7 @@ static func variant(realm: String) -> Dictionary:
 				"entry_text": "Someone stands between the soldiers. They are not armed.",
 				"profile": {"palette": "asuras", "textures": "asuras", "resolution": "high", "fog_color": "#202020",
 					"fog_start": 6.0, "fog_end": 40.0, "dither": 0.0, "light": 1.1, "grade": "#ffffff", "speed_scale": 1.1},
-				"layout": {"shape": "tee", "start": "as_entry", "exit": "as_exit", "middle": "as_arena", "filler_tags": ["any"]},
+				"layout": {"shape": "loop", "start": "as_entry", "exit": "lm_gate", "middle": "as_arena", "filler_tags": ["any"]},
 				"spawns": [
 					{"kit": "pursuer", "archetype": "soldier", "sprite": "asura_soldier", "marker": "m", "count": 3, "speed": 2.8, "damage": 8, "hold_seconds": 1.2, "needs_help": false},
 					{"kit": "bystander", "archetype": "protected", "sprite": "asura_protected", "marker": "b", "count": 1, "speed": 1.0, "damage": 0, "hold_seconds": 1.0, "needs_help": true},

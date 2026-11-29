@@ -567,7 +567,7 @@ static func tool_variant() -> Dictionary:
 		}),
 		"layout": _obj({
 			"shape": _e(v("layouts", {}).keys(), "Fixed room layout: line (4 rooms), loop (6), tee (5), bend (5)."),
-			"start": _e(v("chunks", {}).get("start", []), "Landmark room where the player starts."),
+			"start": _e(v("chunks", {}).get("start", []), "Landmark room where the player starts. as_entry opens only east and west: use it with line or loop."),
 			"exit": _e(v("chunks", {}).get("exit", []), "Landmark room holding the gate."),
 			"middle": _e(v("chunks", {}).get("middle", []), "Optional landmark in the middle slot; none = a filler room."),
 			"filler_tags": {"type": "array", "items": _e(v("filler_tags", []), "Filler room pool tag."), "minItems": 1, "description": "Pools the filler rooms are drawn from."},

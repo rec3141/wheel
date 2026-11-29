@@ -8,6 +8,7 @@ extends Control
 
 signal overlay_toggled
 signal dev_toggled
+signal weaver_toggled   ## the WEAVER button under INFO (ui/weaver_settings.gd)
 var dev_enabled := false
 
 const STICK_R := 90.0
@@ -46,6 +47,7 @@ func _buttons() -> Dictionary:
 		"run": [Vector2(s.x - r * 1.6, s.y - r * 4.2), r * 0.8, Color(0.25, 0.3, 0.6), "RUN"],
 		"menu": [Vector2(r * 0.9, r * 0.9), r * 0.55, Color(0.2, 0.3, 0.6), "INFO"],
 	}
+	b["weaver"] = [Vector2(r * 0.9, r * 2.15), r * 0.5, Color(0.45, 0.35, 0.15), "WEAVER"]
 	if dev_enabled:
 		b["dev"] = [Vector2(r * 2.3, r * 0.9), r * 0.55, Color(0.55, 0.4, 0.1), "DEV"]
 	return b
@@ -113,6 +115,9 @@ func _press(b: String, down: bool) -> void:
 		"dev":
 			if down:
 				dev_toggled.emit()
+		"weaver":
+			if down:
+				weaver_toggled.emit()
 
 func _draw() -> void:
 	var b := _buttons()

@@ -21,8 +21,8 @@
   },
   "chunks": {
     "start": ["lm_start", "hell_start", "as_entry", "gh_start"],
-    "exit": ["lm_gate", "hell_gate", "as_exit", "gh_side"],
-    "middle": ["none", "lm_dead_end", "lm_arena", "hell_dead_end", "as_arena"]
+    "exit": ["lm_gate", "gh_side"],
+    "middle": ["none", "lm_dead_end", "lm_arena", "as_arena"]
   },
   "filler_tags": ["any", "hell", "ghosts", "animals"],
   "palettes": ["none", "hell", "ghosts", "animals", "asuras", "gods", "humans", "bardo", "thangka"],
