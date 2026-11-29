@@ -1,11 +1,67 @@
 {
-  "_doc": "Score = bias + sum(weight * blended karma value). Softmax at routing.temperature.",
+  "_doc": "Score = bias + sum(weight * blended karma value). Softmax at routing.temperature. Prior: realm i in depth_order (highest first) gets F(i+2)^fib_bias: gods 1, humans 2, asuras 3, animals 5, ghosts 8, hell 13. Effective temperature = temperature / clamp(|v|, vector_floor, 1).",
   "realms": {
-    "hell":    { "bias": 0.0, "aversion": 2.0, "craving": 0.2, "repetition": 0.3, "comparison": 0.3, "absorption": 0.0, "responsiveness": -1.0 },
-    "ghosts":  { "bias": 0.0, "aversion": 0.2, "craving": 2.0, "repetition": 0.3, "comparison": 0.2, "absorption": 0.2, "responsiveness": -1.0 },
-    "animals": { "bias": 0.0, "aversion": 0.3, "craving": 0.3, "repetition": 2.0, "comparison": 0.0, "absorption": 0.3, "responsiveness": -1.0 },
-    "asuras":  { "bias": 0.0, "aversion": 0.6, "craving": 0.3, "repetition": 0.2, "comparison": 2.0, "absorption": 0.0, "responsiveness": -0.8 },
-    "gods":    { "bias": -0.2, "aversion": 0.0, "craving": 0.3, "repetition": 0.2, "comparison": 0.4, "absorption": 2.0, "responsiveness": -0.5 },
-    "humans":  { "bias": 0.5, "aversion": -0.5, "craving": -0.5, "repetition": -0.3, "comparison": -0.3, "absorption": -0.3, "responsiveness": 2.0 }
-  }
+    "hell": {
+      "bias": 0.0,
+      "aversion": 2.0,
+      "craving": 0.2,
+      "repetition": 0.3,
+      "comparison": 0.3,
+      "absorption": 0.0,
+      "responsiveness": -1.0
+    },
+    "ghosts": {
+      "bias": 0.0,
+      "aversion": 0.2,
+      "craving": 2.0,
+      "repetition": 0.3,
+      "comparison": 0.2,
+      "absorption": 0.2,
+      "responsiveness": -1.0
+    },
+    "animals": {
+      "bias": 0.0,
+      "aversion": 0.3,
+      "craving": 0.3,
+      "repetition": 2.0,
+      "comparison": 0.0,
+      "absorption": 0.3,
+      "responsiveness": -1.0
+    },
+    "asuras": {
+      "bias": 0.0,
+      "aversion": 0.6,
+      "craving": 0.3,
+      "repetition": 0.2,
+      "comparison": 2.0,
+      "absorption": 0.0,
+      "responsiveness": -0.8
+    },
+    "gods": {
+      "bias": -0.2,
+      "aversion": 0.0,
+      "craving": 0.3,
+      "repetition": 0.2,
+      "comparison": 0.4,
+      "absorption": 2.0,
+      "responsiveness": -0.5
+    },
+    "humans": {
+      "bias": 0.5,
+      "aversion": -0.5,
+      "craving": -0.5,
+      "repetition": -0.3,
+      "comparison": -0.3,
+      "absorption": -0.3,
+      "responsiveness": 2.0
+    }
+  },
+  "depth_order": [
+    "gods",
+    "humans",
+    "asuras",
+    "animals",
+    "ghosts",
+    "hell"
+  ]
 }

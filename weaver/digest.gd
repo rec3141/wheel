@@ -54,7 +54,8 @@ static func _karma(k: Karma) -> Dictionary:
 	for key in Karma.KEYS:
 		fast[key] = _r(k.fast[key])
 		slow[key] = _r(k.slow[key])
-	return {"fast": fast, "slow": slow, "merit": _r(k.merit), "dominant": k.dominant()}
+	var dom := k.dominant()
+	return {"fast": fast, "slow": slow, "merit": _r(k.merit), "dominant": dom if dom != "" and k.blended(dom) > 0.0 else "none"}
 
 ## "stance:archetype" -> count, this life.
 static func _stance_counts(log: Array) -> Dictionary:

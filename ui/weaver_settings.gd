@@ -28,7 +28,8 @@ var _syncing := false
 func _ready() -> void:
 	add_to_group("weaver_settings")
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	z_index = 100   # above the HUD and touch buttons
 	visible = false
 	_build()
 	if weaver:
@@ -75,7 +76,7 @@ func _build() -> void:
 	krow.add_child(_key)
 	_button(krow, "Use key", _use_key)
 	_button(krow, "Forget", func(): weaver.forget_key(); _key.text = "")
-	_remember = _check(left, "Remember key on this device (plain file in user://, separate from the save)")
+	_remember = _check(left, "Remember key on this device (own file in user://, not the save)")
 	_enabled = _check(left, "Weaver on")
 	_rebirths = _check(left, "New rebirths between lives (realm variants, animal bodies)")
 	_sync = _check(left, "Synchronicity during play")
@@ -210,13 +211,21 @@ func _show_sent() -> void:
 	var lines := ["POST " + String(Tuning.v("weaver.api_url", "")), "sent " + String(e["at"]) + ("  (mock: nothing left this device)" if e.get("mock", false) else "")]
 	lines.append_array(Array(e["headers"]))
 	lines.append("")
-	lines.append(JSON.stringify(e["body"], "  ", false))
+	lines.append("result: " + JSON.stringify(e["result"], "", false))
 	lines.append("")
-	lines.append("result: " + JSON.stringify(e["result"], "  ", false))
+	lines.append("--- the user message (the digest of play) ---")
+	for m in e["body"].get("messages", []):
+		for c in m.get("content", []):
+			lines.append(String(c.get("text", "")))
+	lines.append("")
+	lines.append("--- the full request body, exactly as sent (the system prompt and tools are the same on every call) ---")
+	lines.append(JSON.stringify(e["body"], "  ", false))
 	_sent.text = "\n".join(PackedStringArray(lines))
 
 func open(pause := true) -> void:
 	_was_paused = get_tree().paused
+	position = Vector2.ZERO
+	size = get_viewport_rect().size
 	visible = true
 	if pause:
 		get_tree().paused = true

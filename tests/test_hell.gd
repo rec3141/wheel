@@ -46,7 +46,7 @@ func test_level_shape() -> void:
 		check(not w.realm.gate_open, "gate starts closed")
 		w.teardown()
 
-func test_kill_spawns_two() -> void:
+func test_kill_spawns_fibonacci() -> void:
 	var w := world(&"hell")
 	clear(w)
 	var line := open_line(w, 3)
@@ -58,7 +58,8 @@ func test_kill_spawns_two() -> void:
 	w.tick(InputFrame.make(Vector2.ZERO, 0.0, true))
 	check(not d.alive, "shot demon died")
 	var demons := w.of_kind(&"pursuer")
-	eq(demons.size(), 2, "one kill, two more demons")
+	eq(demons.size(), 1, "the first kill brings F(1) = 1 more")
+	eq([Fib.n(2), Fib.n(3), Fib.n(4), Fib.n(5)], [1, 2, 3, 5], "then 1, 2, 3, 5 per kill")
 	for e in demons:
 		check(not w.perception.visible.has(w.level.grid.cell_of(e.pos)), "spawned out of sight")
 	check(_find(log, "weapon", "state", "fired").size() == 1, "weapon fired event")

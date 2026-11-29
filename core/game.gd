@@ -152,13 +152,7 @@ func retry_cost() -> float:
 	return Tuning.f("retry.base_cost", 1.0) * fib(retry_tries + 1)
 
 static func fib(n: int) -> int:
-	var a := 0
-	var b := 1
-	for _i in range(n):
-		var t := a + b
-		a = b
-		b = t
-	return a
+	return Fib.n(n)
 
 ## The choices to show after a life ends: ["return", "let_go"] when a retry
 ## is possible and affordable, ["let_go"] after a death without the merit,

@@ -219,3 +219,19 @@ func test_supply_spawns_unseen() -> void:
 	run(w, 30.0, T.alive_still)
 	check(n[0] >= 1, "a potion appears over time")
 	w.teardown()
+
+func test_fib() -> void:
+	eq([Fib.n(1), Fib.n(2), Fib.n(3), Fib.n(4), Fib.n(5), Fib.n(6)], [1, 1, 2, 3, 5, 8], "Fibonacci")
+
+func test_router_faint_karma_is_random_and_low() -> void:
+	var k := Karma.new()
+	var o := Router.odds(k, true)
+	check(o["hell"] > o["ghosts"] and o["ghosts"] > o["animals"] and o["animals"] > o["asuras"], "faint karma: the Fibonacci prior orders the lower realms")
+	check(o["gods"] > 0.0 and o["humans"] > 0.0, "every realm possible")
+	var strong := Karma.new()
+	for i in range(60):
+		strong.push("craving", 1.0)
+	strong.slow["craving"] = 1.0
+	check(Router.temperature(strong) < Router.temperature(k), "a longer vector means a lower temperature")
+	var os := Router.odds(strong, false)
+	check(os["ghosts"] > o["ghosts"], "strong craving routes to the hungry ghosts more reliably")

@@ -13,10 +13,36 @@ static func human_gate_earned(k: Karma) -> bool:
 	return k.slow["responsiveness"] >= Tuning.f("routing.human_gate_responsiveness", 0.35) \
 		and (dom == "" or k.blended(dom) < Tuning.f("routing.poison_dominance", 0.55))
 
+## Length of the blended karma vector (all six values).
+static func vector_length(k: Karma) -> float:
+	var s := 0.0
+	for key in Karma.KEYS:
+		s += k.blended(key) * k.blended(key)
+	return sqrt(s)
+
+## The effective softmax temperature: inversely proportional to the karma
+## vector's length. A faint, unformed vector rolls almost at random (the
+## Fibonacci prior then decides); strong karma makes rebirth predictable.
+static func temperature(k: Karma) -> float:
+	var floor_v := Tuning.f("routing.vector_floor", 0.08)
+	return maxf(0.01, Tuning.f("routing.temperature", 0.6)) / clampf(vector_length(k), floor_v, 1.0)
+
+## Prior weight per realm: Fibonacci by depth, the lower realms heavier
+## (gods 1, humans 2, asuras 3, animals 5, ghosts 8, hell 13).
+static func prior(t: Dictionary) -> Dictionary:
+	var order: Array = t.get("depth_order", [])
+	var bias := Tuning.f("routing.fib_bias", 1.0)
+	var out := {}
+	for i in range(order.size()):
+		out[order[i]] = pow(float(Fib.n(i + 2)), bias)
+	return out
+
 ## Returns {realm -> probability}.
 static func odds(k: Karma, gate_open: bool) -> Dictionary:
-	var t: Dictionary = table().get("realms", {})
-	var temp := maxf(0.01, Tuning.f("routing.temperature", 0.6))
+	var tab := table()
+	var t: Dictionary = tab.get("realms", {})
+	var pri := prior(tab)
+	var temp := temperature(k)
 	var scores := {}
 	for realm in t:
 		if realm == "humans" and not gate_open:
@@ -25,14 +51,15 @@ static func odds(k: Karma, gate_open: bool) -> Dictionary:
 		var s := float(row.get("bias", 0.0))
 		for key in Karma.KEYS:
 			s += float(row.get(key, 0.0)) * k.blended(key)
-		scores[realm] = s
+		# p ∝ prior * exp(score / T)  ==  softmax of score/T + log(prior)
+		scores[realm] = s / temp + log(float(pri.get(realm, 1.0)))
 	var mx := -INF
 	for r in scores:
 		mx = maxf(mx, scores[r])
 	var total := 0.0
 	var out := {}
 	for r in scores:
-		out[r] = exp((scores[r] - mx) / temp)
+		out[r] = exp(scores[r] - mx)
 		total += out[r]
 	for r in out:
 		out[r] /= total
@@ -52,9 +79,9 @@ static func roll(k: Karma, gate_open: bool, rng: RandomNumberGenerator) -> Dicti
 			pick = r
 			break
 	var dom := k.dominant()
-	var why := "%s (%.0f%%): dominant %s %.2f, responsiveness %.2f, human gate %s" % [
+	var why := "%s (%.0f%%): dominant %s %.2f, responsiveness %.2f, |v| %.2f, T %.2f, human gate %s" % [
 		pick, o[pick] * 100.0, dom, k.blended(dom) if dom != "" else 0.0,
-		k.blended("responsiveness"), "open" if gate_open else "closed"]
+		k.blended("responsiveness"), vector_length(k), temperature(k), "open" if gate_open else "closed"]
 	return {"realm": pick, "odds": o, "why": why}
 
 ## Within the realm the router picked, maybe draw one Weaver variant

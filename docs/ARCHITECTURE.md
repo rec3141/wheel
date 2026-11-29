@@ -26,6 +26,11 @@ core/                 pure simulation + persistent state
   echo.gd             EchoStore (on Game): rolling 10 s buffer, landmark-local clips, echo playback
   signatures.gd       Signatures (on Game): five habit detectors; frames()/behaviour() play them back exaggerated
 realms/realm.gd       base class; realms/<id>.gd per realm
+realms/generated.gd   interpreter for Weaver realm variants (data only; docs/WEAVER_SCHEMA.md)
+weaver/               the Weaver, optional BYOK agent (docs/WEAVER.md): weaver.gd (node: settings,
+                      budgets, queue, apply, replay), client.gd (raw HTTP Messages API), digest.gd,
+                      schema.gd (validators + tool defs), registry.gd, mock.gd
+ui/weaver_settings.gd F9 / pause W / touch WEAVER: key, model, toggles, budgets, "what was sent"
 realms/realm_text.gd  RealmText: on-screen lines from data, with source/rights (US-only lines swap to alt)
 render/
   pipeline.gd         world SubViewport (profile res or "native") -> post SubViewport (ping-pong only

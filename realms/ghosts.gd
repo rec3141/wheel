@@ -297,7 +297,7 @@ func _respawns() -> void:
 ## A pickup: heals less every time and shaves max health.
 func eat(e: GhostLure) -> void:
 	var n := int(Game.flags.get("ghost_pickups", 0))
-	var heal := Tuning.f("ghosts.pickup_heal", 30.0) * pow(Tuning.f("ghosts.pickup_decay", 0.6), n)
+	var heal := Tuning.f("ghosts.pickup_heal", 30.0) / Fib.n(n + 2)   # 30, 15, 10, 6, 3.75...
 	var p := w.player
 	p.max_hp = maxf(Tuning.f("ghosts.min_max_hp", 10.0), p.max_hp * (1.0 - Tuning.f("ghosts.pickup_max_cut", 0.1)))
 	p.hp = minf(p.max_hp, p.hp + heal)

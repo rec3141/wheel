@@ -19,7 +19,7 @@ extends Realm
 ## and that counts as the Hold for the gate. Potions (core/supply.gd) come
 ## faster for healers; with merit >= hell.potion_glow_merit they glow (bleed).
 ##
-## Trap: every kill spawns two more demons in cells the player cannot see.
+## Trap: the k-th kill spawns F(k) more demons (1, 1, 2, 3, 5...) in cells the player cannot see.
 ## Blows land on Attack, Charge or Retreat (stance majority) and pass through
 ## Hold; an Absent player takes no damage, dissolves nothing, earns nothing.
 ##
@@ -599,7 +599,8 @@ func _on_killed(d: Dictionary) -> void:
 		return
 	kills += 1
 	Bus.emit(&"sfx", {"name": "demon_die", "pos": d.get("pos", Vector2.ZERO), "realm": w.realm_id})
-	var n := Tuning.i("hell.spawn_per_kill", 2)
+	# Fibonacci: the k-th kill of this life brings F(k) more (1, 1, 2, 3, 5, 8...).
+	var n := Fib.n(kills) if String(Tuning.v("hell.spawn_rule", "fibonacci")) == "fibonacci" else Tuning.i("hell.spawn_per_kill", 2)
 	var made := 0
 	for p in _hidden_spawn_cells(n):
 		if w.of_kind(&"pursuer").size() >= Tuning.i("hell.max_demons", 40):
@@ -609,7 +610,7 @@ func _on_killed(d: Dictionary) -> void:
 		made += 1
 	Bus.emit(&"demons_multiplied", {"killed": d.get("id", -1), "spawned": made, "realm": w.realm_id})
 	if made > 0:
-		Bus.emit(&"cue", {"name": "demon_howl", "text": "two more howl" if made == 2 else "more howl"})
+		Bus.emit(&"cue", {"name": "demon_howl", "text": "another howls" if made == 1 else ("%d more howl" % made)})
 
 ## `n` floor cells the player cannot see right now, reachable through open
 ## doors, spawn_min..spawn_max cells away. Cells in slots with spatial trust

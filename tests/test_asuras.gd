@@ -70,7 +70,8 @@ func test_attack_on_surrendered_adds_pip_and_rank() -> void:
 	eq(r.pips, 1, "Attack on the surrendered soldier adds a bond pip")
 	check(not s.alive, "and it dies")
 	eq(r.rank, 2, "fighting on raises rank")
-	eq(r.soldiers(r.wave).size(), 3, "another wave")
+	eq(r.soldiers(r.wave).size(), r.wave_size(r.wave), "another, bigger wave (Fibonacci)")
+	eq(r.wave_size(2), 5, "wave 2 has F(5) = 5 soldiers")
 	check(r.surrendered == null, "the surrender is gone")
 	w.teardown()
 

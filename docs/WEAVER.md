@@ -106,3 +106,28 @@ All tests run against `mock.gd`; no network in CI. Schema tests: every canned ou
 mutated outputs rejected (unknown primitive, out-of-range number, too-long text, missing exit).
 Budget tests: interventions respect spatial trust and the per-life cap. Replay test: a logged
 intervention re-applies at the same tick.
+
+## Implementation notes (as built)
+
+- Files: `weaver/*.gd`, `realms/generated.gd`, `ui/weaver_settings.gd`, `data/weaver/system_prompt.md`
+  (frozen), `data/weaver/vocabulary.json` (every enum the tools offer), `data/tuning.json` "weaver".
+  Output types: `docs/WEAVER_SCHEMA.md`. Tests: `tests/test_weaver.gd` (mock only, no network).
+- Request: `POST https://api.anthropic.com/v1/messages`, headers `content-type: application/json`,
+  `x-api-key`, `anthropic-version: 2026-10-21`, `anthropic-beta: server-side-fallback-2026-07-01`
+  (only with `"fallbacks": "default"`, i.e. models that support it), and in a web export
+  `anthropic-dangerous-direct-browser-access: true` (the API's CORS opt-in; the key then lives in
+  the player's own browser, acceptable for BYOK; organizations with zero data retention get a
+  401 "CORS requests are not allowed", shown in settings). Body: `model`, `max_tokens` (4000 live,
+  16000 authoring), `system` = one text block with `cache_control: ephemeral`, `tools` (strict,
+  all-required schemas), `tool_choice: {type: auto}`, `output_config.effort` (`low` live, `high`
+  authoring), one user message with the job line and the digest. No `thinking` (adaptive by
+  default), no temperature/top_p, no prefill. Tools differ per job, so each job kind has its
+  own cached prefix; `usage.cache_read_input_tokens` shows in the settings screen.
+- Reply: `stop_reason` first (`refusal` -> dropped with the stop_details category; `max_tokens` ->
+  dropped), then the `tool_use` block (thinking and fallback blocks skipped). 429/408/409/5xx and
+  network errors retry with backoff (retry-after honoured, weaver.max_retries); 400/403/404/413
+  never; 401 = "key rejected" in the settings status.
+- Runs through `World.tick_hooks` (safe point) and the Bus; Game exposes `variant_source`
+  (set by the Weaver) and draws a variant in `begin_life` via `Router.pick_variant`.
+- Keys: F9 anywhere, W in the pause menu, the WEAVER touch button under INFO. Screenshot:
+  `tools/shot.sh sandbox out.png 0 40 7 -- --weaver_ui demo` (mock on, one mock request).

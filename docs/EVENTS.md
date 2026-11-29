@@ -89,6 +89,13 @@ Realm fields read by render/HUD: gods `realm.melt` (0..1), `realm.melt_stage` (0
 | phone_checked | humans | id, realm (karma: absorption, craving) |
 | sat_down | humans | realm. Sitting beneath the tree; the finale follows |
 | retry | Game.retry | realm, tries (consecutive), cost (merit spent). Karma row "retry" (default + realm) is applied by Game, not by the generic table lookup |
+| weaver_request | Weaver | job, kind (synchronicity, author), mock. A request left (or the mock answered) |
+| weaver_applied | Weaver | kind (intervention, variant, body), tick, spec, + intervention: life_seed, realm, entity?, pos?, text?, replay? / variant: id, realm / body: id. Logged for deterministic replay (docs/WEAVER_SCHEMA.md) |
+| weaver_dropped | Weaver | job, kind?, reason (no_op, invalid answer, budget, stale, refusal, HTTP error...) |
+| weaver_variant | Game.begin_life | realm, variant, life. A Weaver variant was drawn for this birth |
+| weaver_text | Weaver | text, where (wall, whisper), pos (Vector2, the wall cell ahead), realm. hud_message is its visual twin; render may write it on the wall |
+| bleed_on | Weaver | id, realm. An authored bleed variant was enabled (Game.flags.bleed[realm]) |
+| gate_opened | realms/generated.gd | by (exit type), variant, realm. Karma key "gate_opened" |
 
 Cue names (flow): bardo `bardo_chord`, `bardo_clarity`; humans `phone_buzz` (+ id, pos), `cough`; finale `mara_army`, `earth_rings`; practice `breath_in`, `breath_out`.
 Life end causes (flow): `secret_door` (finale -> hell), `finale` (run over); bardo end_info carries `bardo` (why the roll happened: held the white light, pursued the smoky light, turned from the white light, the interval closed, breath practice).

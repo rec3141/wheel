@@ -22,7 +22,7 @@
     "fast_weight": 0.6, "slow_weight": 0.4, "merit_scale": 1.0
   },
   "routing": {
-    "temperature": 0.6,
+    "temperature": 0.6, "_temperature": "effective T = temperature / clamp(|karma vector|, vector_floor, 1): a faint vector rolls near-randomly", "vector_floor": 0.08, "fib_bias": 1.0, "_fib_bias": "prior weight per realm = F(depth)^fib_bias, deepest realm highest (data/routing.json depth_order)",
     "human_gate_responsiveness": 0.35, "poison_dominance": 0.55
   },
   "pig": { "unseen_seconds": 8.0, "telegraph_seconds": 20.0 },
@@ -44,7 +44,7 @@
   "hell": {
     "initial_demons": 3, "demon_speed": 2.6, "demon_weave_amp": 1.1, "demon_damage": 12.0,
     "hold_seconds": 0.8, "gun_damage": 1.0, "fire_cone_deg": 20.0, "muzzle_seconds": 0.12,
-    "spawn_per_kill": 2, "spawn_min_cells": 4, "spawn_max_cells": 14, "kill_spawn_cost": 0.35, "max_demons": 40,
+    "spawn_rule": "fibonacci", "spawn_per_kill": 2, "spawn_min_cells": 4, "spawn_max_cells": 14, "kill_spawn_cost": 0.35, "max_demons": 40,
     "gate_area_cells": 2,
     "kneel_after_kills": 2, "kneel_range": 10.0, "kneel_seconds": 4.0, "kneel_probe_seconds": 3.0,
     "kneel_recent_shot": 1.5,

@@ -70,10 +70,14 @@ func setup() -> void:
 	_emit_board()
 	Bus.emit(&"bonds", {"pips": pips, "max": Tuning.i("asuras.bond_pips", 5), "realm": w.realm_id})
 
+## Fibonacci waves: 3, 5, 8, 13... soldiers (F(wave + 3)).
+func wave_size(wv: int) -> int:
+	return Fib.n(wv + 3)
+
 func _spawn_wave() -> void:
 	wave += 1
 	var ms := w.level.markers("m")
-	for i in range(Tuning.i("asuras.soldiers_per_wave", 3)):
+	for i in range(wave_size(wave)):
 		if ms.is_empty():
 			break
 		var s := Soldier.new()
@@ -198,7 +202,7 @@ func _check_surrender() -> void:
 	if surrendered != null or not bystander_alive():
 		return
 	var left := soldiers(wave)
-	var n := Tuning.i("asuras.soldiers_per_wave", 3)
+	var n := wave_size(wave)
 	if left.size() == 1 and n > 1:
 		surrender(left[0])
 
