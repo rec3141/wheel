@@ -91,6 +91,9 @@ func begin_life(id: StringName) -> Dictionary:
 	life += 1
 	realm_visits[id] = realm_visits.get(id, 0) + 1
 	var rd := JsonUtil.load_dict("res://data/realms/%s.json" % id)
+	var variant := _pick_variant(id)   # Weaver variant drawn within the realm, {} = authored
+	if not variant.is_empty():
+		rd = variant["realm_data"]
 	_realm_karma = rd.get("karma", {})
 	practice = bool(rd.get("practice", false))
 	interlude = practice or bool(rd.get("interlude", false))
@@ -98,10 +101,30 @@ func begin_life(id: StringName) -> Dictionary:
 	recorder.start_life()
 	_last_t = 0.0
 	var fr: Dictionary = frustration.get(id, {"level": 0})
-	return {"life": life, "visit": realm_visits[id], "gates": gates.duplicate(),
+	var ctx := {"life": life, "visit": realm_visits[id], "gates": gates.duplicate(),
 		"frustration": fr.get("level", 0), "flags": flags, "karma": karma,
 		"entry": {"from": String(last_end.get("realm", "")), "cause": String(last_end.get("cause", "")),
 			"exit": String(last_end.get("exit", "")), "route": String(last_route.get("why", ""))}}
+	if not variant.is_empty():
+		ctx["realm_data"] = rd
+		ctx["realm_script"] = "res://realms/generated.gd"
+		ctx["variant"] = variant["id"]
+		Bus.emit(&"weaver_variant", {"realm": String(id), "variant": variant["id"], "life": life})
+	return ctx
+
+## Weaver hook (weaver/weaver.gd sets it): func(realm: String) -> Array of
+## {id, realm_data} variants eligible for a birth in that realm. The router
+## picks the realm; Router.pick_variant may then draw a variant within it.
+var variant_source: Callable = Callable()
+
+func _pick_variant(id: StringName) -> Dictionary:
+	if not variant_source.is_valid():
+		return {}
+	var cands: Array = variant_source.call(String(id))
+	var r := RandomNumberGenerator.new()
+	r.seed = life_seed() ^ 0x7a71
+	return Router.pick_variant(cands, r, int(realm_visits.get(id, 1)) - 1,
+		Tuning.f("weaver.variant_chance", 0.5), Tuning.i("weaver.variant_min_visits", 1))
 
 ## Decide what follows a finished life. Returns the next realm id, or &"" when
 ## the game is over.

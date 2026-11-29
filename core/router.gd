@@ -56,3 +56,13 @@ static func roll(k: Karma, gate_open: bool, rng: RandomNumberGenerator) -> Dicti
 		pick, o[pick] * 100.0, dom, k.blended(dom) if dom != "" else 0.0,
 		k.blended("responsiveness"), "open" if gate_open else "closed"]
 	return {"realm": pick, "odds": o, "why": why}
+
+## Within the realm the router picked, maybe draw one Weaver variant
+## (candidates: [{id, realm_data}]). Only after `min_visits` earlier visits,
+## with probability `chance`, uniformly among candidates. {} = authored realm.
+static func pick_variant(cands: Array, rng: RandomNumberGenerator, prior_visits: int, chance: float, min_visits: int) -> Dictionary:
+	if cands.is_empty() or prior_visits < min_visits:
+		return {}
+	if rng.randf() >= chance:
+		return {}
+	return cands[rng.randi_range(0, cands.size() - 1)]

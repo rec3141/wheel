@@ -41,7 +41,9 @@ func _init(id: StringName, seed_value: int, ctx: Dictionary = {}) -> void:
 	life_seed = seed_value
 	context = ctx
 	rng.seed = seed_value
-	data = JsonUtil.load_dict("res://data/realms/%s.json" % id)
+	# A Weaver variant arrives as validated realm data plus the generic
+	# interpreter (Game.begin_life); otherwise the realm's own JSON and script.
+	data = ctx["realm_data"] if ctx.get("realm_data") is Dictionary else JsonUtil.load_dict("res://data/realms/%s.json" % id)
 	Bus.time_source = func(): return time
 	level = Level.new(data.get("level", {}), rng)
 	player = PlayerState.new()
@@ -52,7 +54,7 @@ func _init(id: StringName, seed_value: int, ctx: Dictionary = {}) -> void:
 	player.speed_scale = float(mv.get("speed_scale", 1.0))
 	fov_scale = float(data.get("profile", {}).get("fov_deg", 75.0)) / Tuning.f("perception.fov_deg", 75.0)
 	director = Director.new(self)
-	var script_path := "res://realms/%s.gd" % id
+	var script_path := String(ctx.get("realm_script", "res://realms/%s.gd" % id))
 	realm = (load(script_path) if ResourceLoader.exists(script_path) else load("res://realms/realm.gd")).new()
 	realm.w = self
 	realm.data = data
@@ -151,7 +153,7 @@ func _try_tend() -> void:
 		Bus.emit(&"tend", {"id": best.id, "kind": best.kind, "archetype": best.archetype, "realm": realm_id})
 
 func damage_player(amount: float, source_id := -1) -> void:
-	if not player.alive or amount <= 0.0:
+	if not player.alive or amount <= 0.0 or Game.flags.get("dev_god", false):
 		return
 	player.damage(amount)
 	Bus.emit(&"player_hurt", {"amount": amount, "source": source_id, "hp": player.hp, "realm": realm_id})

@@ -1006,7 +1006,7 @@ def lm_wind(rng):
     return rumble_block(ins.wind(40.0, rng))
 
 
-@sound("lm_hum_low", "landmark", loop=True)
+@sound("lm_hum_low", "landmark", loop=True, q=2)  # tonal/clicky: q0 smears it
 def lm_hum_low(rng):
     """Hum: mains hum and a compressor cycle (on 18 s with 2 s ramps)."""
     L = 36.0
@@ -1016,7 +1016,7 @@ def lm_hum_low(rng):
     return rumble_block(0.6 * norm(ins.mains_hum(L, rng, 50.0)) + 0.4 * norm(bp(white(n, rng), 60, 300) * comp))
 
 
-@sound("lm_drone", "landmark", loop=True)
+@sound("lm_drone", "landmark", loop=True, q=2)  # tonal/clicky: q0 smears it
 def lm_drone(rng):
     """Drone: a dungchen pair at a soft level with slow formant drift."""
     def r(d):
@@ -1026,7 +1026,7 @@ def lm_drone(rng):
     return rumble_block(drone_loop(r, 26.0, 3.0))
 
 
-@sound("lm_bowl", "landmark", loop=True)
+@sound("lm_bowl", "landmark", loop=True, q=2)  # tonal/clicky: q0 smears it
 def lm_bowl(rng):
     """Bowl: rubbed bowl, slow beating."""
     L = 20.0
@@ -1471,7 +1471,7 @@ def breath_out(rng):
     return fade_edges(lp(x, 1800), 0.05, 0.2)
 
 
-@sound("lm_clock", "landmark", loop=True)
+@sound("lm_clock", "landmark", loop=True, q=2)  # tonal/clicky: q0 smears it
 def lm_clock(rng):
     """A clock: 1 Hz tick (3 kHz click + 600 Hz body), alternate ticks softer."""
     L = 20.0
@@ -1515,7 +1515,7 @@ def lm_night_wind(rng):
     return rumble_block(ins.wind(40.0, rng, lo=150, hi=700, whistle=True, gust_every=(10, 20)))
 
 
-@sound("lm_office_hum", "landmark", loop=True)
+@sound("lm_office_hum", "landmark", loop=True, q=2)  # tonal/clicky: q0 smears it
 def lm_office_hum(rng):
     """Office: 50 Hz hum, a fluorescent tube's 100 Hz buzz and air handling."""
     L = 30.0
@@ -1549,7 +1549,7 @@ def lm_practice_room_tone(rng):
     return rumble_block(norm(air) + db(-24) * norm(ins.mains_hum(L, rng, 50.0)))
 
 
-@sound("lm_bardo_drone", "landmark", loop=True)
+@sound("lm_bardo_drone", "landmark", loop=True, q=2)  # tonal/clicky: q0 smears it
 def lm_bardo_drone(rng):
     """Bardo gate: one chant voice with no articulation, low."""
     return rumble_block(drone_loop(lambda d: ins.chant(d, rng, f0=55.0, voices=1), 24.0, 3.0))
@@ -1563,3 +1563,77 @@ def lm_bardo_hush(rng):
     t = np.arange(n) / SR
     x = lp(brown(n, rng), 250) * (0.7 + 0.3 * np.sin(2 * np.pi * t / 7.5))
     return rumble_block(x)
+
+
+@sound("lash", "sfx")
+def lash(rng):
+    """A whip cracks over the one in the harness: a swish rising into a
+    sharp broadband crack, short room tail."""
+    n = n_of(0.6)
+    t = np.arange(n) / SR
+    swish = bp(white(n, rng), 600, 3000) * np.clip(t / 0.18, 0, 1) ** 2 * (t < 0.2)
+    crack = bp(white(n, rng), 1500, 12000) * np.exp(-np.maximum(t - 0.2, 0) / 0.004) * (t >= 0.2)
+    x = 0.4 * norm(swish) + norm(crack)
+    return fade_edges(reverb(x, 0.8, rng, mix=0.25)[:n], 0.005, 0.1)
+
+
+@sound("demon_whimper", "sfx")
+def demon_whimper(rng):
+    """A wounded demon whimpers: a thin voiced whine falling, with breath."""
+    n = n_of(1.3)
+    t = np.arange(n) / SR
+    f0 = 330.0 * (1.1 - 0.3 * t / 1.3) * (1 + 0.03 * smooth_noise(n, 9, rng))
+    F = ins.VOWELS["u"]
+    v = additive(f0, lambda k, fk: k ** -1.3 * resonance(fk, F[0], 100) * resonance(fk, F[1], 150) ** 0.5, 25, fmax=5000, rng=rng)
+    x = (norm(v) + 0.3 * norm(bp(white(n, rng), 800, 3000))) * env_adsr(n, 0.08, 0.3, 0.6, 0.5)
+    return fade_edges(x, 0.0, 0.1)
+
+
+@sound("harness_take", "sfx")
+def harness_take(rng):
+    """You take the harness: chain links and leather taking weight, a breath in."""
+    out = np.zeros(n_of(1.5))
+    for i in range(7):
+        ch = modal_bank(0.4, [(f, rng.uniform(0.3, 1.0), 0.15) for f in rng.uniform(1800, 6000, 5)], rng)
+        place(out, ch, 0.05 + i * 0.07 + rng.uniform(0, 0.03), rng.uniform(0.3, 0.8))
+    m = n_of(0.5)
+    creak = bp(white(m, rng), 200, 900) * np.hanning(m)
+    place(out, 0.8 * norm(creak) * np.max(np.abs(out)), 0.5)
+    place(out, 0.5 * norm(ins.nga(rng, 60.0, 0.5, t60=0.25, center=0.9, stick=False)) * np.max(np.abs(out)), 0.55)
+    return rumble_block(fade_edges(out, 0.0, 0.1))
+
+
+@sound("demon_healed", "sfx")
+def demon_healed(rng):
+    """The demon's wound closes and it lets go: a slow exhale over a warm,
+    rising consonant fifth (bowl-like, soft)."""
+    n = n_of(2.2)
+    t = np.arange(n) / SR
+    tone = sum(a * np.sin(phase_from_freq(f * (1 + 0.02 * np.clip(t / 1.0, 0, 1)))) for f, a in ((220.0, 1.0), (330.0, 0.6), (440.0, 0.25)))
+    breath = bp(white(n, rng), 300, 1500) * np.sin(np.pi * np.clip(t / 1.6, 0, 1)) ** 2
+    return fade_edges((0.6 * norm(tone) + 0.4 * norm(breath)) * env_adsr(n, 0.4, 0.3, 0.8, 1.0), 0.0, 0.2)
+
+
+@sound("ghost_carry", "sfx")
+def ghost_carry(rng):
+    """A bowl lifted and held: a soft ceramic clink and a short brush of cloth."""
+    out = np.zeros(n_of(1.0))
+    clink = modal_bank(0.8, [(f, a, t) for f, a, t in ((1870.0, 1.0, 0.5), (1870 * 2.7, 0.4, 0.25), (1870 * 5.1, 0.15, 0.1))], rng)
+    place(out, clink, 0.02, 0.6)
+    m = n_of(0.3)
+    place(out, 0.3 * norm(bp(white(m, rng), 1500, 6000)) * np.hanning(m) * np.max(np.abs(clink)), 0.15)
+    return fade_edges(out, 0.002, 0.1)
+
+
+@sound("ghost_given", "music1")
+def ghost_given(rng):
+    """The gift: a warm, filling tone. A bowl's rubbed tone whose harmonics
+    fill in one by one (h1, h2, h3 of 220 Hz) as if it were being filled."""
+    d = 4.5
+    n = n_of(d)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    for k, t0 in ((1, 0.0), (2, 0.6), (3, 1.2), (4, 1.8)):
+        e = np.clip((t - t0) / 1.0, 0, 1) ** 2
+        x += (1.0 / k) * e * (np.sin(2 * np.pi * 220.0 * k * t) + 0.8 * np.sin(2 * np.pi * (220.0 * k + 1.5) * t))
+    return fade_edges(x * env_adsr(n, 0.3, 0.2, 1.0, 1.5), 0.0, 0.2)

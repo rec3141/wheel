@@ -18,6 +18,7 @@ var _over := false
 var _script: InputScript
 var retry_prompt: RetryPrompt
 var audio: AudioDirector
+var dev_menu: DevMenu
 
 func _ready() -> void:
 	reader = InputReader.new()
@@ -45,6 +46,13 @@ func _ready() -> void:
 	retry_prompt.chosen.connect(_on_retry_choice)
 	ui.add_child(PauseMenu.new())
 	ui.add_child(BodyCard.new())
+	dev_menu = DevMenu.new()
+	dev_menu.main = self
+	dev_menu.enabled = bool(Tuning.v("dev.enabled", false)) if not args.has("dev") else String(args["dev"]) != "0"
+	ui.add_child(dev_menu)
+	touch.dev_enabled = dev_menu.enabled
+	touch.dev_toggled.connect(func(): dev_menu.toggle(); touch.visible = not dev_menu.visible)
+	dev_menu.closed.connect(func(): touch.visible = DisplayServer.is_touchscreen_available() or args.has("touch"))
 	if args.has("shot") and not args.has("overlay"):
 		overlay.visible = false
 	_script = InputScript.parse(String(args.get("script", "")))
@@ -68,6 +76,8 @@ func _ready() -> void:
 				if parts.size() == 2:
 					Game.flags[parts[0]] = parts[1]
 	start_life(first)
+	if args.has("devmenu"):
+		dev_menu.open()
 	if args.has("yaw"):
 		world.player.yaw = deg_to_rad(float(args["yaw"]))
 	# Debug: --spawn a,b,c places those sprites in a row in front of the player.
@@ -81,13 +91,27 @@ func _ready() -> void:
 			e.pos = world.player.pos + world.player.forward() * 4.0 + world.player.right() * off
 			world.spawn(e)
 
+var _argv := {}
+var _argv_ready := false
+
+## Command-line args after --, plus the page's ?key=value query in a web build
+## (e.g. https://.../wheel/?realm=gods&dev=1).
 func _args() -> Dictionary:
-	var out := {}
+	if _argv_ready:
+		return _argv
+	_argv_ready = true
 	var a := OS.get_cmdline_user_args()
 	for i in range(a.size() - 1):
 		if a[i].begins_with("--"):
-			out[a[i].substr(2)] = a[i + 1]
-	return out
+			_argv[a[i].substr(2)] = a[i + 1]
+	if OS.has_feature("web"):
+		var q = JavaScriptBridge.eval("window.location.search", true)
+		if q is String and q.length() > 1:
+			for kv in q.substr(1).split("&"):
+				var parts: PackedStringArray = kv.split("=")
+				if parts.size() == 2:
+					_argv[parts[0].uri_decode()] = parts[1].uri_decode()
+	return _argv
 
 func start_life(id: StringName) -> void:
 	if world:
@@ -104,7 +128,7 @@ func start_life(id: StringName) -> void:
 	Bus.emit(&"life_presented", {"realm": id})
 
 func _physics_process(dt: float) -> void:
-	if world == null or _over or retry_prompt.visible:
+	if world == null or _over or retry_prompt.visible or dev_menu.visible:
 		return
 	world.tick(_script.frame(world.tick_count) if _script else reader.sample(dt))
 	if world.ended:

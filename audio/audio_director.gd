@@ -110,6 +110,9 @@ func _ready() -> void:
 		if args[i] == "--audio-probe" and i + 1 < args.size():
 			_probe_frame = int(args[i + 1])
 			log_cuts = true
+			# latency probe: only the music stems are heard, so the cut is a clean drop
+			for b in ["Ambience", "Stingers", "Positional", "SFX", "UI"]:
+				AudioServer.set_bus_mute(AudioServer.get_bus_index(b), true)
 
 func _exit_tree() -> void:
 	Bus.unsubscribe_all(_on_event)
@@ -951,7 +954,11 @@ func _update_layers() -> void:
 	if _layers.is_empty():
 		return
 	var lc: Dictionary = realm_cfg.get("layers", {})
-	var decay := clampf(float(params.get(String(lc.get("param", "decay")), 0.0)), 0.0, 1.0)
+	# "param" may name several parameters; the strongest one drives decay
+	var pnames: Array = lc.get("param", "decay") if lc.get("param", "decay") is Array else [lc.get("param", "decay")]
+	var decay := 0.0
+	for pn in pnames:
+		decay = maxf(decay, clampf(float(params.get(String(pn), 0.0)), 0.0, 1.0))
 	var cut: Array = lc.get("cutoff", [12000.0, 1500.0])
 	var bi := AudioServer.get_bus_index("%s.layers" % String(w.realm_id))
 	if bi >= 0 and AudioServer.get_bus_effect_count(bi) > 0:

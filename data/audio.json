@@ -15,6 +15,10 @@
       { "on": "tend", "play": [ { "asset": "sfx_tend", "bus": "SFX", "gain_db": -6 } ] },
       { "on": "door_changed", "match": { "open": true }, "match_not": { "realm": ["asuras"] }, "play": [ { "asset": "sfx_door", "at": "cell" } ] },
       { "on": "ghost_pickup", "play": [ { "asset": "sfx_pickup", "bus": "SFX", "gain_db": -4 } ] },
+      { "on": "picked_up", "match_not": { "realm": ["ghosts"] }, "play": [ { "asset": "sfx_pickup", "bus": "SFX", "gain_db": -4 } ] },
+      { "on": "ghost_carry", "play": [ { "asset": "ghost_carry", "bus": "SFX" } ] },
+      { "on": "ghost_given", "play": [ { "asset": "ghost_given", "bus": "Music", "gain_db": -2 } ] },
+      { "on": "retry", "play": [ { "asset": "ui_select", "bus": "UI" } ] },
       { "on": "rival_shot", "play": [ { "asset": "sfx_shot_rival", "at": "pos" } ] },
       { "on": "hud_message", "play": [ { "asset": "ui_message", "bus": "UI", "gain_db": -8 } ] },
       { "on": "echo_click", "op": "echoes" }
@@ -33,6 +37,10 @@
       "ambush_slam": { "asset": "stinger_gate_slam", "bus": "Stingers", "pitch": 0.8 },
       "ambush_release": { "asset": "sfx_door" },
       "messenger_thanks": { "asset": "messenger_thanks", "gain_db": -3 },
+      "lash": { "asset": "lash", "at": "pos", "gain_db": -3 },
+      "demon_whimper": { "asset": "demon_whimper", "at": "pos" },
+      "harness_take": { "asset": "harness_take" },
+      "demon_healed": { "asset": "demon_healed", "gain_db": -3 },
       "asura_gunshot": { "asset": "asura_gunshot" },
       "asura_rival_shot": { "asset": "" },
       "asura_door": { "asset": "asura_door" },
@@ -105,7 +113,8 @@
       "states": {
         "explore": { "stems": { "fire": 0, "chug": -3, "bass": -6 }, "fade": 1.0 },
         "riff": { "stems": { "fire": -4, "riff": 0, "drums": 0, "bass": -2 }, "fade": 0.15 },
-        "falter": { "stems": { "fire": -6, "bass": -14 }, "fade": 0.0, "fades": { "fire": 0.3, "bass": 0.3 } },
+        "falter": { "stems": { "fire": -6, "chug": -12, "bass": -14 }, "fade": 0.0, "fades": { "fire": 0.3, "chug": 0.3, "bass": 0.3 } },
+        "silence": { "stems": { "fire": -6 }, "fade": 1.0 },
         "cut": {
           "stems": { "fire": -12, "chant": -22 }, "fade": 0.0, "fades": { "fire": 0.3, "chant": 2.0 },
           "enter": [ { "asset": "hell_drilbu", "delay": 0.15, "gain_db": -6 } ],
@@ -116,7 +125,8 @@
       "rules": [
         { "on": "music", "match": { "cue": "riff_falter" }, "to": "falter" },
         { "on": "music", "match": { "cue": "riff_cut" }, "to": "cut" },
-        { "on": "music", "match": { "cue": ["riff_start", "riff_resume"] }, "to": "riff" }
+        { "on": "music", "match": { "cue": ["riff_start", "riff_resume"] }, "to": "riff" },
+        { "on": "music", "match": { "cue": "silence" }, "to": "silence" }
       ]
     },
     "ghosts": {
@@ -229,7 +239,7 @@
           { "asset": "god_silnyen", "gap": [10.0, 30.0], "pitch": [1.0], "gain_db": -20, "drop_at": 0.2 },
           { "asset": "god_tree", "gap": [20.0, 40.0], "pitch": [1.0], "gain_db": -10, "drop_at": 0.5 }
         ],
-        "param": "decay", "detune_cents": 25.0, "cutoff": [12000.0, 1500.0]
+        "param": ["decay", "melt"], "detune_cents": 25.0, "cutoff": [12000.0, 1500.0]
       },
       "param_gain": [ { "stem": "sour", "param": "decay", "db": [-60.0, -10.0] }, { "stem": "drone", "param": "decay", "db": [0.0, -8.0] } ],
       "start": "bliss",
@@ -246,6 +256,7 @@
       "rules": [
         { "on": "light", "param": { "name": "decay", "field": "value", "map": [1.0, 0.0, 0.25, 1.0] } },
         { "on": "music", "match": { "param": "decay" }, "param": { "name": "decay", "field": "value" } },
+        { "on": "music", "match": { "cue": "gods_deepen" }, "param": { "name": "melt", "field": "stage", "map": [0.0, 0.0, 3.0, 0.75] } },
         { "on": "ledger_write", "match": { "kind": "garland" }, "from": ["bliss"], "to": "reveal" },
         { "on": "music", "match": { "cue": "gods_fade" }, "to": "fall" },
         { "on": "music", "match": { "cue": "gods_layers" }, "from": ["fall"], "to": "bliss" }

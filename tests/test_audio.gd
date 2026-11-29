@@ -24,7 +24,8 @@ func test_riff_cut_switches_state_immediately() -> void:
 	eq(m.state, "falter", "first Hold: state changes inside handle()")
 	var c := _state_cmd(cmds)
 	check(not c.is_empty(), "a state command comes back synchronously")
-	for stem in ["riff", "drums", "chug"]:
+	check(float(c["gains"]["chug"]) <= -10.0, "only the thin chug layer is left, low")
+	for stem in ["riff", "drums"]:
 		check(float(c["gains"][stem]) <= -79.0, "%s is silenced" % stem)
 		check(float(c["fades"].get(stem, c["fade"])) <= 0.025, "%s fade is 25 ms or less" % stem)
 	eq(m.pending_states().size(), 0, "nothing is queued for the next bar")
@@ -112,6 +113,7 @@ func test_director_cuts_on_the_same_frame() -> void:
 	Bus.emit(&"music", {"cue": "riff_falter", "realm": "hell"})
 	check(riff.player.volume_db <= -79.0, "riff volume is down before emit() returns (%.1f dB)" % riff.player.volume_db)
 	check((d.stems["drums"] as AudioDirector.Stem).player.volume_db <= -79.0, "drums cut with it")
+	check((d.stems["chug"] as AudioDirector.Stem).target < 0.3, "the thin layer heads for -12 dB")
 	eq(String(d.last_cut.get("state", "")), "falter", "the cut is logged for latency measurement")
 	check(int(d.last_cut.get("handled_usec", 0)) - int(d.last_cut.get("event_usec", 0)) < 20000, "handled within 20 ms of wall time")
 	Bus.emit(&"totally_unknown", {})

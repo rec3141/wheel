@@ -6,6 +6,9 @@ extends RefCounted
 ## Echo clips and signatures extend this (see core/echo.gd, core/signatures.gd).
 
 const SKIP := [&"second", &"trust_spent"]
+## Logged but never "novel": the Weaver's own bookkeeping must not count as
+## the player discovering something (it would lower frustration).
+const QUIET := [&"weaver_applied", &"weaver_dropped", &"weaver_variant", &"weaver_request"]
 
 var life_log: Array = []           ## this life
 var all_logs: Array = []           ## previous lives (trimmed)
@@ -29,7 +32,7 @@ func on_event(name: StringName, d: Dictionary, life: int) -> void:
 	var key := String(name)
 	if name == &"stance":
 		key = "stance:%s:%s" % [d["stance"], d.get("kind", "")]
-	if not event_types_seen.has(key):
+	if not event_types_seen.has(key) and not QUIET.has(name):
 		event_types_seen[key] = life
 		Bus.emit(&"novel_event", {"key": key})
 	if name == &"entered_chunk":

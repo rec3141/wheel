@@ -156,5 +156,6 @@
     "unseen_min_cells": 4, "unseen_max_cells": 9, "near_cells": 2,
     "max_pursuers": 12, "gate_radius": 1.0, "light_drift": 0.4,
     "sent_log": 12, "digest_events": 16, "digest_ledger": 6, "digest_lives": 8
-  }
+  },
+  "dev": { "enabled": true, "_doc": "dev menu (F2/` or touch DEV): realm skip, karma, merit, god mode. Turn off for a release build." }
 }

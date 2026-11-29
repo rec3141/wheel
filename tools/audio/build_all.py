@@ -53,7 +53,7 @@ TARGETS = {
     "ui": -26.0,
 }
 CEILING_WAV = -1.0      # dBTP
-CEILING_OGG = -1.5      # dBTP before encoding: Vorbis overshoots 0.5-1 dB
+CEILING_OGG = -2.0      # dBTP before encoding: Vorbis overshoots 0.5-1 dB
 MAX_LIMIT_DB = 4.0      # never squash more than this; report the shortfall instead
 SR = 44100
 
@@ -208,7 +208,7 @@ def build_one(name, use_ogg=True):
         wav_tmp = Path(td) / f"{name}.wav"
         written = write_wav(wav_tmp, x, sr)
         if ogg:
-            dec = encode_ogg(wav_tmp, OUT / f"{name}.ogg", QUALITY.get(cat, 4))
+            dec = encode_ogg(wav_tmp, OUT / f"{name}.ogg", spec["meta"].get("q", QUALITY.get(cat, 4)))
             (OUT / f"{name}.wav").unlink(missing_ok=True)
             (OUT / f"{name}.wav.import").unlink(missing_ok=True)
             entry["file"] = f"{name}.ogg"

@@ -7,6 +7,8 @@ extends Control
 ## touchscreens, or with the --touch command-line flag.
 
 signal overlay_toggled
+signal dev_toggled
+var dev_enabled := false
 
 const STICK_R := 90.0
 var move := Vector2.ZERO
@@ -38,12 +40,15 @@ func _buttons() -> Dictionary:
 	var s := get_viewport_rect().size
 	var r := s.y * 0.11
 	s.y -= 64.0   # keep clear of the HUD status bar
-	return {
+	var b := {
 		"fire": [Vector2(s.x - r * 1.5, s.y - r * 1.6), r * 1.15, Color(0.75, 0.12, 0.1), "FIRE"],
 		"use": [Vector2(s.x - r * 3.9, s.y - r * 1.2), r * 0.85, Color(0.15, 0.55, 0.25), "USE"],
 		"run": [Vector2(s.x - r * 1.6, s.y - r * 4.2), r * 0.8, Color(0.25, 0.3, 0.6), "RUN"],
 		"menu": [Vector2(r * 0.9, r * 0.9), r * 0.55, Color(0.2, 0.3, 0.6), "INFO"],
 	}
+	if dev_enabled:
+		b["dev"] = [Vector2(r * 2.3, r * 0.9), r * 0.55, Color(0.55, 0.4, 0.1), "DEV"]
+	return b
 
 func _hit_button(p: Vector2) -> String:
 	var b := _buttons()
@@ -105,6 +110,9 @@ func _press(b: String, down: bool) -> void:
 		"menu":
 			if down:
 				overlay_toggled.emit()
+		"dev":
+			if down:
+				dev_toggled.emit()
 
 func _draw() -> void:
 	var b := _buttons()
