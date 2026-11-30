@@ -15,13 +15,13 @@ Statuses: `todo` · `concept` (image made, awaiting check) · `generated` (GLB m
 
 | ID | Realm | Priority | Status | Notes |
 | --- | --- | --- | --- | --- |
-| `airavata_base` | gods | P1 | todo | |
-| `lotus_open` | gods | P1 | todo | |
-| `lotus_bud` | gods | P1 | todo | |
-| `deva_dancer_a` | gods | P1 | todo | |
-| `deva_dancer_b` | gods | P1 | todo | |
+| `airavata_base` | gods | P1 | registered | Tuskless by design: the game builds 7 tusks per head (heaven_notes P28). Concept tusks removed with Qwen-Image-Edit-2511. |
+| `lotus_open` | gods | P1 | registered | Tiny tears on a few inner petals. |
+| `lotus_bud` | gods | P1 | registered | |
+| `deva_dancer_a` | gods | P1 | registered | Forehead mark painted out of the concept. |
+| `deva_dancer_b` | gods | P1 | registered | Forehead mark painted out of the concept. |
 | `deva_dancer_c` | gods | P2 | todo | |
-| `mandarava_garland` | gods | P1 | todo | |
+| `mandarava_garland` | gods | P1 | registered | TRELLIS laid it flat: `up_axis` +z. Two tiny specks off the ends. |
 | `vina_flying` | gods | P2 | todo | |
 | `flute_flying` | gods | P2 | todo | |
 | `waist_drum_flying` | gods | P2 | todo | |
