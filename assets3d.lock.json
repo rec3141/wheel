@@ -1,6 +1,103 @@
 {
  "version": 1,
  "assets": {
+  "airavata_base": {
+   "source": "generated",
+   "source_id": "2026-11-30 pipeline 1024_cascade, seed 42, texture 2048, BAKE_MAX_FACES 120000; concept seed 5, edited (edit seed 1)",
+   "kind": "generated",
+   "title": "Airāvata, Indra's elephant, base body",
+   "page": "",
+   "licence": "CC0-1.0",
+   "licence_seen": "provider terms https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE grant output rights: owned; dedicated CC0 by the project",
+   "authors": [
+    "Wheel"
+   ],
+   "attribution": "Airāvata, Indra's elephant, base body, generated with TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT) (2026-11-30)",
+   "realms": [
+    "gods"
+   ],
+   "res": {
+    "desktop": "src",
+    "web": null
+   },
+   "files": {
+    "src": {
+     "archive": null,
+     "items": [
+      {
+       "path": "model.glb",
+       "role": "model",
+       "url": "https://github.com/rec3141/wheel/releases/download/assets3d-generated/airavata_base.glb",
+       "sha256": "85891936840cf79da42ecb81360feee7caf41fb2f0a3631ef4e553c2b17819d2",
+       "size": 15270284
+      }
+     ]
+    }
+   },
+   "meta": {
+    "title": "Airāvata, Indra's elephant, base body",
+    "provider": "TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT)",
+    "provider_job": "2026-11-30 pipeline 1024_cascade, seed 42, texture 2048, BAKE_MAX_FACES 120000; concept seed 5, edited (edit seed 1)",
+    "prompt": "a mythical white elephant with seven tusks: seven long curved ivory tusks spread from its mouth like an open fan, three on the left, three on the right and one in the centre, forming a wide crescent in front of its head. The elephant stands calmly, four legs planted, trunk curling down between the tusks, draped in a net of gold and pearls with jewelled tassels, a gold and coral headdress, a saddle cloth of lapis brocade, designed after Tibetan thangka painting: mineral pigments (lapis blue, malachite green, cinnabar red, orpiment yellow), fine gold line ornament, jewelled detail, idealised and serene, rendered as a physical sculpted object with real materials, studio product shot. The whole elephant from trunk to tail, all four legs and feet visible, all seven tusks clearly visible. One object only, the whole object in frame and centred with margin around it, three-quarter front view from slightly above, soft even studio lighting with no hard shadows, plain light grey seamless background, no text, no watermark, no other objects.",
+    "concept_model": "Z-Image-Turbo (Tongyi-MAI, Apache-2.0) via mflux v0.24.0 (MIT), 1024x1024, 9 steps, seed 5",
+    "date": "2026-11-30",
+    "terms_url": "https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE",
+    "output_rights": "owned",
+    "plan": "local",
+    "up_axis": "+y",
+    "yaw_deg": 180.0,
+    "target_height_m": 9.0,
+    "pivot": "bottom_center",
+    "tri_budget": 120000,
+    "max_texture": 2048,
+    "realms": [
+     "gods"
+    ],
+    "web": false,
+    "concept_edit": "Qwen-Image-Edit-2511 (Qwen, Apache-2.0) via mflux v0.24.0 (MIT), 8-bit, 20 steps, guidance 4.0, edit seed 1, on concept seed 5. Edit prompt: Remove all of the elephant's tusks. The elephant has no tusks at all: where the tusks were, show the smooth white skin of its upper lip and cheeks around the base of the trunk. Keep everything else exactly the same: the elephant's body, pose, trunk, ears, ornaments, headdress, saddle cloth, colours, the soft studio lighting and the plain light grey background.",
+    "notes": "Tuskless by design: the game builds seven tusks per head procedurally, with their lotus tanks (docs/screens/heaven_notes.md, P28). Z-Image drew two tusks on every concept, so they were edited out.",
+    "normalise": {
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 180.0,
+     "scale": 10.532455,
+     "offset": [
+      0.000549,
+      4.496869,
+      0.001968
+     ],
+     "size_m": [
+      5.927,
+      9.0,
+      10.5432
+     ]
+    },
+    "validated": {
+     "triangles": 115495,
+     "textures": [
+      {
+       "name": "image0",
+       "w": 2048,
+       "h": 2048,
+       "format": "png"
+      },
+      {
+       "name": "image1",
+       "w": 2048,
+       "h": 2048,
+       "format": "png"
+      }
+     ],
+     "tri_budget": 120000,
+     "max_texture": 2048,
+     "date": "2026-11-30"
+    },
+    "licence": "CC0-1.0"
+   }
+  },
   "asphalt": {
    "source": "polyhaven",
    "source_id": "asphalt_02",
@@ -163,6 +260,198 @@
     "albedo": "#8c8a85",
     "roughness": 0.8,
     "metallic": 0.0
+   }
+  },
+  "deva_dancer_a": {
+   "source": "generated",
+   "source_id": "2026-11-30 pipeline 1024_cascade, seed 42, texture 2048, BAKE_MAX_FACES 60000; concept seed 4",
+   "kind": "generated",
+   "title": "Deva dancer, pose A",
+   "page": "",
+   "licence": "CC0-1.0",
+   "licence_seen": "provider terms https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE grant output rights: owned; dedicated CC0 by the project",
+   "authors": [
+    "Wheel"
+   ],
+   "attribution": "Deva dancer, pose A, generated with TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT) (2026-11-30)",
+   "realms": [
+    "gods"
+   ],
+   "res": {
+    "desktop": "src",
+    "web": "src"
+   },
+   "files": {
+    "src": {
+     "archive": null,
+     "items": [
+      {
+       "path": "model.glb",
+       "role": "model",
+       "url": "https://github.com/rec3141/wheel/releases/download/assets3d-generated/deva_dancer_a.glb",
+       "sha256": "52b619676a2a36b4b7917da9f42e8684cd2484af21737e40020f05f06f78f52a",
+       "size": 13970696
+      }
+     ]
+    }
+   },
+   "meta": {
+    "title": "Deva dancer, pose A",
+    "provider": "TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT)",
+    "provider_job": "2026-11-30 pipeline 1024_cascade, seed 42, texture 2048, BAKE_MAX_FACES 60000; concept seed 4",
+    "prompt": "a graceful celestial dancer of the gods, a slender young man, crowned with a gold and jewel diadem, long dark hair, bare-chested with jewelled necklaces and armlets, a long silk skirt of malachite green with gold brocade, a long silk scarf floating in curves around the arms, dancing pose: one arm raised holding a flower, weight on one leg, serene face, eyes half closed, designed after Tibetan thangka painting: mineral pigments (lapis blue, malachite green, cinnabar red, orpiment yellow), fine gold line ornament, jewelled detail, idealised and serene, rendered as a physical sculpted object with real materials, studio product shot. A dignified full-length figure from crown to bare feet, standing on nothing. One object only, the whole object in frame and centred with margin around it, three-quarter view from slightly above, soft even studio lighting with no hard shadows, plain light grey seamless background, no text, no watermark, no other objects.",
+    "concept_model": "Z-Image-Turbo (Tongyi-MAI, Apache-2.0) via mflux v0.24.0 (MIT), 1024x1024, 9 steps, seed 4",
+    "date": "2026-11-30",
+    "terms_url": "https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE",
+    "output_rights": "owned",
+    "plan": "local",
+    "up_axis": "+y",
+    "yaw_deg": 180.0,
+    "target_height_m": 1.9,
+    "pivot": "bottom_center",
+    "tri_budget": 60000,
+    "max_texture": 2048,
+    "realms": [
+     "gods"
+    ],
+    "web": true,
+    "concept_edit": "a small red forehead mark (reads as an urna, which the sensitivity rules forbid) painted out of the concept with a skin-tone fill before TRELLIS",
+    "normalise": {
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 180.0,
+     "scale": 1.89887,
+     "offset": [
+      0.000554,
+      0.950417,
+      -0.010379
+     ],
+     "size_m": [
+      1.3339,
+      1.9,
+      0.5687
+     ]
+    },
+    "validated": {
+     "triangles": 57865,
+     "textures": [
+      {
+       "name": "image0",
+       "w": 2048,
+       "h": 2048,
+       "format": "png"
+      },
+      {
+       "name": "image1",
+       "w": 2048,
+       "h": 2048,
+       "format": "png"
+      }
+     ],
+     "tri_budget": 60000,
+     "max_texture": 2048,
+     "date": "2026-11-30"
+    },
+    "licence": "CC0-1.0"
+   }
+  },
+  "deva_dancer_b": {
+   "source": "generated",
+   "source_id": "2026-11-30 pipeline 1024_cascade, seed 42, texture 2048, BAKE_MAX_FACES 60000; concept seed 4",
+   "kind": "generated",
+   "title": "Deva dancer, pose B",
+   "page": "",
+   "licence": "CC0-1.0",
+   "licence_seen": "provider terms https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE grant output rights: owned; dedicated CC0 by the project",
+   "authors": [
+    "Wheel"
+   ],
+   "attribution": "Deva dancer, pose B, generated with TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT) (2026-11-30)",
+   "realms": [
+    "gods"
+   ],
+   "res": {
+    "desktop": "src",
+    "web": "src"
+   },
+   "files": {
+    "src": {
+     "archive": null,
+     "items": [
+      {
+       "path": "model.glb",
+       "role": "model",
+       "url": "https://github.com/rec3141/wheel/releases/download/assets3d-generated/deva_dancer_b.glb",
+       "sha256": "8f85f9ab87e98458b087338ee75fee15bba04c4e24bd8aca209f64ef2bfc187b",
+       "size": 13904684
+      }
+     ]
+    }
+   },
+   "meta": {
+    "title": "Deva dancer, pose B",
+    "provider": "TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT)",
+    "provider_job": "2026-11-30 pipeline 1024_cascade, seed 42, texture 2048, BAKE_MAX_FACES 60000; concept seed 4",
+    "prompt": "a graceful celestial dancer of the gods, a slender young man, crowned with a gold and jewel diadem, long dark hair, bare-chested with jewelled necklaces and armlets, a long silk skirt of lapis blue with gold brocade, a long silk scarf floating in curves around the arms, dancing pose: both arms out, turning, serene face, eyes half closed, designed after Tibetan thangka painting: mineral pigments (lapis blue, malachite green, cinnabar red, orpiment yellow), fine gold line ornament, jewelled detail, idealised and serene, rendered as a physical sculpted object with real materials, studio product shot. A dignified full-length figure from crown to bare feet, standing on nothing. One object only, the whole object in frame and centred with margin around it, three-quarter view from slightly above, soft even studio lighting with no hard shadows, plain light grey seamless background, no text, no watermark, no other objects.",
+    "concept_model": "Z-Image-Turbo (Tongyi-MAI, Apache-2.0) via mflux v0.24.0 (MIT), 1024x1024, 9 steps, seed 4",
+    "date": "2026-11-30",
+    "terms_url": "https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE",
+    "output_rights": "owned",
+    "plan": "local",
+    "up_axis": "+y",
+    "yaw_deg": 90.0,
+    "target_height_m": 1.9,
+    "pivot": "bottom_center",
+    "tri_budget": 60000,
+    "max_texture": 2048,
+    "realms": [
+     "gods"
+    ],
+    "web": true,
+    "concept_edit": "a small red forehead mark (reads as an urna, which the sensitivity rules forbid) painted out of the concept with a skin-tone fill before TRELLIS",
+    "normalise": {
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 90.0,
+     "scale": 1.898937,
+     "offset": [
+      -0.014167,
+      0.950163,
+      -0.008899
+     ],
+     "size_m": [
+      1.5117,
+      1.9,
+      0.7288
+     ]
+    },
+    "validated": {
+     "triangles": 59695,
+     "textures": [
+      {
+       "name": "image0",
+       "w": 2048,
+       "h": 2048,
+       "format": "png"
+      },
+      {
+       "name": "image1",
+       "w": 2048,
+       "h": 2048,
+       "format": "png"
+      }
+     ],
+     "tri_budget": 60000,
+     "max_texture": 2048,
+     "date": "2026-11-30"
+    },
+    "licence": "CC0-1.0"
    }
   },
   "foliage_ground": {
@@ -768,6 +1057,291 @@
     "albedo": "#1f3f8f",
     "roughness": 0.25,
     "metallic": 0.0
+   }
+  },
+  "lotus_bud": {
+   "source": "generated",
+   "source_id": "2026-11-30 pipeline 512, seed 42, texture 1024, BAKE_MAX_FACES 15000; concept seed 2",
+   "kind": "generated",
+   "title": "Lotus bud on its stalk",
+   "page": "",
+   "licence": "CC0-1.0",
+   "licence_seen": "provider terms https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE grant output rights: owned; dedicated CC0 by the project",
+   "authors": [
+    "Wheel"
+   ],
+   "attribution": "Lotus bud on its stalk, generated with TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT) (2026-11-30)",
+   "realms": [
+    "gods"
+   ],
+   "res": {
+    "desktop": "src",
+    "web": "src"
+   },
+   "files": {
+    "src": {
+     "archive": null,
+     "items": [
+      {
+       "path": "model.glb",
+       "role": "model",
+       "url": "https://github.com/rec3141/wheel/releases/download/assets3d-generated/lotus_bud.glb",
+       "sha256": "fc1c2f76ad3fcca6bd98be821f10c1dd28d3e1e133c0a709c1e02124cc3d8da4",
+       "size": 2708280
+      }
+     ]
+    }
+   },
+   "meta": {
+    "title": "Lotus bud on its stalk",
+    "provider": "TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT)",
+    "provider_job": "2026-11-30 pipeline 512, seed 42, texture 1024, BAKE_MAX_FACES 15000; concept seed 2",
+    "prompt": "a single closed lotus bud on a tall smooth green stalk, petals pale pink with gold edges, slightly parted at the tip, one round lotus leaf at the base of the stalk, designed after Tibetan thangka painting: mineral pigments (lapis blue, malachite green, cinnabar red, orpiment yellow), fine gold line ornament, jewelled detail, idealised and serene, rendered as a physical sculpted object with real materials, studio product shot. One object only, the whole object in frame and centred with margin around it, three-quarter view from slightly above, soft even studio lighting with no hard shadows, plain light grey seamless background, no text, no watermark, no other objects.",
+    "concept_model": "Z-Image-Turbo (Tongyi-MAI, Apache-2.0) via mflux v0.24.0 (MIT), 1024x1024, 9 steps, seed 2",
+    "date": "2026-11-30",
+    "terms_url": "https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE",
+    "output_rights": "owned",
+    "plan": "local",
+    "up_axis": "+y",
+    "yaw_deg": 0,
+    "target_height_m": 1.6,
+    "pivot": "bottom_center",
+    "tri_budget": 15000,
+    "max_texture": 1024,
+    "realms": [
+     "gods"
+    ],
+    "web": true,
+    "normalise": {
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0,
+     "scale": 1.60161,
+     "offset": [
+      0.013501,
+      0.802836,
+      0.000238
+     ],
+     "size_m": [
+      0.8819,
+      1.6,
+      0.8671
+     ]
+    },
+    "validated": {
+     "triangles": 14540,
+     "textures": [
+      {
+       "name": "image0",
+       "w": 1024,
+       "h": 1024,
+       "format": "png"
+      },
+      {
+       "name": "image1",
+       "w": 1024,
+       "h": 1024,
+       "format": "png"
+      }
+     ],
+     "tri_budget": 15000,
+     "max_texture": 1024,
+     "date": "2026-11-30"
+    },
+    "licence": "CC0-1.0"
+   }
+  },
+  "lotus_open": {
+   "source": "generated",
+   "source_id": "2026-11-30 pipeline 1024_cascade, seed 42, texture 2048, BAKE_MAX_FACES 40000; concept seed 1",
+   "kind": "generated",
+   "title": "Lotus, fully open, a seat for a god",
+   "page": "",
+   "licence": "CC0-1.0",
+   "licence_seen": "provider terms https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE grant output rights: owned; dedicated CC0 by the project",
+   "authors": [
+    "Wheel"
+   ],
+   "attribution": "Lotus, fully open, a seat for a god, generated with TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT) (2026-11-30)",
+   "realms": [
+    "gods"
+   ],
+   "res": {
+    "desktop": "src",
+    "web": "src"
+   },
+   "files": {
+    "src": {
+     "archive": null,
+     "items": [
+      {
+       "path": "model.glb",
+       "role": "model",
+       "url": "https://github.com/rec3141/wheel/releases/download/assets3d-generated/lotus_open.glb",
+       "sha256": "6dc13132bb85be3b69cc1cdbc8926ffcec672e8fc9a6749c22f3f8f16e5b362f",
+       "size": 9624660
+      }
+     ]
+    }
+   },
+   "meta": {
+    "title": "Lotus, fully open, a seat for a god",
+    "provider": "TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT)",
+    "provider_job": "2026-11-30 pipeline 1024_cascade, seed 42, texture 2048, BAKE_MAX_FACES 40000; concept seed 1",
+    "prompt": "a single huge lotus flower fully open, three rings of broad pointed petals curving outward, a golden seed pod at the centre, petals white blushing to pink at the tips with fine gold edges, seen from above at an angle, designed after Tibetan thangka painting: mineral pigments (lapis blue, malachite green, cinnabar red, orpiment yellow), fine gold line ornament, jewelled detail, idealised and serene, rendered as a physical sculpted object with real materials, studio product shot. One object only, the whole object in frame and centred with margin around it, three-quarter view from slightly above, soft even studio lighting with no hard shadows, plain light grey seamless background, no text, no watermark, no other objects.",
+    "concept_model": "Z-Image-Turbo (Tongyi-MAI, Apache-2.0) via mflux v0.24.0 (MIT), 1024x1024, 9 steps, seed 1",
+    "date": "2026-11-30",
+    "terms_url": "https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE",
+    "output_rights": "owned",
+    "plan": "local",
+    "up_axis": "+y",
+    "yaw_deg": 0.0,
+    "target_height_m": 1.2,
+    "pivot": "bottom_center",
+    "tri_budget": 40000,
+    "max_texture": 2048,
+    "realms": [
+     "gods"
+    ],
+    "web": true,
+    "normalise": {
+     "rotation_deg": [
+      0,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0,
+     "scale": 3.021177,
+     "offset": [
+      0.000976,
+      0.6001,
+      0.002003
+     ],
+     "size_m": [
+      3.0163,
+      1.2,
+      2.9436
+     ]
+    },
+    "validated": {
+     "triangles": 37296,
+     "textures": [
+      {
+       "name": "image0",
+       "w": 2048,
+       "h": 2048,
+       "format": "png"
+      },
+      {
+       "name": "image1",
+       "w": 2048,
+       "h": 2048,
+       "format": "png"
+      }
+     ],
+     "tri_budget": 40000,
+     "max_texture": 2048,
+     "date": "2026-11-30"
+    },
+    "licence": "CC0-1.0"
+   }
+  },
+  "mandarava_garland": {
+   "source": "generated",
+   "source_id": "2026-11-30 pipeline 1024_cascade, seed 42, texture 2048, BAKE_MAX_FACES 40000; concept seed 2",
+   "kind": "generated",
+   "title": "The never-fading garland",
+   "page": "",
+   "licence": "CC0-1.0",
+   "licence_seen": "provider terms https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE grant output rights: owned; dedicated CC0 by the project",
+   "authors": [
+    "Wheel"
+   ],
+   "attribution": "The never-fading garland, generated with TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT) (2026-11-30)",
+   "realms": [
+    "gods"
+   ],
+   "res": {
+    "desktop": "src",
+    "web": "src"
+   },
+   "files": {
+    "src": {
+     "archive": null,
+     "items": [
+      {
+       "path": "model.glb",
+       "role": "model",
+       "url": "https://github.com/rec3141/wheel/releases/download/assets3d-generated/mandarava_garland.glb",
+       "sha256": "4f4f3a7d590a07a271c0e87849344ca9b8dda07064657f780359000fb761afd8",
+       "size": 13811188
+      }
+     ]
+    }
+   },
+   "meta": {
+    "title": "The never-fading garland",
+    "provider": "TRELLIS.2-4B (local, MIT) via trellis-silicon (Apple Silicon MPS port, MIT)",
+    "provider_job": "2026-11-30 pipeline 1024_cascade, seed 42, texture 2048, BAKE_MAX_FACES 40000; concept seed 2",
+    "prompt": "a thick celestial flower garland hanging in a U-shape, made of large white and coral-red five-petalled flowers and small gold blossoms, threaded with pearls, fresh and luminous, designed after Tibetan thangka painting: mineral pigments (lapis blue, malachite green, cinnabar red, orpiment yellow), fine gold line ornament, jewelled detail, idealised and serene, rendered as a physical sculpted object with real materials, studio product shot. One object only, the whole object in frame and centred with margin around it, three-quarter view from slightly above, soft even studio lighting with no hard shadows, plain light grey seamless background, no text, no watermark, no other objects.",
+    "concept_model": "Z-Image-Turbo (Tongyi-MAI, Apache-2.0) via mflux v0.24.0 (MIT), 1024x1024, 9 steps, seed 2",
+    "date": "2026-11-30",
+    "terms_url": "https://github.com/microsoft/TRELLIS.2/blob/main/LICENSE",
+    "output_rights": "owned",
+    "plan": "local",
+    "up_axis": "+z",
+    "yaw_deg": 0.0,
+    "target_height_m": 1.1,
+    "pivot": "center",
+    "tri_budget": 40000,
+    "max_texture": 2048,
+    "realms": [
+     "gods"
+    ],
+    "web": true,
+    "normalise": {
+     "rotation_deg": [
+      -90,
+      0,
+      0
+     ],
+     "yaw_deg": 0.0,
+     "scale": 1.11016,
+     "offset": [
+      -0.00021,
+      0.001171,
+      -0.002032
+     ],
+     "size_m": [
+      0.9175,
+      1.1,
+      0.0751
+     ]
+    },
+    "validated": {
+     "triangles": 39263,
+     "textures": [
+      {
+       "name": "image0",
+       "w": 2048,
+       "h": 2048,
+       "format": "png"
+      },
+      {
+       "name": "image1",
+       "w": 2048,
+       "h": 2048,
+       "format": "png"
+      }
+     ],
+     "tri_budget": 40000,
+     "max_texture": 2048,
+     "date": "2026-11-30"
+    },
+    "licence": "CC0-1.0"
    }
   },
   "marble_polished": {
